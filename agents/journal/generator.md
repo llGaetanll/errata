@@ -1638,3 +1638,22 @@ excess is mostly in current-only voters. Real U is also age dependent
 flat 4%), so the missing piece is new young registrants skipping
 optional fields. Retry after sex blanks depend on registration age and
 recency rather than a flat per-record rate.
+
+## 2026-12-01: children born at realistic parental ages (discarded)
+
+Children are born uniformly 20-45 years after the head, while real
+parents' ages at a birth peak in the late 20s. Tried a triangular gap
+after the head's birth year (shared code), skipping a child whose year
+falls after the end year instead of crowding them into the last years.
+Dev realism seeds 7-12 baseline 0.98709/0.98758/0.98733/0.98681/
+0.98680/0.98648 (mean 0.98702); triangular 18/27/45
+0.9859/0.9859/0.9861/0.9863/0.9856/0.9858 (mean 0.98593); symmetric
+20/32.5/45 0.9871/0.9870/0.9868/0.9869/0.9867/0.9859 (mean 0.98673). At
+18/27/45 on seed 7 birth_decade 0.058 -> 0.072: children of old heads
+moved earlier, so 1930s 3106 -> 3242 and 1940s 5103 -> 5577 (2297/4852
+real) while 1950s-1970s fell (6838/7197/7290 vs 7552/8510/8321 real) and
+1990s stayed 7396 (5727 real). agreement/phone 0.020 -> 0.032 and zip
+0.009 -> 0.017 as well. The 1990s excess is adult children counted at
+the parental address, not when they were born, so the gap alone cannot
+fix it; this adds to the evidence that grown children need to leave
+households before age-dependent moves and registration can be retried.
