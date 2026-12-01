@@ -643,3 +643,21 @@ single female heads with maiden_middle retuned, then retry this; registry
 nicknames and middle-name-as-first (0.12% and 0.18% of real pairs,
 generated 0); registry first initial (real 0.03% of pairs, generated 1%
 from noise.initial / 4).
+
+## 2026-12-01: voters withhold the suffix persistently
+
+Real dev pairs with a suffix in either snapshot have it in only one 18%
+of the time (219 of 1222); generated 45% (543 of 1194), since the
+registry dropped the suffix independently in 30% of records. A voter
+either writes JR on the form or not, and both snapshots come from the
+same registration. Moved most of it to `withheld`: suffix withheld for
+10% of voters and missing for 10% of records. On seed 7
+agreement/suffix went 0.018 -> 0.004 and missing/suffix 0.006 -> 0.001
+(present 2346 -> about 2600 vs 2637 real). Dev realism seeds 7-12:
+baseline 0.9787/0.9776/0.9775/0.9769/0.9785/0.9774 (mean 0.9778), new
+0.9780/0.9780/0.9787/0.9782/0.9787/0.9786 (mean 0.9784). Seed 7 alone
+dipped since the RNG shift moved street and city agreement. Next
+candidates: generated pairs change state 3.8% (real 0, since NC drops
+out-of-state movers), registry nicknames and middle-name-as-first (real
+first_name different 0.66% of pairs, generated 0), birth year missing
+215 generated vs 5 real.

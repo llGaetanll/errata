@@ -26,6 +26,8 @@ A source's `withheld` rates are drawn once per person and source: a person
 who withholds a field never has it in that source's records, on top of the
 per-record `missing` rate. The registry withholds phone for 43% of voters,
 so a voter's two snapshots usually agree on whether a phone is on file.
+It withholds the generational suffix for 10% of voters and drops it from
+another 10% of records, so a JR or SR mostly appears in both snapshots.
 
 A source's `unknown` map gives the code it writes for a missing field
 instead of leaving it blank. The registry writes sex `U`, missing 2.8% per
