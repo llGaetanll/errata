@@ -272,3 +272,21 @@ residents_per_address rose to 0.055. Household structure already matches
 real voter-visible addresses, so the female surplus would need balancing
 there first. Next candidates: surname concentration (0.052), suffix
 missing rate, agreement/street (0.160).
+
+## 2026-12-01: maiden name as middle name
+
+Real dev snapshot pairs disagree outright on middle name 5% of the time
+(generated 0.05%), nearly all women: AMANDA KATHRYN SIGMON -> AMANDA
+SIGMON MARKHAM. When the surname changed, the new middle is the old
+surname 64% of the time; with an unchanged surname women still switch
+between a given middle and a surname-like one, toward the surname twice as
+often as away. Added a source `maiden_middle` rate drawn per record: a
+person whose surname changed writes their birth surname as middle name.
+Seed 7 (baseline 0.9591) by rate: 0.6 0.9595, 0.8 0.9601, 0.95 0.9600;
+drawn once per person and source instead: 0.6 0.9590, 0.8 0.9587, since
+real voters married before 2016 still switch. Kept 0.8 per record, seed 8
+0.9591 -> 0.9602, seed 9 0.9595 -> 0.9605; agreement/middle_name 0.072 ->
+0.029 (different 1163 vs 1005 real, close 853 vs 1400). Only partners of a
+household head ever change surname, so female heads and daughters never
+marry. Next candidates: marriage for more women, surname concentration
+(0.056), agreement/street (0.158).

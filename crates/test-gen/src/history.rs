@@ -24,6 +24,10 @@ impl<T> History<T> {
         value
     }
 
+    pub(crate) fn first(&self) -> &T {
+        &self.entries[0].1
+    }
+
     pub(crate) fn latest(&self) -> &T {
         let (_, value) = self.entries.last().unwrap_or(&self.entries[0]);
 

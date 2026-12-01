@@ -29,4 +29,4 @@ pub use phone_format::PhoneFormat;
 pub use population_config::PopulationConfig;
 pub use source_config::SourceConfig;
 
-pub const GENERATOR_VERSION: u32 = 17;
+pub const GENERATOR_VERSION: u32 = 18;

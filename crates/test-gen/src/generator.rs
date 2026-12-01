@@ -344,15 +344,22 @@ impl Generator {
                     }
                 }
                 Field::MiddleName => {
-                    let Some(middle) = person.middle_name else {
-                        continue;
-                    };
-                    if self.rng.random_bool(noise.initial)
-                        || persists(person, source_index, MIDDLE_INITIAL, source.middle_initial)
+                    let birth_surname = *person.surnames.first();
+                    if *person.surnames.at(year) != birth_surname
+                        && self.rng.random_bool(source.maiden_middle)
                     {
-                        initial(middle)
+                        birth_surname.to_string()
                     } else {
-                        middle.to_string()
+                        let Some(middle) = person.middle_name else {
+                            continue;
+                        };
+                        if self.rng.random_bool(noise.initial)
+                            || persists(person, source_index, MIDDLE_INITIAL, source.middle_initial)
+                        {
+                            initial(middle)
+                        } else {
+                            middle.to_string()
+                        }
                     }
                 }
                 Field::LastName => person.surnames.at(year).to_string(),

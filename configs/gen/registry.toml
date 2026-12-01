@@ -32,5 +32,6 @@ missing = { phone = 0.26, suffix = 0.3, sex = 0.028, street = 0.0, city = 0.0, s
 withheld = { phone = 0.43, sex = 0.017 }
 unknown = { sex = "U" }
 middle_initial = 0.10
+maiden_middle = 0.8
 removed = 0.08
 noise = { typo = 0.01, initial = 0.02 }

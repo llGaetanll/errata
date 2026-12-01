@@ -27,6 +27,11 @@ A source's `middle_initial` rate is also drawn once per person and source:
 those people have only their middle initial on file in that source. The
 registry uses 10%, since many voters write just an initial on the form.
 
+A source's `maiden_middle` rate is drawn per record: a person whose surname
+changed at marriage has their birth surname as middle name in that record.
+The registry uses 80%, as NC women often register their maiden name as a
+middle name, and not always the same way in both snapshots.
+
 A snapshot source's `removed` rate is drawn once per person and source:
 those people's last-snapshot record is a removed registration, with street
 `REMOVED` and no phone, email, city, state, or zip. The registry uses 8%,

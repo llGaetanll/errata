@@ -48,6 +48,7 @@ impl GenConfig {
             );
             rate("abbreviate_street", source.abbreviate_street)?;
             rate("middle_initial", source.middle_initial)?;
+            rate("maiden_middle", source.maiden_middle)?;
             rate("missing_rate", source.missing_rate)?;
             for (field, value) in &source.missing {
                 rate(field.name(), *value)?;
