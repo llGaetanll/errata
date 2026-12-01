@@ -2321,3 +2321,27 @@ about +0.0001 net of the stream and does not beat the baseline. Retry
 together with a change that moves the stream anyway, using the per-person
 suffix rng and rate 0.14. Next candidates: fewer digit typos in registry
 birth years; surname concentration; birth_decade 1990s excess.
+
+## 2026-12-01: registry birth years misread by a year or two (discarded)
+
+Real dev pairs differ by 2+ birth years (excluding the 1899 placeholder)
+0.117% of the time, and the gaps are small corrections: 2 years 42, 3 20,
+4 8, 5-9 21, decade multiples 26 (10x-50x), other 17 of 134; changed
+digits are the last one 77 times, the tens 25, never the century.
+Generated `Date::mistyped` replaces any of eight digits uniformly, so
+year typos hit 0.20-0.22% of pairs, half in the tens digit, with century
+flips (1880/1980, 1913/1993) and no 2-3 year preference. Tried sending
+25% of typos to a misread year (75% a gap of 2 plus a geometric run of
+halves capped at 9, 25% a decade slip of 10-50) and the rest to month and
+day digits only, on the per-person typo rng. Seed 7-8 gaps of 2+ then
+0.11-0.12% with the real shape. Dev realism seeds 7-12 baseline
+0.98918/0.98940/0.98951/0.98927/0.98987/0.98921 (mean 0.98941), new
+0.98916/0.98943/0.98951/0.98925/0.98986/0.98921 (0.98940); seeds 13-18
+baseline 0.98950, new 0.98949, agreement/birth_year 0.0007 -> 0.0011.
+The stat buckets only exact/close/different, and real different (28 of
+20000) also holds 2016 records whose year was the 1899 placeholder (61
+pairs, 0.053%), which generated pairs never show (UNDATED_DOB 1900 only
+reaches records outside pairs), so lowering different without the
+placeholder overshoots. Generated close is also high (0.41-0.44% vs
+0.375%). Next candidates: the 1899 placeholder year in 2016 snapshots of
+living voters, then retry this misread-year model with it.
