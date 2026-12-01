@@ -1596,3 +1596,24 @@ addresses, and without them 1 resident fell 20154 -> 19038 while 2 rose
 changes pairs lack (different 6533 vs 6815 real) and for too few
 one-resident addresses. Retry after those: in-state moves across towns,
 and households with fewer 2-person addresses.
+
+## 2026-12-01: the 2016 snapshot holds no one under 18 (discarded)
+
+The real dev 2016 snapshot has no birth year after 1997, and 1997 has
+about half the 1996 count (1079 vs 2089; 1998 and 1999 zero). NC ended
+preregistration in 2013, so the 2016 rolls hold only voters already 18.
+Generated 2016 records ran flat through 1999 at the registry's min_age
+of 17 (seed 7: 526-548 a year for 1997-1999 per 100000). Tried a source
+`early_min_age`: in snapshots before the last, a person must have
+reached that age by June of the snapshot year. Dev realism seeds 7-12
+baseline 0.98709/0.98758/0.98733/0.98681/0.98680/0.98648 (mean 0.98702);
+19 (the real cutoff) 0.98601/0.98675/0.98703/0.98704/0.98723/0.98645
+(mean 0.98675); 18 mean 0.98705 (noise); 20 mean 0.98650. At 19 on seed
+7 birth_decade improved (1990s 7377 -> 6850 vs 5727 real), but
+agreement/street 0.005 -> 0.016, zip 0.006 -> 0.017, phone 0.020 ->
+0.031, and state 0.024 -> 0.033. This is the same failure as the
+discarded registration lag: taking young voters out of pairs leaves
+pairs of older people, and generated moves do not depend on the
+member's age, so the pairs lose movers that real young pairs have. Retry
+both after moves depend on age, which needs grown children to leave the
+parental household first.
