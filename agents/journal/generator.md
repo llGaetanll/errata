@@ -761,3 +761,27 @@ generated pairs make too rarely (street exact 42% vs 38% real). Retry
 after pairs move more often. Next candidates: in-state move rate, surname
 concentration (rest bucket 26989 vs 23965 real), sex ratio (53% female
 real vs 50%), middle name as first.
+
+## 2026-12-01: daughters marry and leave home (discarded)
+
+Real dev pairs differ in surname 7.5% of the time (different 1511, close
+50 per 20000), generated 4.2% (844, 2); over all 114149 real pairs,
+whole-name changes are 5776 women vs 65 men, generated 436 vs 478, since
+only partners of the head ever change surname. Tried population
+`daughter_marriage_rate`: a daughter marries at 20 to 35, takes a random
+surname (compound at compound_surname_rate), first staying at the
+parental address, then moving to her own address near it (own moves at
+move_rate, no landline). Dev realism seed 7/8/9: baseline
+0.9792/0.9790/0.9783 (mean 0.9788); 0.7 staying home
+0.9737/0.9741/0.9744 (surnames_at_shared_address 0.138); 0.7 leaving
+0.9748/0.9744/0.9753; 0.3 leaving 0.9770/0.9775/0.9774. At 0.7 leaving,
+last_name different rose to 1189 but residents_per_address went to
+0.122 (married daughters live alone, without a husband), agreement/
+middle_name 0.027 -> 0.057 (different 1784 vs 1005 real: maiden_middle
+0.8 moves every changed woman's maiden name into the middle), and
+concentration/last_name 0.060 -> 0.073. A marrying daughter needs a
+spouse in her new household and a lower registry maiden_middle (real
+changed women keep their middle 57%). Next candidates: maiden_middle
+retuned alone, surname spelling corrections between snapshots (real
+close 0.25% of pairs, O'NEAL/ONEAL, VAN SCOTT/VANSCOTT), surname
+concentration.
