@@ -1905,3 +1905,22 @@ middle in about a third of pairs (real maiden middles are stable).
 Next candidates: make maiden_middle a stable per-person choice the
 registry rarely changes, then retry this; the partnered-female-head
 surname fix with it.
+
+## 2026-12-01: phone presence persists across re-registrations (discarded)
+
+Real dev pairs at the same street have one phone missing 10.3% and both
+present 39.7%; generated seed 7 16.9% and 33.8%, as the per-registration
+missing draw (0.4) is redrawn at every update while only 0.29 is a
+persistent withheld choice. Tried swapping them, withheld 0.4 and
+per-registration missing 0.29, which keeps the per-record rate. Dev
+realism seeds 7-12 baseline 0.98741/0.98846/0.98803/0.98788/0.98835/
+0.98834 (mean 0.98808); swapped 0.98727/0.98619/0.98760/0.98712/0.98638/
+0.98743 (0.98700). Seed 7 agreement/phone 0.032 -> 0.060: same-street
+one missing 16.9% -> 11.6%, but both missing 49.2% -> 52.1% (50.0% real)
+and movers 41.3% -> 45.6% (39.0% real). The phone gap is not persistence
+but who has a phone: real pairs miss phone in 57.5% of their records vs
+60.2% generated, while real 2016-only active voters miss 66.9% (current
+pair records 51.9%, current-only 49.1%). Generated is flat at 58% across
+pairs and singles. Next candidates: voters who leave the rolls (deaths,
+departures) gave a phone less often than those who stay; surname
+concentration with an offline regional source.
