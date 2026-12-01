@@ -1053,3 +1053,25 @@ close 790 -> 542. Also tried, discarded: staying in the city 0.5 or 0.6
 (0.9819 and 0.9806 mean; city different falls below real) and in-town
 zip keep 0.55 (0.9828, noise). Next candidates: birth_decade (1990s),
 residents_per_address 5+, removed voters (one missing 7.8% vs 10.3% real).
+
+## 2026-12-01: first names follow NC voter demographics (discarded)
+
+Real dev first names are longer than generated from the 1970s on (7-9
+letters 36-40% of 1970s-1990s births vs 33-36% generated, 10+ 2.3% vs
+1.6%), and 34% of records overall vs 32%. First names were national SSA
+counts, while surnames are already reweighted to the NC voter race mix
+(22% Black, 2.5% Hispanic vs 13.7% and 13.9% nationally). Tried the same
+reweighting for first names in build-names.sh, using Tzioumis' race
+shares for 4250 first names (Harvard Dataverse doi:10.7910/DVN/YL2OXB,
+CC0, mortgage applicants, corrected for that sample's own mix): factors
+JOSE 0.22, MARIA 0.38, MARY 1.08, KEISHA 1.54, LATOYA 1.56, uncovered
+names 1. Dev realism seeds 7/8/9: baseline 0.9842/0.9843/0.9839 (mean
+0.9841); reweighted 0.9841/0.9845/0.9837 (0.9841); reweighted with each
+decade's top-1000 mass held fixed 0.9842/0.9847/0.9835 (0.9841). On seed
+7 7-9 letters 15835 -> 16215 (17133 real) but 10+ 605 -> 487 (746) and
+rare names 8804 -> 8381 (9936): the race mix moves length little, and the
+real excess of long and unique names is in names outside every list
+(inventive spellings), which the uniform rare pool cannot express. Next
+candidates: rare first names drawn by length or from a richer pool,
+birth_decade (1990s 7606 vs 5727 real), residents_per_address 5+ (1382
+vs 668 real), removed voters (state one missing 1553 vs 2062 real).
