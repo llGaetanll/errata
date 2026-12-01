@@ -1075,3 +1075,35 @@ real excess of long and unique names is in names outside every list
 candidates: rare first names drawn by length or from a richer pool,
 birth_decade (1990s 7606 vs 5727 real), residents_per_address 5+ (1382
 vs 668 real), removed voters (state one missing 1553 vs 2062 real).
+
+## 2026-12-01: children born with a double surname (discarded)
+
+Real dev records carry a compound surname 1.73% of the time (generated
+0.72%, all married women), and length/last_name 10+ is 5.2% vs 4.1%. Men
+show the compounds people are born with: 0.33% of 1950s births, 0.51%
+1960s, 0.81% 1970s, 1.28% 1980s, 2.25% 1990s, 8.5% 2000s (women and
+unknown sex about the same from the 1990s on). Most are Hispanic two-part
+surnames (PEREZ RAMIREZ, CONTRERAS LOPEZ) or hyphenated children
+(BROWN-HICKS), joined by a space 57% of the time. A third of real male
+compound pairs disagree between snapshots (a part dropped, VEGA-FIGUEROA
+/VEGA, or the separator changed). Tried population `double_surname_rate`
+(rate for births from 2005, times a shape of 0.04 at 1940, 0.1 at 1975,
+0.15 at 1985, 0.27 at 1995, 1.0 at 2005). Applied to every birth surname
+(head, partner, roommate) and to a household's children (father's name
+first, then the partner's birth surname or the other parent's), dev
+realism seeds 7/8/9 baseline 0.9842/0.9843/0.9839 (mean 0.9841); 0.085
+0.9848/0.9842/0.9846; 0.04 0.9837/0.9838/0.9843; 0.06
+0.9843/0.9837/0.9843; 0.1 0.9843/0.9840/0.9848; 0.12
+0.9839/0.9840/0.9840. But seeds 10-16 at 0.085 0.9844/0.9837/0.9838/
+0.9829/0.9834/0.9841/0.9843 vs baseline 0.9847/0.9839/0.9839/0.9843/
+0.9841/0.9838/0.9839. Children only, 0.085, seeds 7-16 mean 0.9841 vs
+0.9841 baseline (one RNG layout gave 0.9843, which was noise). On seed 7
+(children only) length/last_name 10+ 2073 -> 2266 (2556 real) and
+compounds 1.29%, but surnames_at_shared_address all different 7578 ->
+7787 (7047 real): a child with a double surname differs from both parents,
+and generated addresses already have too many different surnames.
+concentration/last_name did not move, since the rest bucket was already
+too large. Next candidates: the registry dropping one part of a compound
+surname (agreement/last_name different 876 vs 1511 real), then retry
+double surnames; birth_decade (1990s 7606 vs 5727 real),
+residents_per_address 5+ (1382 vs 668 real).
