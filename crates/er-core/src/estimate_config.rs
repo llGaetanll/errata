@@ -6,4 +6,5 @@ pub struct EstimateConfig {
     pub u_samples: usize,
     pub iterations: usize,
     pub initial_prior: f64,
+    pub u_prior_pairs: f64,
 }

@@ -13,7 +13,12 @@ const FLOOR: f64 = 1e-6;
 
 type Counts = [Vec<f64>; FIELD_COUNT];
 
-pub(crate) fn estimate_u(records: &[NormalizedRecord], samples: usize) -> Counts {
+pub(crate) fn estimate_u(
+    records: &[NormalizedRecord],
+    samples: usize,
+    prior: &Counts,
+    prior_pairs: f64,
+) -> Counts {
     let samples = if records.len() >= 2 {
         let mut state = 0x9e37_79b9_7f4a_7c15_u64;
         let mut next = |bound: usize| (splitmix(&mut state) % bound as u64) as usize;
@@ -39,7 +44,26 @@ pub(crate) fn estimate_u(records: &[NormalizedRecord], samples: usize) -> Counts
             left
         });
 
-    counts.map(|counts| normalize(&counts))
+    let pairs = records.len() as f64 * records.len().saturating_sub(1) as f64 / 2.0;
+    let mut estimated = zero();
+    for (field, counts) in counts.iter().enumerate() {
+        let observed: f64 = counts.iter().sum();
+        let evidence = observed.min(pairs);
+        estimated[field] = counts
+            .iter()
+            .zip(&prior[field])
+            .map(|(count, prior)| {
+                let rate = if observed > 0.0 {
+                    count / observed
+                } else {
+                    0.0
+                };
+                ((rate * evidence + prior * prior_pairs) / (evidence + prior_pairs)).max(FLOOR)
+            })
+            .collect();
+    }
+
+    estimated
 }
 
 pub(crate) fn estimate_m(model: &mut Model, comparisons: &[Comparison], iterations: usize) {

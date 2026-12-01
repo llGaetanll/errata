@@ -51,7 +51,12 @@ impl Er {
         let mut model = Model::from_config(&self.config, records.len());
         model.learn_frequencies(&self.config.term_frequency, records);
         if let Some(estimate) = &self.config.estimate {
-            model.u = estimate_u(records, estimate.u_samples);
+            model.u = estimate_u(
+                records,
+                estimate.u_samples,
+                &model.u,
+                estimate.u_prior_pairs,
+            );
             if estimate.iterations > 0 {
                 model.prior = estimate.initial_prior;
                 estimate_m(&mut model, comparisons, estimate.iterations);

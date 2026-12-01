@@ -7,6 +7,7 @@ term_frequency = ["first_name", "last_name"]
 u_samples = 200000
 iterations = 0
 initial_prior = 0.3
+u_prior_pairs = 1000
 
 [identity]
 agree = { first_name = "initial", dob = "close", email = "exact" }
