@@ -4,6 +4,7 @@ use std::collections::hash_map::Entry;
 use api_common::EntityId;
 use api_common::Partition;
 use api_common::Record;
+use api_common::Resolution;
 use api_common::Resolver;
 
 use crate::Date;
@@ -20,7 +21,7 @@ impl Resolver for Er {
         "er"
     }
 
-    fn resolve(&self, records: &[Record]) -> Partition {
+    fn resolve(&self, records: &[Record]) -> Resolution {
         let normalized: Vec<_> = records
             .iter()
             .map(|record| self.normalizer.normalize(record))
@@ -47,6 +48,7 @@ impl Resolver for Er {
             .iter()
             .enumerate()
             .map(|(index, record)| (record.id, EntityId(clusters.find(index) as u64)))
-            .collect()
+            .collect::<Partition>()
+            .into()
     }
 }

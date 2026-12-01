@@ -7,4 +7,6 @@ pub struct Perf {
     pub records_per_sec: f64,
     pub peak_heap_bytes: usize,
     pub repeats: usize,
+    #[serde(default)]
+    pub candidate_pairs: Option<u64>,
 }

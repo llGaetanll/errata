@@ -6,7 +6,7 @@ use crate::run_result::RunResult;
 pub fn write_header(out: &mut impl Write) -> io::Result<()> {
     writeln!(
         out,
-        "  {:<16} {:<10} {:>8} {:>6} {:>6} {:>6} {:>7} {:>6} {:>15} {:>9} {:>11} {:>8}",
+        "  {:<16} {:<10} {:>8} {:>6} {:>6} {:>6} {:>7} {:>6} {:>15} {:>9} {:>11} {:>8} {:>11}",
         "resolver",
         "profile",
         "size",
@@ -18,7 +18,8 @@ pub fn write_header(out: &mut impl Write) -> io::Result<()> {
         "entities",
         "ms",
         "rec/s",
-        "heap_mb"
+        "heap_mb",
+        "pairs"
     )
 }
 
@@ -28,7 +29,7 @@ pub fn write_row(out: &mut impl Write, run: &RunResult, delta: Option<f64>) -> i
     let entities = format!("{}/{}", quality.predicted_entities, quality.true_entities);
     writeln!(
         out,
-        "  {:<16} {:<10} {:>8} {:>6.3} {:>6.3} {:>6.3} {:>7} {:>6.3} {:>15} {:>9.2} {:>11.0} {:>8.1}",
+        "  {:<16} {:<10} {:>8} {:>6.3} {:>6.3} {:>6.3} {:>7} {:>6.3} {:>15} {:>9.2} {:>11.0} {:>8.1} {:>11}",
         run.resolver,
         run.profile,
         run.size,
@@ -40,6 +41,9 @@ pub fn write_row(out: &mut impl Write, run: &RunResult, delta: Option<f64>) -> i
         entities,
         run.perf.median_ms,
         run.perf.records_per_sec,
-        run.perf.peak_heap_bytes as f64 / 1_048_576.0
+        run.perf.peak_heap_bytes as f64 / 1_048_576.0,
+        run.perf
+            .candidate_pairs
+            .map_or_else(|| "-".to_string(), |pairs| pairs.to_string())
     )
 }

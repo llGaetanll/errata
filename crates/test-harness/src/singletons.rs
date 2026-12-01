@@ -1,6 +1,7 @@
 use api_common::EntityId;
 use api_common::Partition;
 use api_common::Record;
+use api_common::Resolution;
 use api_common::Resolver;
 
 pub struct Singletons;
@@ -10,10 +11,11 @@ impl Resolver for Singletons {
         "singletons"
     }
 
-    fn resolve(&self, records: &[Record]) -> Partition {
+    fn resolve(&self, records: &[Record]) -> Resolution {
         records
             .iter()
             .map(|record| (record.id, EntityId(record.id.0)))
-            .collect()
+            .collect::<Partition>()
+            .into()
     }
 }

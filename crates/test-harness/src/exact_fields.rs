@@ -3,6 +3,7 @@ use std::collections::HashMap;
 use api_common::EntityId;
 use api_common::Partition;
 use api_common::Record;
+use api_common::Resolution;
 use api_common::Resolver;
 
 pub struct ExactFields {
@@ -24,7 +25,7 @@ impl Resolver for ExactFields {
         &self.name
     }
 
-    fn resolve(&self, records: &[Record]) -> Partition {
+    fn resolve(&self, records: &[Record]) -> Resolution {
         let mut entities: HashMap<Vec<&str>, EntityId> = HashMap::new();
         let mut partition = Partition::default();
         let mut next = 0;
@@ -45,6 +46,6 @@ impl Resolver for ExactFields {
             partition.assign(record.id, entity);
         }
 
-        partition
+        partition.into()
     }
 }

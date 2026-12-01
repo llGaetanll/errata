@@ -5,6 +5,7 @@ use std::time::Duration;
 use std::time::Instant;
 
 use anyhow::Result;
+use api_common::Resolution;
 use api_common::Resolver;
 use er_core::Er;
 use test_gen::Dataset;
@@ -128,7 +129,7 @@ fn measure(
     dataset: &Dataset,
 ) -> Result<RunResult> {
     let repeats = if size <= 10_000 { 3 } else { 1 };
-    let (partition, first_time, mut peak) = timed(resolver, dataset);
+    let (resolution, first_time, mut peak) = timed(resolver, dataset);
     let mut times = vec![first_time];
     for _ in 1..repeats {
         let (_, time, heap) = timed(resolver, dataset);
@@ -142,21 +143,22 @@ fn measure(
         resolver: resolver.name().to_string(),
         profile: profile.to_string(),
         size,
-        quality: Quality::measure(&partition, &dataset.truth)?,
+        quality: Quality::measure(&resolution.partition, &dataset.truth)?,
         perf: Perf {
             median_ms: median.as_secs_f64() * 1000.0,
             records_per_sec: size as f64 / median.as_secs_f64().max(1e-9),
             peak_heap_bytes: peak,
             repeats,
+            candidate_pairs: resolution.candidate_pairs,
         },
     })
 }
 
-fn timed(resolver: &dyn Resolver, dataset: &Dataset) -> (api_common::Partition, Duration, usize) {
+fn timed(resolver: &dyn Resolver, dataset: &Dataset) -> (Resolution, Duration, usize) {
     ALLOC.reset_peak();
     let started = Instant::now();
-    let partition = resolver.resolve(&dataset.records);
+    let resolution = resolver.resolve(&dataset.records);
     let elapsed = started.elapsed();
 
-    (partition, elapsed, ALLOC.peak_since_reset())
+    (resolution, elapsed, ALLOC.peak_since_reset())
 }
