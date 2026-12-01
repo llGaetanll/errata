@@ -425,3 +425,21 @@ existing excess of one-surname addresses (62% vs 53% real). Next
 candidates: surnames at shared address (more unrelated adults per
 address), registration propensity by age (1990s 17% vs 11.5% real),
 surname concentration (0.064).
+
+## 2026-12-01: surnames follow NC voter demographics
+
+Real dev records have Garcia, Rodriguez, Martinez at 0.05% to 0.08% each,
+generated 0.3%, and Smith 1.21% vs 0.90%, Williams 0.90% vs 0.56%, Moore
+0.46% vs 0.26%: surnames.txt is the national Census 2000 mix, 14% Hispanic
+and 14% black by surname weight, while NC registered voters are about 2.5%
+Hispanic and 22% black. Each surname count is now multiplied by its
+per-race shares from the same fivethirtyeight file, reweighted from the
+national mix to published NC voter shares (no dev fitting). Dev realism
+seed 7/8/9: baseline 0.9752/0.9743/0.9751 (mean 0.9749), new
+0.9752/0.9751/0.9753 (0.9752). concentration/last_name 0.064/0.070 ->
+0.055/0.061 (seed 9 0.060), the rest is the top 1000 still short (rank >
+1000 holds 54% vs 48% real). surnames_at_shared_address 0.078 -> 0.083 on
+seed 7, seeds 8 and 9 flat: unrelated housemates share a common surname
+by chance more often. Next candidates: surnames at shared address,
+registration propensity by age (1990s 15.8% vs 11.5% real), agreement/zip
+one missing (7.4% vs 10.3%).

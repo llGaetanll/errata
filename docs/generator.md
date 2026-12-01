@@ -76,6 +76,12 @@ Middle names are drawn from the first name table, except that a
 names Americans favor as middle names (Ann, Marie, Lynn, Lee, Wayne, Ray)
 and rarely give as first names.
 
+Surnames come from the Census 2000 top 20000, each weighted by its count
+times its per-race shares reweighted from the US surname mix (white 67%,
+black 14%, Hispanic 14%, Asian 3%) to NC voters (72%, 22%, 2.5%, 1%), so
+Smith, Williams, and Jones are more common and Garcia or Nguyen rarer than
+nationally.
+
 Addresses come from `cities.txt`, a hand-written table of about 1150 US
 cities and towns with rough populations and 3-digit zip prefixes: about 300
 cities, then small towns weighted by the people who use them as a mailing
