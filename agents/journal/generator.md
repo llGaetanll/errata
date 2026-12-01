@@ -2136,3 +2136,31 @@ generator does not model (in-migrants appear on no first snapshot).
 Next candidates: in-migrants who join the registry after the first
 snapshot (current-only voters of every age), then retry this on them;
 retry validated registry addresses.
+
+## 2026-12-01: young adults register late for the first snapshot, retried (discarded)
+
+Real dev pairs hold 10.3% voters born in the 1990s, generated 16.5%
+(seed 7 birth_decade 1990s 7515 records vs 5727 real), and real 2016
+records thin out by years past 17: 0.25, 0.49, 0.59, 0.76, 0.83 of the
+1980s level at 1, 2, 3, 4, 7 years, which a yearly 0.75 chance of still
+being unregistered fits. Retried the lag now that moves and removals
+changed: a snapshot source rate `unregistered`, a geometric lag after
+min_age drawn once per person and source, so a voter is in the first
+snapshot (and its duplicates) only once registered; the current snapshot
+is unchanged. A first try made unregistered voters who later changed
+state into lone removed records (agreement/state 0.0006 -> 0.011), so
+`moved_away` then required enrollment at the first snapshot, which alone
+moved seeds 7-12 from 0.98933 to 0.98945 (noise; it also stops voters who
+came of age after 2016 being cancelled). With that, seeds 7-12: 0.0
+0.9895/0.9898/0.9893/0.9898/0.9889/0.9894 (mean 0.98945); 0.5 0.98938;
+0.75 0.9886/0.9886/0.9894/0.9894/0.9890/0.9898 (0.98913); 0.8 before the
+fix 0.98853. At 0.75 on seed 7 birth_decade 0.057 -> 0.050 (1990s 7621
+-> 6930), but city 0.010 -> 0.019, zip 0.014 -> 0.023, street exact
+7669 -> 7522 (7556 real), surnames_at_shared_address 0.015 -> 0.022 and
+last name 0.030 -> 0.034: the lost young pairs are the movers and
+newlyweds. The 1990s excess sits in pairs, not in lag: 1990-1993 births
+were adults years before 2016, and the generated single/pair mix is off
+(generated people are 43% pairs, 55% current only, 2% 2016 only; real
+35%, 26%, 39%, since removed voters are later purged). Next candidates:
+purged removals (2016-only voters) with a lower current-only rate, then
+retry the lag.
