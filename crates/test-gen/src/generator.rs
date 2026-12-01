@@ -280,10 +280,16 @@ impl Generator {
             }
         }
         let email = (self.config.end_year - year >= 13).then(|| self.email(first_name, surname));
-        let death = (self.config.start_year.max(year)..=self.config.end_year).find(|&now| {
-            let hazard = (GOMPERTZ_BASE + GOMPERTZ_SLOPE * f64::from(now - year)).exp();
-            self.rng.random_bool(hazard.min(1.0))
-        });
+        let start = self.config.start_year;
+        let survived = year >= start || self.rng.random_bool(survival(start - year));
+        let death = if survived {
+            (start.max(year)..=self.config.end_year).find(|&now| {
+                let hazard = (GOMPERTZ_BASE + GOMPERTZ_SLOPE * f64::from(now - year)).exp();
+                self.rng.random_bool(hazard.min(1.0))
+            })
+        } else {
+            Some(start - 1)
+        };
 
         let suffix = (sex == Sex::Male && self.rng.random_bool(population.suffix_rate))
             .then(|| SUFFIXES[self.suffixes.sample(&mut self.rng)].0);
@@ -694,6 +700,12 @@ const UNDATED_DOB: Date = Date {
     day: 1,
 };
 const REMOVED_STREET: &str = "REMOVED";
+
+fn survival(years: u32) -> f64 {
+    let hazard = GOMPERTZ_BASE.exp() * (GOMPERTZ_SLOPE * f64::from(years)).exp_m1()
+        / GOMPERTZ_SLOPE.exp_m1();
+    (-hazard).exp()
+}
 
 fn legacy_shape(birth_year: u32) -> f64 {
     let (first_year, first) = LEGACY_SHAPE[0];

@@ -106,10 +106,13 @@ address of voters removed from the rolls and never leave it blank otherwise.
 The registry never leaves first name, last name, or birth date blank, as
 NC registration requires them.
 
-Household heads are 22 to 115 years old at the end year. Each person dies
-by a Gompertz hazard exp(-10.2 + 0.09 age) per year from the start year,
-and no source observes anyone in or after their year of death: a snapshot
-source keeps their first-snapshot record and drops the last one.
+Household heads are 22 to 115 years old at the end year. Each person born
+before the start year survives to it with the probability the same
+Gompertz hazard gives, so old cohorts are thinned; those who did not are
+seen only if they linger on a snapshot source's rolls. From the start
+year each person dies by a Gompertz hazard exp(-10.2 + 0.09 age) per
+year, and no source observes anyone in or after their year of death: a
+snapshot source keeps their first-snapshot record and drops the last one.
 
 A snapshot source's `lingering` rate is drawn once per person and source:
 those who died before the first snapshot still appear in it, as dead

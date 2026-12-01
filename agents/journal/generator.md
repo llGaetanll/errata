@@ -1924,3 +1924,23 @@ pair records 51.9%, current-only 49.1%). Generated is flat at 58% across
 pairs and singles. Next candidates: voters who leave the rolls (deaths,
 departures) gave a phone less often than those who stay; surname
 concentration with an offline regional source.
+
+## 2026-12-01: old cohorts die before the start year
+
+birth_decade was the worst statistic (seed 7 0.068): 1930s 3382 vs 2297
+real, 1920s 1644 vs 1405, 1950s-1970s short. Heads are born uniformly
+22-115 years before the end year, and the Gompertz hazard ran only from
+the start year, so everyone born back to 1910 reached 2000 alive. Each
+person born before the start year now survives to it with the
+probability the same hazard gives (shared code). First tried hiding
+those who did not entirely: dev realism seeds 7-12 baseline 0.98741/
+0.98846/0.98803/0.98788/0.98835/0.98834 (mean 0.98808), new 0.98807/
+0.98844/0.98825/0.98808/0.98805/0.98799 (0.98815, noise): 1910s 626 ->
+300 and 1920s 1644 -> 1202 overshot (594/1405 real), as real 2016 rolls
+keep long-dead voters. Kept letting them linger on snapshot rolls like
+those who died after 2000: 0.98829/0.98845/0.98805/0.98824/0.98861/
+0.98829 (mean 0.98832). Seed 7 birth_decade 0.068 -> 0.060 (1910s 543,
+1920s 1271, 1930s 3009 vs 594/1405/2297 real), agreement/phone 0.032 ->
+0.025. The 1990s excess (7579 vs 5727) remains; it needs grown
+children to leave households. Next candidates: surname concentration
+(0.046), one-missing zip pairs.
