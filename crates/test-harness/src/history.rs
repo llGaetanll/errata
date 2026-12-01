@@ -7,7 +7,7 @@ use anyhow::Context;
 use anyhow::Result;
 
 use crate::git::git;
-use crate::git::repo_root;
+use crate::paths::Paths;
 use crate::suite_results::SuiteResults;
 use crate::table;
 
@@ -19,7 +19,8 @@ struct Entry {
 }
 
 pub fn show(n: usize, resolver: &str, size: Option<usize>) -> Result<()> {
-    let root = repo_root()?;
+    let paths = Paths::discover()?;
+    let root = paths.root.clone();
     let log = git(
         &root,
         ["log", "-n", &n.to_string(), "--format=%H%x1f%h%x1f%s"],
@@ -32,7 +33,7 @@ pub fn show(n: usize, resolver: &str, size: Option<usize>) -> Result<()> {
         else {
             continue;
         };
-        let path = root.join("results").join(format!("{sha}.json"));
+        let path = paths.results.join(format!("{sha}.json"));
         let results = if path.exists() {
             let text = fs::read_to_string(&path)?;
             Some(
@@ -45,7 +46,7 @@ pub fn show(n: usize, resolver: &str, size: Option<usize>) -> Result<()> {
         entries.push(Entry {
             short: short.to_string(),
             subject: subject.to_string(),
-            log_exists: root.join("results").join(format!("{sha}.log")).exists(),
+            log_exists: paths.results.join(format!("{sha}.log")).exists(),
             results,
         });
     }
@@ -59,7 +60,7 @@ pub fn show(n: usize, resolver: &str, size: Option<usize>) -> Result<()> {
     });
 
     let mut deltas: Vec<HashMap<String, f64>> = vec![HashMap::new(); entries.len()];
-    let mut previous: HashMap<String, (u32, f64)> = HashMap::new();
+    let mut previous: HashMap<String, (String, f64)> = HashMap::new();
     for (index, entry) in entries.iter().enumerate().rev() {
         let Some(results) = &entry.results else {
             continue;
@@ -69,13 +70,13 @@ pub fn show(n: usize, resolver: &str, size: Option<usize>) -> Result<()> {
                 continue;
             }
             if let Some((version, f1)) = previous.get(&run.profile)
-                && *version == results.generator_version
+                && *version == results.generator_label()
             {
                 deltas[index].insert(run.profile.clone(), run.quality.f1 - f1);
             }
             previous.insert(
                 run.profile.clone(),
-                (results.generator_version, run.quality.f1),
+                (results.generator_label(), run.quality.f1),
             );
         }
     }
@@ -87,10 +88,10 @@ pub fn show(n: usize, resolver: &str, size: Option<usize>) -> Result<()> {
             Some(results) => {
                 writeln!(
                     out,
-                    "{} {}  (generator v{}, max size {}, {:.1}s)",
+                    "{} {}  (generator {}, max size {}, {:.1}s)",
                     entry.short,
                     entry.subject,
-                    results.generator_version,
+                    results.generator_label(),
                     results
                         .max_size
                         .map_or_else(|| "-".to_string(), |size| size.to_string()),

@@ -31,19 +31,4 @@ pub enum Command {
         #[arg(long)]
         size: Option<usize>,
     },
-    /// Write a generated dataset as records.csv and truth.csv
-    Generate {
-        /// Profile name in configs/gen
-        #[arg(long)]
-        profile: String,
-        /// Number of records
-        #[arg(long)]
-        size: usize,
-        /// Generator seed
-        #[arg(long, default_value_t = 42)]
-        seed: u64,
-        /// Output directory
-        #[arg(long)]
-        out: PathBuf,
-    },
 }

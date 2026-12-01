@@ -1,4 +1,3 @@
-use std::ffi::OsStr;
 use std::fs;
 use std::fs::File;
 use std::process::Command;
@@ -8,60 +7,34 @@ use anyhow::Result;
 use anyhow::ensure;
 use tracing::info;
 
+use crate::git::cargo_build;
+use crate::git::checkout;
 use crate::git::git;
-use crate::git::repo_root;
+use crate::paths::Paths;
 
 pub fn run(sha: Option<&str>) -> Result<()> {
-    let root = repo_root()?;
+    let paths = Paths::discover()?;
     let sha = git(
-        &root,
+        &paths.root,
         [
             "rev-parse",
             &format!("{}^{{commit}}", sha.unwrap_or("HEAD")),
         ],
     )?;
-    let harness = root.join(".harness");
-    fs::create_dir_all(&harness)?;
+    fs::create_dir_all(&paths.state)?;
+    fs::create_dir_all(&paths.results)?;
 
-    let lock = File::create(harness.join("lock"))?;
+    let lock = File::create(paths.state.join("lock"))?;
     info!("waiting for the harness lock");
     lock.lock()?;
 
-    let worktree = harness.join("worktree");
-    git(&root, ["worktree", "prune"])?;
-    if worktree.exists() {
-        git(
-            &worktree,
-            ["checkout", "--quiet", "--detach", "--force", &sha],
-        )?;
-        git(&worktree, ["clean", "-fdxq"])?;
-    } else {
-        git(
-            &root,
-            [
-                OsStr::new("worktree"),
-                OsStr::new("add"),
-                OsStr::new("--quiet"),
-                OsStr::new("--detach"),
-                worktree.as_os_str(),
-                OsStr::new(&sha),
-            ],
-        )?;
-    }
-
+    let worktree = paths.state.join("worktree");
+    let target = paths.state.join("target");
+    checkout(&paths.root, &worktree, &sha)?;
     info!(sha, "building");
-    let target = harness.join("target");
-    let status = Command::new("cargo")
-        .args(["build", "--release", "--quiet", "-p", "test-harness"])
-        .current_dir(&worktree)
-        .env("CARGO_TARGET_DIR", &target)
-        .status()
-        .context("running cargo")?;
-    ensure!(status.success(), "building {sha} failed");
+    cargo_build(&worktree, &target, "test-harness")?;
 
-    let results = root.join("results");
-    fs::create_dir_all(&results)?;
-    let out = results.join(format!("{sha}.json"));
+    let out = paths.results.join(format!("{sha}.json"));
     info!(sha, "running the suite");
     let status = Command::new(target.join("release").join("test-harness"))
         .args(["suite", "--sha", &sha, "--out"])

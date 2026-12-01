@@ -1,6 +1,5 @@
 use std::ffi::OsStr;
 use std::path::Path;
-use std::path::PathBuf;
 use std::process::Command;
 
 use anyhow::Context;
@@ -35,9 +34,43 @@ where
     Ok(String::from_utf8(output.stdout)?.trim().to_string())
 }
 
-pub fn repo_root() -> Result<PathBuf> {
-    Ok(PathBuf::from(git(
-        Path::new("."),
-        ["rev-parse", "--show-toplevel"],
-    )?))
+pub fn checkout(root: &Path, worktree: &Path, revision: &str) -> Result<()> {
+    git(root, ["worktree", "prune"])?;
+    if worktree.exists() {
+        git(
+            worktree,
+            ["checkout", "--quiet", "--detach", "--force", revision],
+        )?;
+        git(worktree, ["clean", "-fdxq"])?;
+    } else {
+        git(
+            root,
+            [
+                OsStr::new("worktree"),
+                OsStr::new("add"),
+                OsStr::new("--quiet"),
+                OsStr::new("--detach"),
+                worktree.as_os_str(),
+                OsStr::new(revision),
+            ],
+        )?;
+    }
+
+    Ok(())
+}
+
+pub fn cargo_build(dir: &Path, target: &Path, package: &str) -> Result<()> {
+    let status = Command::new("cargo")
+        .args(["build", "--release", "--quiet", "-p", package])
+        .current_dir(dir)
+        .env("CARGO_TARGET_DIR", target)
+        .status()
+        .context("running cargo")?;
+    ensure!(
+        status.success(),
+        "building {package} in {} failed",
+        dir.display()
+    );
+
+    Ok(())
 }

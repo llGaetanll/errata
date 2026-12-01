@@ -12,7 +12,6 @@ libc.workspace = true
 er-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-test-gen.workspace = true
 test-metrics.workspace = true
 toml.workspace = true
 tracing.workspace = true

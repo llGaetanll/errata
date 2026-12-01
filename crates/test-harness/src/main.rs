@@ -1,13 +1,14 @@
 mod args;
 mod command;
+mod dataset;
+mod datasets;
 mod exact_fields;
-mod generate;
 mod git;
 mod history;
 mod memory;
 mod one_entity;
+mod paths;
 mod perf;
-mod profile;
 mod run;
 mod run_result;
 mod singletons;
@@ -32,11 +33,5 @@ fn main() -> Result<()> {
         Command::Run { sha } => run::run(sha.as_deref()),
         Command::Suite { sha, out } => suite::run_suite(&sha, out.as_deref()),
         Command::Log { n, resolver, size } => history::show(n, &resolver, size),
-        Command::Generate {
-            profile,
-            size,
-            seed,
-            out,
-        } => generate::generate(&profile, size, seed, &out),
     }
 }

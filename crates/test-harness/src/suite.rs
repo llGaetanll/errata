@@ -8,17 +8,17 @@ use anyhow::Result;
 use api_common::Resolution;
 use api_common::Resolver;
 use er_core::Er;
-use test_gen::Dataset;
-use test_gen::GENERATOR_VERSION;
-use test_gen::Generator;
 use test_metrics::Quality;
 use tracing::info;
 
+use crate::dataset::Dataset;
+use crate::datasets::dataset_dir;
+use crate::datasets::ensure_datasets;
 use crate::exact_fields::ExactFields;
 use crate::memory;
 use crate::one_entity::OneEntity;
+use crate::paths::Paths;
 use crate::perf::Perf;
-use crate::profile::load_profile;
 use crate::run_result::RunResult;
 use crate::singletons::Singletons;
 use crate::suite_config::SuiteConfig;
@@ -27,11 +27,14 @@ use crate::table;
 
 pub fn run_suite(sha: &str, out: Option<&Path>) -> Result<()> {
     let suite = SuiteConfig::load(Path::new("suite.toml"))?;
-    let profiles = suite
-        .profiles
-        .iter()
-        .map(|name| Ok((name.as_str(), load_profile(name)?)))
-        .collect::<Result<Vec<_>>>()?;
+    let paths = Paths::discover()?;
+    ensure_datasets(
+        &paths,
+        &suite.generator,
+        &suite.profiles,
+        &suite.sizes,
+        suite.seed,
+    )?;
     let resolvers = resolvers()?;
     let budget = Duration::from_secs(suite.budget_secs);
     let started = Instant::now();
@@ -51,8 +54,14 @@ pub fn run_suite(sha: &str, out: Option<&Path>) -> Result<()> {
         }
 
         let tier_started = Instant::now();
-        for (profile, config) in &profiles {
-            let dataset = Generator::new(config.clone(), suite.seed).generate(size);
+        for profile in &suite.profiles {
+            let dataset = Dataset::load(&dataset_dir(
+                &paths,
+                &suite.generator,
+                profile,
+                size,
+                suite.seed,
+            ))?;
             for resolver in &resolvers {
                 let run = measure(resolver.as_ref(), profile, size, &dataset)?;
                 info!(
@@ -71,7 +80,8 @@ pub fn run_suite(sha: &str, out: Option<&Path>) -> Result<()> {
 
     let results = SuiteResults {
         sha: sha.to_string(),
-        generator_version: GENERATOR_VERSION,
+        generator: Some(suite.generator.clone()),
+        generator_version: None,
         budget_secs: suite.budget_secs,
         elapsed_secs: started.elapsed().as_secs_f64(),
         max_size: tiers.last().map(|(size, _)| *size),

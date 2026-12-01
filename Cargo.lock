@@ -505,7 +505,6 @@ dependencies = [
  "libc",
  "serde",
  "serde_json",
- "test-gen",
  "test-metrics",
  "toml",
  "tracing",

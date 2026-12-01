@@ -17,7 +17,7 @@ hook measures every commit in the background.
     cargo test
     cargo run --release -p test-harness -- suite
     cargo run --release -p test-harness -- log -n 10 --size 100000
-    cargo run --release -p test-harness -- generate --profile mixed --size 100000 --out data/mixed-100k
+    cargo run --release -p test-gen -- --profile mixed --size 100000 --out data/mixed-100k
     cargo run --release -p er-core --example inspect -- data/mixed-100k
     cargo run --release -p er-core --example stages -- data/mixed-100k
 
