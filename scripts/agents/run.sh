@@ -30,9 +30,9 @@ measure() {
     "$harness" run --sha "$1" >>"$log" 2>&1
 }
 
-reattach() {
-    if [ -z "$(git -C "$root" status --porcelain)" ]; then
-        git -C "$root" checkout --quiet master
+finish() {
+    if [ "$detached" = 1 ] && ! git -C "$root" checkout --quiet master; then
+        say "could not reattach the main checkout to master, run git checkout master there"
     fi
     say "controller stopped"
 }
@@ -83,11 +83,13 @@ say "building the controller's harness"
 CARGO_TARGET_DIR="$root/.harness/controller-target" \
     cargo build --release --quiet --manifest-path "$controller/Cargo.toml" -p test-harness || exit 1
 
+detached=0
 if [ "$(git -C "$root" symbolic-ref -q HEAD)" = "refs/heads/master" ]; then
     git -C "$root" checkout --quiet --detach
-    trap reattach EXIT
-    trap 'exit 130' INT TERM
+    detached=1
 fi
+trap finish EXIT
+trap 'exit 130' INT TERM
 
 failures=0
 while [ ! -e "$stop" ]; do
