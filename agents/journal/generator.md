@@ -1194,3 +1194,29 @@ real), one-letter middles 5988 (5370 real). Next candidates: the
 registry dropping one part of a compound surname (last name different
 876 vs 1511 real), birth_decade 1990s (7605 vs 5727 real),
 residents_per_address 5+ (1382 vs 668 real).
+
+## 2026-12-01: voters moving out of state are cancelled (discarded)
+
+Real dev records are all in NC (513171 NC, 2 other, the rest blank), and
+pairs never disagree on state: 17938 exact, 2062 one missing (removed).
+Generated pairs have 539 close (two-letter codes differ) from moves across
+a state line, which a state registry never records: the voter registers
+in the new state and NC cancels the old registration. Tried a source rate
+`moved_away`: a voter whose last-snapshot address is in a different state
+than the first snapshot's is removed in the last snapshot, the rest kept
+as deadwood at their last in-state address. Dev realism seeds 7/8/9
+baseline 0.9845/0.9847/0.9843 (mean 0.98450); moved_away/removed
+0.8/0.02 0.98353; 0.0/0.02 (all deadwood) 0.98300; without the deadwood
+branch (rest keep the new address) 1.0/0.02 0.98293, 1.0/0.01 0.98367,
+1.0/0.0 0.98373, 0.9/0.01 0.98413. Agreement/state then matches
+(one missing 1914-2036, distance 0.027 -> 0.001-0.007), but the
+cross-state pairs were padding city/street/zip "different": with them
+removed city exact 11555 vs 11113 real, street exact 8264 vs 7556, and
+removed singletons push missing/city per record 2549 -> 3087 (1947 real).
+Stale in-state addresses are worse still (city distance 0.050). Real
+pairs change address more often within the state than generated ones do,
+so cross-state moves stand in for missing in-state moves. Next
+candidates: raise in-state moves first (move_rate, SAME_STATE share),
+then retry cancellation; the registry dropping one part of a compound
+surname (last name different 859 vs 1511 real); birth_decade 1990s (7559
+vs 5727 real); residents_per_address 5+ (1358 vs 668 real).
