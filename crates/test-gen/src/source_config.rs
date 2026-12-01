@@ -13,6 +13,8 @@ pub struct SourceConfig {
     pub name: String,
     pub weight: f64,
     pub years: [u32; 2],
+    #[serde(default)]
+    pub min_age: u32,
     pub fields: Vec<Field>,
     pub date_format: DateFormat,
     pub phone_format: PhoneFormat,

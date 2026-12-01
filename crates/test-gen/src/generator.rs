@@ -67,8 +67,9 @@ impl Generator {
             for person in &household.members {
                 let count = self.record_count().min(size - observations.len());
                 for _ in 0..count {
-                    let (source, fields) = self.observe(person, &household);
-                    observations.push((person_id, source, fields));
+                    if let Some((source, fields)) = self.observe(person, &household) {
+                        observations.push((person_id, source, fields));
+                    }
                 }
                 person_id += 1;
                 if observations.len() == size {
@@ -248,13 +249,16 @@ impl Generator {
         &mut self,
         person: &Person,
         household: &Household,
-    ) -> (String, BTreeMap<String, String>) {
+    ) -> Option<(String, BTreeMap<String, String>)> {
         let source = &self.config.sources[self.sources.sample(&mut self.rng)];
         let [from, to] = source.years;
-        let year = if person.dob.year <= to {
-            self.rng.random_range(from.max(person.dob.year)..=to)
-        } else {
+        let adult = person.dob.year + source.min_age;
+        let year = if adult <= to {
+            self.rng.random_range(from.max(adult)..=to)
+        } else if source.min_age == 0 {
             person.dob.year
+        } else {
+            return None;
         };
         let noise = &source.noise;
         let address = household.addresses.at(year);
@@ -342,6 +346,6 @@ impl Generator {
             }
         }
 
-        (source.name.clone(), fields)
+        Some((source.name.clone(), fields))
     }
 }
