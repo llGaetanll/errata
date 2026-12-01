@@ -95,7 +95,7 @@ impl Generator {
         let end = self.config.end_year;
         let surname = self.names.last(&mut self.rng);
         let head_sex = self.sex();
-        let head_year = self.rng.random_range(end - 80..=end - 22);
+        let head_year = self.rng.random_range(end - MAX_AGE..=end - 22);
         let mut head = self.person(head_sex, head_year, surname);
 
         let mut members = Vec::new();
@@ -199,6 +199,10 @@ impl Generator {
             }
         }
         let email = (self.config.end_year - year >= 13).then(|| self.email(first_name, surname));
+        let death = (self.config.start_year.max(year)..=self.config.end_year).find(|&now| {
+            let hazard = (GOMPERTZ_BASE + GOMPERTZ_SLOPE * f64::from(now - year)).exp();
+            self.rng.random_bool(hazard.min(1.0))
+        });
 
         Person {
             first_name,
@@ -206,6 +210,7 @@ impl Generator {
             suffix: None,
             sex,
             dob: Date { year, month, day },
+            death,
             surnames: History::new(surname),
             phones,
             email,
@@ -271,15 +276,22 @@ impl Generator {
         let source_index = self.sources.sample(&mut self.rng);
         let source = &self.config.sources[source_index];
         let [from, to] = source.years;
+        let alive_until = person.death.map_or(to, |death| death.saturating_sub(1));
+        if alive_until < from {
+            return None;
+        }
         let adult = person.dob.year + source.min_age;
         let year = if source.snapshots && adult <= to {
+            if alive_until < to && !(adult <= from && index % 2 == 1) {
+                return None;
+            }
             if adult <= from && index % 2 == 1 {
                 from
             } else {
                 to
             }
-        } else if adult <= to {
-            self.rng.random_range(from.max(adult)..=to)
+        } else if adult <= alive_until {
+            self.rng.random_range(from.max(adult)..=alive_until)
         } else if source.min_age == 0 {
             person.dob.year
         } else {
@@ -387,6 +399,9 @@ impl Generator {
     }
 }
 
+const MAX_AGE: u32 = 105;
+const GOMPERTZ_BASE: f64 = -10.2;
+const GOMPERTZ_SLOPE: f64 = 0.09;
 const MIDDLE_INITIAL: u64 = 1 << 48;
 const REMOVED: u64 = 1 << 49;
 const REMOVED_STREET: &str = "REMOVED";

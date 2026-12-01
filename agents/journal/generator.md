@@ -195,3 +195,20 @@ seed 9 0.9444 -> 0.9501. surnames_at_shared_address 0.187 -> off the top
 list; residents_per_address 0.07 remains (too few 3-resident addresses).
 Next candidates: retry mortality (birth_decade 0.193) now that shared
 addresses have unrelated co-residents, first name concentration (0.109).
+
+## 2026-12-01: mortality, retried after housemates
+
+Real dev entities born in the 1920s appear only in the 2016 snapshot 91%
+of the time (1930s 65%, 1960s 45%): old voters die and are purged. Heads
+were drawn at most 80 years old and nobody died. Retried the discarded
+mortality: heads up to 105, a Gompertz hazard exp(-10.2 + 0.09 age) from
+the start year, and no observation in or after the death year. Moving a
+dead voter's 2025 record to 2016 gave snapshot pairs in the same year and
+hurt street agreement 0.156 -> 0.201 (seed 7 0.9492); dropping it instead
+keeps every real-like pair one 2016 and one 2025 record. Dev realism seed 7
+0.9495 -> 0.9519, seed 8 0.9492 -> 0.9507, seed 9 0.9501 -> 0.9515;
+birth_decade 0.193 -> 0.113. surnames_at_shared_address returned at 0.085
+(widowed single residents). Still too young: 1990s 16.5% vs 11.5% real,
+2000s 10% vs 5.7%, nothing before 1920 vs 2% real. Next candidates: first
+name concentration (0.104), age-linked removal (real removals skew old and
+young), too many 5+ resident addresses.

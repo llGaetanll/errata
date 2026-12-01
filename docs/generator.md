@@ -29,6 +29,11 @@ those people's last-snapshot record is a removed registration, with street
 and has no other missing address fields, as NC voter files redact the
 address of voters removed from the rolls and never leave it blank otherwise.
 
+Household heads are 22 to 105 years old at the end year. Each person dies
+by a Gompertz hazard exp(-10.2 + 0.09 age) per year from the start year,
+and no source observes anyone in or after their year of death: a snapshot
+source keeps their first-snapshot record and drops the last one.
+
 A household without a partner has an unrelated housemate 40% of the time
 (`roommate_rate`): an adult of either sex within eight years of the head's
 age, with their own surname, who moves with the household. These stand for
