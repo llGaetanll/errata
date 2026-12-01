@@ -383,6 +383,18 @@ impl Generator {
             && year > from
             && (deceased || persists(person, source_index, REMOVED, source.removed));
 
+        let typo_key = person.seed
+            ^ ((source_index as u64) << 32)
+            ^ TYPO
+            ^ if year == to
+                && year > from
+                && persists(person, source_index, REKEYED, source.rekeyed)
+            {
+                REKEYED
+            } else {
+                0
+            };
+
         let registered = source.snapshots.then(|| {
             let mut rng =
                 ChaCha8Rng::seed_from_u64(person.seed ^ ((source_index as u64) << 32) ^ REREGISTER);
@@ -470,9 +482,7 @@ impl Generator {
                 }
                 Field::Sex => person.sex.code().to_string(),
                 Field::Dob => {
-                    let mut rng = ChaCha8Rng::seed_from_u64(
-                        person.seed ^ ((source_index as u64) << 32) ^ TYPO ^ field as u64,
-                    );
+                    let mut rng = ChaCha8Rng::seed_from_u64(typo_key ^ field as u64);
                     let dob = if source.snapshots && rng.random_bool(noise.typo) {
                         person.dob.mistyped(&mut rng)
                     } else {
@@ -519,9 +529,7 @@ impl Generator {
                     ..*noise
                 };
                 let value = corrupt(field, value, &noise, &mut self.rng);
-                let mut rng = ChaCha8Rng::seed_from_u64(
-                    person.seed ^ ((source_index as u64) << 32) ^ TYPO ^ field as u64,
-                );
+                let mut rng = ChaCha8Rng::seed_from_u64(typo_key ^ field as u64);
                 if carried && rng.random_bool(typo_rate) {
                     typo(&value, &mut rng)
                 } else {
@@ -565,6 +573,7 @@ const MAIDEN_APPENDED: u64 = 1 << 52;
 const REREGISTER: u64 = 1 << 53;
 const REGISTERED: u64 = 1 << 54;
 const DECEASED: u64 = 1 << 55;
+const REKEYED: u64 = 1 << 56;
 const REMOVED_STREET: &str = "REMOVED";
 
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {

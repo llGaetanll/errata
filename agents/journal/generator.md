@@ -1011,3 +1011,25 @@ registration, not households. On seed 7 sex 0.032 -> 0.010 (49.7% F,
 corrections between snapshots (real close 0.25% of pairs vs 0.02%),
 birth_decade (1990s 15% vs 11.5% real), residents_per_address 5+ (3.4% vs
 1.7% real).
+
+## 2026-12-01: the registry rekeys names and birth dates
+
+Real dev pairs differ by a spelling in first name 0.7% (139 per 20000)
+and last name 0.25% (50), and in birth year by 2+ years 28 times;
+generated 45, 2, and 0, since registry typos were carried unchanged to
+both snapshots. Real spelling fixes go both ways (SCHNIDT/SCHMIDT,
+SMYRE/SMVRE) and happen as often for voters who kept their street (2.95
+per 1000 for last name) as for movers (3.06), so they are not
+re-registrations at a new address but records re-entered or corrected,
+for example on a DMV match. New source `rekeyed` rate, drawn once per
+person and source: the last snapshot's first name, last name, and birth
+date draw fresh typos. Dev realism seeds 7/8/9: baseline
+0.9827/0.9822/0.9824 (mean 0.9824); 0.1 0.9828/0.9823/0.9826; 0.2
+0.9829/0.9824/0.9827 (0.9827); 0.3 0.9829/0.9824/0.9826; 0.5
+0.9828/0.9823/0.9825. Seeds 10/11/12 baseline 0.9831/0.9830/0.9822, 0.2
+0.9833/0.9832/0.9824. Kept 0.2: on seed 7 first name close 45 -> 116,
+last name close 2 -> 66, birth year different 0 -> 34 (close 6 vs 75
+real, which is mostly the 2016 age-derived year). Next candidates:
+birth_decade (1990s 7691 vs 5727 real), residents_per_address 5+ (1343 vs
+668 real), removed voters young and old (one missing 8.0% vs 10.3% real,
+1980s-1990s 2.5% vs 5% real).

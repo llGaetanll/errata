@@ -23,6 +23,11 @@ extracts come from the same registration record. The birth date is
 carried the same way, and its typo replaces one digit while keeping a valid
 date, as the registry stores a date, not free text. Other fields are typed
 anew per record, since addresses and phones are rekeyed on each update.
+A source's `rekeyed` rate, drawn once per person and source, re-enters
+the name and birth date in the last snapshot with fresh typos, so a 2016
+misspelling is corrected or a new one appears. The registry uses 0.2: real
+NC pairs differ by a spelling or a birth year about 0.3% of the time
+whether or not the voter moved.
 
 A source's `withheld` rates are drawn once per person and source: a person
 who withholds a field never has it in that source's records, on top of the

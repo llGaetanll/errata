@@ -49,6 +49,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub reregister: f64,
     #[serde(default)]
+    pub rekeyed: f64,
+    #[serde(default)]
     pub noise: NoiseConfig,
 }
 
