@@ -382,7 +382,7 @@ impl Generator {
                     let nicknames = self.names.nicknames(person.first_name);
                     if !nicknames.is_empty() && self.rng.random_bool(noise.nickname) {
                         nicknames[self.rng.random_range(0..nicknames.len())].to_string()
-                    } else if self.rng.random_bool(noise.initial / 4.0) {
+                    } else if self.rng.random_bool(noise.first_initial()) {
                         initial(person.first_name)
                     } else {
                         person.first_name.to_string()

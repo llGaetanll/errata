@@ -39,6 +39,11 @@ A source's `middle_initial` rate is also drawn once per person and source:
 those people have only their middle initial on file in that source. The
 registry uses 10%, since many voters write just an initial on the form.
 
+The `first_initial` noise rate is the chance a record has only the first
+initial, defaulting to a quarter of `initial`. The registry almost never
+abbreviates the first name (0.01%), but writes a nickname from the table
+in 1.5% of records (JIM for JAMES), as a voter fills in the name they go by.
+
 A source's `maiden_middle` rate is drawn per record: a person whose surname
 changed at marriage has their birth surname as middle name in that record.
 The registry uses 80%, as NC women often register their maiden name as a

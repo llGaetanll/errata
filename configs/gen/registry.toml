@@ -40,4 +40,4 @@ maiden_appended = 0.1
 removed = 0.08
 duplicate = 0.25
 lingering = 0.3
-noise = { typo = 0.01, initial = 0.02 }
+noise = { typo = 0.01, initial = 0.02, first_initial = 0.0001, nickname = 0.015 }

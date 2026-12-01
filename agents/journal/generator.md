@@ -723,3 +723,22 @@ differ by one year 0.4% of the time, but that comes from the 2016 file
 giving age instead of a birth date (reference preparation), not from the
 registry. Next candidates: surname concentration (top 1000 short), Hispanic
 double surnames from birth, registry nicknames and middle-name-as-first.
+
+## 2026-12-01: registry nicknames replace first initials
+
+Real dev pairs disagree on first name 1.3% of the time: spelling 0.52%,
+truncations (STEVE/STEVEN, VICKI/VICKIE) 0.29%, middle name as first
+0.15%, table nicknames 0.12%, initials only 0.025%. Generated registry
+pairs disagreed 1.04%, all from the first initial (`initial / 4`). In the
+reference's agreement/first_name buckets real pairs are 0.69% close and
+0.66% different; generated were 1.04% close and 0.01% different. Added
+noise `first_initial` (default `initial / 4`, so other profiles are
+unchanged) and set the registry to 0.0001 with nickname 0.015. Initials
+removed alone: mean 0.9787; nickname 0.05 0.9781, 0.02 0.9786, 0.01
+0.9792 (agreement/first_name unchanged at 0.007), 0.015
+0.9792/0.9790/0.9783/0.9793/0.9795/0.9788 (mean 0.9790, baseline
+0.9788/0.9785/0.9785/0.9796/0.9790/0.9792 mean 0.9789). At 0.015
+agreement/first_name 0.007 -> 0.004 on every seed; seed 7 buckets close
+0.29%, different 0.73%. Next candidates: close first-name variants
+between snapshots (spelling, truncations, 0.4% short), middle name as
+first (0.15%), surname concentration, Hispanic double surnames.
