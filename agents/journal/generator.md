@@ -1291,3 +1291,27 @@ changing surname at divorce or remarriage (6.4% of pairs, GRAY -> RIDDLE,
 some reverting to the 2016 middle name), the registry dropping one part
 of a compound surname (193 shrank, 577 grew per 125980 pairs),
 birth_decade 1990s.
+
+## 2026-12-01: newlyweds move into a new home (discarded)
+
+Real dev pairs that change surname almost always change street too: of
+6704 women with a different last name, 6638 moved (99%). Generated
+surname changes kept the street 30% of the time (172 of 565 women on seed
+7), since the partner is in the household from the start and the
+marriage does not move it. Real women change surname by birth decade
+0.6% (1920s), 2.8% (1950s), 7.4% (1960s), 12% (1970s), 21% (1980s), 27%
+(1990s), men 0.2% to 0.7%; 397 women in 2016 had as middle name the
+surname they carry now (divorce reverting to the maiden name). Tried:
+the household moves in the partner's marriage year. Dev realism seeds
+7-12 baseline 0.98511/0.98525/0.98492/0.98550/0.98510/0.98522 (mean
+0.98518); with move_rate 0.1 0.98404/0.98379/0.98309/0.98330/0.98281/
+0.98349 (0.98342: street exact 7925 -> 7364 vs 7556 real, city and zip
+worse); move_rate 0.09 0.98500/0.98485/0.98529/0.98521/0.98521/0.98568
+(0.98521, noise: street better 0.018 -> 0.016, zip and middle name
+worse); 0.08 mean 0.98369. Noticed: generated partners marry uniformly
+from 20 to the end year, so women born in the 1920s-1940s change surname
+between snapshots 2-3% of the time (real under 1.4%) and 1990s women only
+10% (real 27%). Next candidates: marriage at realistic ages (most in the
+twenties and early thirties), then retry the wedding move; divorce with
+reversion to the maiden name; the registry dropping one part of a
+compound surname; birth_decade 1990s (7673 vs 5727 real).
