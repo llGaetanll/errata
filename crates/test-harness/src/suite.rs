@@ -6,6 +6,7 @@ use std::time::Instant;
 
 use anyhow::Result;
 use api_common::Resolver;
+use er_core::Er;
 use test_gen::Dataset;
 use test_gen::GENERATOR_VERSION;
 use test_gen::Generator;
@@ -96,6 +97,7 @@ pub fn run_suite(sha: &str, out: Option<&Path>) -> Result<()> {
 
 fn resolvers() -> Vec<Box<dyn Resolver>> {
     vec![
+        Box::new(Er::default()),
         Box::new(Singletons),
         Box::new(OneEntity),
         Box::new(ExactFields::new(

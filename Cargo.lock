@@ -151,6 +151,9 @@ dependencies = [
 [[package]]
 name = "er-core"
 version = "0.1.0"
+dependencies = [
+ "api-common",
+]
 
 [[package]]
 name = "getrandom"
@@ -431,6 +434,7 @@ dependencies = [
  "anyhow",
  "api-common",
  "clap",
+ "er-core",
  "serde",
  "serde_json",
  "test-gen",

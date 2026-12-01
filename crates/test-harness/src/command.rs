@@ -25,7 +25,7 @@ pub enum Command {
         #[arg(short, default_value_t = 10)]
         n: usize,
         /// Resolver to show
-        #[arg(long, default_value = "exact-name-dob")]
+        #[arg(long, default_value = "er")]
         resolver: String,
         /// Dataset size to show, defaults to the smallest
         #[arg(long)]
