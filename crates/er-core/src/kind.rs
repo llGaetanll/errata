@@ -57,6 +57,14 @@ impl Kind {
                         forms.extend(nicknames.forms(&variant));
                     }
                 }
+                let sounded = name
+                    .replace("ph", "f")
+                    .replace("ck", "k")
+                    .replace('c', "k")
+                    .replace('z', "s");
+                if sounded != name && !forms.iter().any(|form| *form == sounded) {
+                    forms.extend(nicknames.forms(&sounded));
+                }
                 Some(Value::Name {
                     forms,
                     name: name.into(),

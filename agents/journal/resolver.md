@@ -87,3 +87,19 @@ mixed 0.967 to 0.969, lookalike 0.960 to 0.962, clean 0.996 unchanged;
 precision unchanged; mean about 0.9588 to 0.9603. Worst 1M time 1774ms.
 Landed. Untried next: clipped forms (a given name of three or more letters
 that prefixes the other), and OCR "m"/"rn" in family names.
+
+## 2026-12-01: sound-alike consonant spellings in given names
+
+Hypothesis: "ph"/"f", "c"/"k" and "z"/"s" spell the same sounds
+("phred"/"fred", "cim"/"kim", "jephfrey"/"jeffrey"), so a given name also
+gets the forms of its spelling with "ph" as "f", "ck" and "c" as "k", and
+"z" as "s". Among probable noisy pairs with different first names, the
+rewrite equalizes 95 true pairs and no false ones; clipped prefixes, the
+other untried idea, equalize only 15 true and 2 false. F1 at 100000
+(gen-v103): noisy 0.914 to 0.919 (recall 0.845 to 0.853), mixed 0.969 to
+0.971, lookalike 0.962 to 0.963, clean 0.996 unchanged; precision
+unchanged; mean 0.9603 to 0.9623. Worst 1M time on the same machine 1727ms
+to 1887-1967ms, since the new forms also block (1M lookalike pairs 7.14M
+to 7.40M). Landed. Untried next: transposed three-letter given names
+("ana"/"naa", "lee"/"ele", 53 true and 0 false), OCR "m"/"rn" in family
+names.
