@@ -46,4 +46,5 @@ lingering = 0.3
 deceased_removed = 0.5
 reregister = 0.08
 rekeyed = 0.2
+aged_snapshots = true
 noise = { typo = 0.01, initial = 0.02, first_initial = 0.0001, nickname = 0.015 }

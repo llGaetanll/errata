@@ -19,6 +19,14 @@ impl Date {
         }
     }
 
+    pub(crate) fn aged(self, on_new_year: u32) -> Self {
+        let age = on_new_year - self.year - u32::from(self.month > 1 || self.day > 1);
+        Self {
+            year: on_new_year - 1 - age,
+            ..self
+        }
+    }
+
     pub(crate) fn mistyped(self, rng: &mut impl Rng) -> Self {
         for _ in 0..16 {
             let mut digits = [

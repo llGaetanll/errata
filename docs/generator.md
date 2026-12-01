@@ -28,6 +28,10 @@ the name and birth date in the last snapshot with fresh typos, so a 2016
 misspelling is corrected or a new one appears. The registry uses 0.2: real
 NC pairs differ by a spelling or a birth year about 0.3% of the time
 whether or not the voter moved.
+A source with `aged_snapshots` publishes age as of the next New Year in
+every snapshot but the last, and the birth year is read back from it, so
+a voter born on January 1 appears a year older. The registry sets it: NC's
+2016 extract carries age, not birth date.
 
 A source's `withheld` rates are drawn once per person and source: a person
 who withholds a field never has it in that source's records, on top of the

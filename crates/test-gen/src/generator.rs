@@ -488,6 +488,11 @@ impl Generator {
                     } else {
                         person.dob
                     };
+                    let dob = if source.aged_snapshots && year < to {
+                        dob.aged(year + 1)
+                    } else {
+                        dob
+                    };
                     let date = if self.rng.random_bool(noise.day_month_swap) {
                         dob.day_month_swapped()
                     } else {

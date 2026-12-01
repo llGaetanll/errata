@@ -1107,3 +1107,22 @@ too large. Next candidates: the registry dropping one part of a compound
 surname (agreement/last_name different 876 vs 1511 real), then retry
 double surnames; birth_decade (1990s 7606 vs 5727 real),
 residents_per_address 5+ (1382 vs 668 real).
+
+## 2026-12-01: the 2016 snapshot records age, not birth date
+
+Real dev pairs differ in birth year by one 75 times per 20000 vs 6
+generated. Almost all are the current year one above the 2016 year (474
+of 109432 pairs, 0.43%), at 0.26-0.38% for births from 1950 on and rising
+for older voters (0.58% 1940s, 0.89% 1930s, 1.6% 1920s). The 2016 extract
+carries age, read back as the year before the snapshot minus age, so the
+age is as of the next New Year and only voters born on January 1 come out
+a year older; the rise with age fits registrars recording unknown birth
+dates as January 1. New source `aged_snapshots`: every snapshot but the
+last reports the year read back that way. Dev realism seeds 7/8/9:
+baseline 0.9842/0.9843/0.9839 (mean 0.9841); new 0.9843/0.9844/0.9839
+(0.9842). Seeds 10/11/12 0.9847/0.9839/0.9839 -> 0.9848/0.9840/0.9840.
+Draws no randomness, so the gain is not noise. On seed 7 birth year close
+6 -> 67 (75 real). Next candidates: January 1 placeholder birth dates for
+older registrants, the registry dropping one part of a compound surname
+(last name different 876 vs 1511 real), birth_decade (1990s 7606 vs 5727
+real), residents_per_address 5+ (1382 vs 668 real).
