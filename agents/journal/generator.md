@@ -1336,3 +1336,31 @@ surname (daughters born before the end year minus 20), then realistic
 marriage ages; divorce with reversion to the maiden name for women in
 their 40s-60s; the registry dropping one part of a compound surname;
 birth_decade 1990s.
+
+## 2026-12-01: daughters marry and move out (discarded)
+
+The last entry found that only a head's partner ever changes surname.
+Tried: each daughter (daughter_marriage_rate 0.7) marries at 19 plus a
+gamma(2, 3.5) wait, takes a new surname (compound at
+compound_surname_rate), and moves at the wedding to her own address near
+the parents', which then moves at move_rate. Dev realism seeds 7-12
+baseline mean 0.98518; daughter alone 0.9806/0.9805/0.9814/0.9819/0.9809/
+0.9811 (mean 0.9811); with a husband joining her new home (born -1 to +4
+years from her, his own address before the wedding) 0.9801/0.9801/0.9803/
+0.9798/0.9794/0.9803 (mean 0.9800). On seed 7, agreement/last_name improved
+(different 882 -> 1233, real 1511) but residents_per_address got worse:
+1/2/3/4/5+ base 20387/17386/4939/1527/447, alone 28106/16759/4094/902/220,
+with husband 22383/20644/3612/794/200 (real 17813/14277/4594/1568/668).
+Taking daughters out empties the large households that are already too
+rare, and only daughters leave, so the husbands skew sex. Middle names
+also got worse (different 1137 -> 1852, real 1005): the registry puts the
+maiden name in the middle of 80% of married records, drawn per record. In
+real dev pairs, of women whose surname changed between snapshots, 4996
+kept the same middle, 1960 got the old surname as middle, 437 had the new
+surname as the old middle (reversion), 284 lost a middle, and 1208 had a
+different middle. So a name change between snapshots keeps the middle
+about 60% of the time, but generated changes keep it 20%. Next candidates:
+the maiden middle as a per-person choice that a registry update rarely
+adds (this blocks any surname change between snapshots); households that
+grow (couples having children after the start year) before children can
+leave; then children of both sexes leaving home, with daughters marrying.
