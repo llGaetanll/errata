@@ -1617,3 +1617,24 @@ pairs of older people, and generated moves do not depend on the
 member's age, so the pairs lose movers that real young pairs have. Retry
 both after moves depend on age, which needs grown children to leave the
 parental household first.
+
+## 2026-12-01: a blank sex comes with a blank middle name (discarded)
+
+Real dev records with sex U leave the middle name blank far more often
+than others: singletons 29.6% vs 8.8%, the U side of one-U pairs 11.5%
+vs 5.9%, both-U pairs 14.5%. Generated U records miss it 7% like the
+rest, and missing/middle_name is low (3456 vs 3928 real on seed 7).
+Tried a source rate `middle_blank_with_sex`: a record whose sex is
+missing or withheld drops the middle name, keyed per person and year.
+Dev realism seeds 7-12 baseline 0.98709/0.98758/0.98733/0.98681/
+0.98680/0.98648 (mean 0.98701); 0.1 mean 0.98698; 0.2 0.98681; 0.3
+0.98648. Only on forms filed after the first snapshot (registered after
+2016): 0.3 0.98706/0.98752/0.98723/0.98682/0.98677/0.98648 (0.98698),
+0.5 0.98678. At 0.5 restricted, seed 7 missing/middle_name matches
+(3934) but agreement/middle_name one missing 535 -> 807 (573 real): the
+generated per-record sex blank lands in pairs, while in real data the
+excess is mostly in current-only voters. Real U is also age dependent
+(current snapshot 3% of 1940s births, 11% 1980s, 14% 1990s; generated a
+flat 4%), so the missing piece is new young registrants skipping
+optional fields. Retry after sex blanks depend on registration age and
+recency rather than a flat per-record rate.
