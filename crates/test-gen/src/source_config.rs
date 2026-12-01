@@ -15,6 +15,8 @@ pub struct SourceConfig {
     pub years: [u32; 2],
     #[serde(default)]
     pub min_age: u32,
+    #[serde(default)]
+    pub snapshots: bool,
     pub fields: Vec<Field>,
     pub date_format: DateFormat,
     pub phone_format: PhoneFormat,

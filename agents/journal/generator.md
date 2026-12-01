@@ -20,3 +20,17 @@ it to 17 for registry; people too young for a source's window get no record
 from it. Dev realism 0.9102 -> 0.9127, birth_decade gap 0.288 -> 0.204.
 Remaining birth_decade gap: real has many voters born before 1945 (heads
 are drawn at most 80 years old) and fewer born in the 1990s.
+
+## 2026-12-01: registry is two snapshots
+
+The real data pairs each voter's 2016 record with today's, a 9-year gap;
+the registry drew years uniformly from 2015-2025, so a person's records were
+about 3.7 years apart and agreed on street far too often (26% different vs
+60% real). Added a source `snapshots` flag: records alternate between the
+window's first and last year. Registry window is now [2016, 2025]. Picking
+the snapshot at random per record made it worse (0.9119), since half the
+pairs shared a year. Alternating: dev realism 0.9127 -> 0.9219; street
+0.346 -> 0.193, city 0.297 -> 0.219, zip 0.192 -> 0.105. Worse:
+surnames_at_shared_address 0.122 -> 0.187, state 0.100 -> 0.172 (moves
+across states; real has none, only one-missing). Next candidates: moves
+should stay in state, phone agreement, birth decades before 1945.

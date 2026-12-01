@@ -16,8 +16,9 @@ phone_change_rate = 0.05
 [[sources]]
 name = "registry"
 weight = 1.0
-years = [2015, 2025]
+years = [2016, 2025]
 min_age = 17
+snapshots = true
 fields = ["first_name", "middle_name", "last_name", "suffix", "sex", "dob", "phone", "street", "city", "state", "zip"]
 date_format = "iso"
 phone_format = "digits"
