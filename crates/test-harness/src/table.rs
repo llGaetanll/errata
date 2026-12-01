@@ -18,7 +18,7 @@ pub fn write_header(out: &mut impl Write) -> io::Result<()> {
         "entities",
         "ms",
         "rec/s",
-        "heap_mb",
+        "mem_mb",
         "pairs"
     )
 }
@@ -41,7 +41,7 @@ pub fn write_row(out: &mut impl Write, run: &RunResult, delta: Option<f64>) -> i
         entities,
         run.perf.median_ms,
         run.perf.records_per_sec,
-        run.perf.peak_heap_bytes as f64 / 1_048_576.0,
+        run.perf.peak_memory_bytes as f64 / 1_048_576.0,
         run.perf
             .candidate_pairs
             .map_or_else(|| "-".to_string(), |pairs| pairs.to_string())

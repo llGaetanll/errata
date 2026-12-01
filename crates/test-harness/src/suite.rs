@@ -14,8 +14,8 @@ use test_gen::Generator;
 use test_metrics::Quality;
 use tracing::info;
 
-use crate::ALLOC;
 use crate::exact_fields::ExactFields;
+use crate::memory;
 use crate::one_entity::OneEntity;
 use crate::perf::Perf;
 use crate::profile::load_profile;
@@ -149,7 +149,7 @@ fn measure(
         perf: Perf {
             median_ms: median.as_secs_f64() * 1000.0,
             records_per_sec: size as f64 / median.as_secs_f64().max(1e-9),
-            peak_heap_bytes: peak,
+            peak_memory_bytes: peak,
             repeats,
             candidate_pairs: resolution.candidate_pairs,
         },
@@ -157,10 +157,12 @@ fn measure(
 }
 
 fn timed(resolver: &dyn Resolver, dataset: &Dataset) -> (Resolution, Duration, usize) {
-    ALLOC.reset_peak();
+    memory::reset_peak();
+    let base = memory::resident_bytes("VmRSS:").unwrap_or(0);
     let started = Instant::now();
     let resolution = resolver.resolve(&dataset.records);
     let elapsed = started.elapsed();
+    let peak = memory::resident_bytes("VmHWM:").unwrap_or(base);
 
-    (resolution, elapsed, ALLOC.peak_since_reset())
+    (resolution, elapsed, peak.saturating_sub(base))
 }

@@ -4,8 +4,8 @@ mod exact_fields;
 mod generate;
 mod git;
 mod history;
+mod memory;
 mod one_entity;
-mod peak_alloc;
 mod perf;
 mod profile;
 mod run;
@@ -21,10 +21,6 @@ use clap::Parser;
 
 use crate::args::Args;
 use crate::command::Command;
-use crate::peak_alloc::PeakAlloc;
-
-#[global_allocator]
-static ALLOC: PeakAlloc = PeakAlloc::new();
 
 fn main() -> Result<()> {
     tracing_subscriber::fmt()
