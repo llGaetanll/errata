@@ -430,10 +430,18 @@ impl Generator {
                 }
                 Field::Sex => person.sex.code().to_string(),
                 Field::Dob => {
-                    let date = if self.rng.random_bool(noise.day_month_swap) {
-                        person.dob.day_month_swapped()
+                    let mut rng = ChaCha8Rng::seed_from_u64(
+                        person.seed ^ ((source_index as u64) << 32) ^ TYPO ^ field as u64,
+                    );
+                    let dob = if source.snapshots && rng.random_bool(noise.typo) {
+                        person.dob.mistyped(&mut rng)
                     } else {
                         person.dob
+                    };
+                    let date = if self.rng.random_bool(noise.day_month_swap) {
+                        dob.day_month_swapped()
+                    } else {
+                        dob
                     };
                     date.format(source.date_format)
                 }
@@ -462,7 +470,11 @@ impl Generator {
                 let typo_rate = noise.typo;
                 let carried = matches!(field, Field::FirstName | Field::LastName);
                 let noise = NoiseConfig {
-                    typo: if carried { 0.0 } else { typo_rate },
+                    typo: if carried || field == Field::Dob {
+                        0.0
+                    } else {
+                        typo_rate
+                    },
                     ..*noise
                 };
                 let value = corrupt(field, value, &noise, &mut self.rng);

@@ -19,7 +19,9 @@ extract carries some voters twice, today's never does.
 
 A snapshot source's name typos are drawn once per person and source: a
 misspelled first or last name stays misspelled in every snapshot, as both
-extracts come from the same registration record. Other fields are typed
+extracts come from the same registration record. The birth date is
+carried the same way, and its typo replaces one digit while keeping a valid
+date, as the registry stores a date, not free text. Other fields are typed
 anew per record, since addresses and phones are rekeyed on each update.
 
 A source's `withheld` rates are drawn once per person and source: a person

@@ -705,3 +705,21 @@ compounds land there. Next candidates: surname concentration (too few
 records on top-1000 surnames), Hispanic double surnames from birth (the
 male compounds, about 16% of real), registry nicknames and
 middle-name-as-first.
+
+## 2026-12-01: registry birth date typos stay valid dates
+
+Generated registry records had 335 malformed birth dates on seed 7
+(51940-01-01, 194-12-01, 200-207-27) from the generic typo, which inserts
+and deletes characters, so 205 records read as missing a birth year (real
+5) and agreement/birth_year one missing was 170 pairs vs 2 real. A
+registry stores the birth date as a date, keyed once at registration.
+In a snapshot source the dob typo is now drawn once per person and source
+like name typos, and replaces one digit as long as the date stays valid.
+Dev realism seeds 7-12: baseline 0.9783/0.9783/0.9788/0.9792/0.9791/0.9785
+(mean 0.9787), new 0.9788/0.9785/0.9785/0.9796/0.9790/0.9792 (mean
+0.9789). missing/birth_year 0.004 -> 0 and agreement/birth_year 0.009
+left the list; generated pairs now always agree on birth year. Real pairs
+differ by one year 0.4% of the time, but that comes from the 2016 file
+giving age instead of a birth date (reference preparation), not from the
+registry. Next candidates: surname concentration (top 1000 short), Hispanic
+double surnames from birth, registry nicknames and middle-name-as-first.

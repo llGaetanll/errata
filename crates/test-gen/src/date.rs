@@ -1,3 +1,5 @@
+use rand::Rng;
+
 use crate::DateFormat;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -15,6 +17,36 @@ impl Date {
             DateFormat::Us => format!("{month:02}/{day:02}/{year:04}"),
             DateFormat::Eu => format!("{day:02}/{month:02}/{year:04}"),
         }
+    }
+
+    pub(crate) fn mistyped(self, rng: &mut impl Rng) -> Self {
+        for _ in 0..16 {
+            let mut digits = [
+                self.year / 1000,
+                self.year / 100 % 10,
+                self.year / 10 % 10,
+                self.year % 10,
+                self.month / 10,
+                self.month % 10,
+                self.day / 10,
+                self.day % 10,
+            ];
+            digits[rng.random_range(0..digits.len())] = rng.random_range(0..10);
+            let [y1, y2, y3, y4, m1, m2, d1, d2] = digits;
+            let candidate = Self {
+                year: y1 * 1000 + y2 * 100 + y3 * 10 + y4,
+                month: m1 * 10 + m2,
+                day: d1 * 10 + d2,
+            };
+            let valid = (1880..=2030).contains(&candidate.year)
+                && (1..=12).contains(&candidate.month)
+                && (1..=days_in_month(candidate.year, candidate.month)).contains(&candidate.day);
+            if valid && candidate != self {
+                return candidate;
+            }
+        }
+
+        self
     }
 
     pub(crate) fn day_month_swapped(self) -> Self {
