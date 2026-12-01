@@ -1033,3 +1033,23 @@ real, which is mostly the 2016 age-derived year). Next candidates:
 birth_decade (1990s 7691 vs 5727 real), residents_per_address 5+ (1343 vs
 668 real), removed voters young and old (one missing 8.0% vs 10.3% real,
 1980s-1990s 2.5% vs 5% real).
+
+## 2026-12-01: moves to another town stay near
+
+Real dev pairs that change town keep the 3-digit zip prefix 34% of the
+time (9998 of 29568 in-state moves out of town, 20% of all moves), and
+never cross a state line. Generated kept it 21% (city/pfx 14% of moves,
+state 8%): an out-of-town move picked a town under the same prefix only
+half the time. Real moves are mostly short (most stay in the county), so
+a move to another town now goes to one sharing the prefix 70% of the
+time (shared code, NEARBY 0.5 -> 0.7). Dev realism seeds 7/8/9: baseline
+0.9829/0.9824/0.9827 (mean 0.9827); 0.6 0.9839/0.9837/0.9835; 0.65
+0.9847/0.9837/0.9842; 0.7 0.9842/0.9843/0.9839 (0.9841); 0.75
+0.9844/0.9840/0.9843; 0.8 0.9833/0.9834/0.9840. Seeds 10/11/12 baseline
+0.9833/0.9832/0.9824, 0.7 0.9847/0.9839/0.9839. Kept 0.7, where city/pfx
+is 20% of moves as in real. On seed 7 agreement/zip 0.047 -> off the top
+(close 2974 -> 3498, different 5646 -> 4998 vs 3337/4702 real), state
+close 790 -> 542. Also tried, discarded: staying in the city 0.5 or 0.6
+(0.9819 and 0.9806 mean; city different falls below real) and in-town
+zip keep 0.55 (0.9828, noise). Next candidates: birth_decade (1990s),
+residents_per_address 5+, removed voters (one missing 7.8% vs 10.3% real).

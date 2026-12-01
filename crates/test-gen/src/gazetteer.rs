@@ -9,7 +9,7 @@ use crate::weighted::Weighted;
 use crate::weighted::lines;
 
 const SAME_CITY: f64 = 0.4;
-const NEARBY: f64 = 0.5;
+const NEARBY: f64 = 0.7;
 const SAME_STATE: f64 = 0.8;
 const PEOPLE_PER_ZIP: f64 = 35.0;
 const SAME_ZIP: f64 = 0.4;

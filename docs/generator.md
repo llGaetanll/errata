@@ -148,9 +148,9 @@ Addresses come from `cities.txt`, a hand-written table of about 1150 US
 cities and towns with rough populations and 3-digit zip prefixes: about 300
 cities, then small towns weighted by the people who use them as a mailing
 address, capped at 35000 so each owns one zip. Households start in a city drawn by population. A move stays in
-the same city 40% of the time; otherwise it goes to another town, half the
-time one sharing the zip prefix, and otherwise one in the same state 80% of
-the time, so about 6% of moves cross a state line.
+the same city 40% of the time; otherwise it goes to another town, 70% of
+the time one sharing the zip prefix, and otherwise one in the same state 80%
+of the time, so about 4% of moves cross a state line.
 
 Each city owns a block of consecutive zips under its prefix, one per 35000
 people, and an address draws one of them. A move within the same city keeps
