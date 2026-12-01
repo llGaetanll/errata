@@ -854,3 +854,25 @@ and missing/city 9% of records vs 3.9%: generated pairs are older (1930s
 snapshots. At 0.02/0.5 the shape is flatter (1920s 58%, 1950s 9%, 1980s
 2.8%). Next candidates: fewer generated deaths or younger pair mix, then
 deceased_removed toward 1.0; surname concentration (0.065).
+
+## 2026-12-01: wives take the husband's surname, retried (discarded)
+
+Real dev pairs still change surname almost only for women (1990s women
+28%, 1980s 22%, men at most 1.1%), while generated men changed as often
+as women (1990s 10.8% both): husbands of female heads take the wife's
+name. Retried after maiden_appended, compounds and the phone changes: a
+female head with a male partner takes his surname at marriage (compound
+at compound_surname_rate) and the children take it. On seed 7 men then
+changed 0.0% to 1.0%, women 3% to 22%, surname changes 1127 vs 1055
+(real 1511 per 20000 pairs). Dev realism seeds 7/8/9: baseline
+0.9812/0.9811/0.9815 (mean 0.9813); new with maiden_middle 0.8
+0.9798/0.9803/0.9806; 0.6 0.9801/0.9806/0.9808; 0.4
+0.9804/0.9810/0.9804; 0.5 with shared_surname_rate 0.85
+0.9799/0.9801/0.9807. On seed 7 surnames_at_shared_address went 0.012 ->
+0.028 (all different 7604 -> 8061 vs 7047 real) and concentration/
+last_name 0.065 -> 0.069; agreement/last_name and middle_name improved
+only slightly. The sex fix still does not pay on its own: the loss comes
+from households, where a wife with a compound or a not-yet-married head
+now differs from her husband and children. Next candidates: surname
+spelling corrections between snapshots (real close 50 vs 4), surname
+concentration, birth_decade (1990s 7517 vs 5727 real).
