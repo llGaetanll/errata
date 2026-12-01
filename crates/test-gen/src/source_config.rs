@@ -67,6 +67,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub validated_address: bool,
     #[serde(default)]
+    pub validated_phone: bool,
+    #[serde(default)]
     pub undated: f64,
     #[serde(default)]
     pub undated_living: f64,

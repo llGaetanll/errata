@@ -161,6 +161,25 @@ fn replace_one(value: &str, rules: &[(&str, &str)], rng: &mut impl Rng) -> Strin
     format!("{}{to}{}", &value[..at], &value[at + from.len()..])
 }
 
+pub(crate) fn mistyped_digit(value: &str, rng: &mut impl Rng) -> String {
+    let mut chars: Vec<char> = value.chars().collect();
+    let digits: Vec<usize> = chars
+        .iter()
+        .enumerate()
+        .filter(|(_, c)| c.is_ascii_digit())
+        .map(|(index, _)| index)
+        .collect();
+    if digits.is_empty() {
+        return value.to_string();
+    }
+    let at = digits[rng.random_range(0..digits.len())];
+    let offset = rng.random_range(1..10u8);
+    let digit = chars[at] as u8 - b'0';
+    chars[at] = char::from(b'0' + (digit + offset) % 10);
+
+    chars.into_iter().collect()
+}
+
 fn transpose_digits(value: &str, rng: &mut impl Rng) -> String {
     let mut chars: Vec<char> = value.chars().collect();
     let pairs: Vec<usize> = chars

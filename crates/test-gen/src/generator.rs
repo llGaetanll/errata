@@ -27,6 +27,7 @@ use crate::household::Household;
 use crate::names::Names;
 use crate::noise::corrupt;
 use crate::noise::initial;
+use crate::noise::mistyped_digit;
 use crate::noise::typo;
 use crate::person::Person;
 use crate::sex::Sex;
@@ -655,8 +656,10 @@ impl Generator {
             let value = if source.snapshots {
                 let typo_rate = noise.typo;
                 let carried = matches!(field, Field::FirstName | Field::LastName);
-                let validated =
-                    source.validated_address && matches!(field, Field::City | Field::Zip);
+                let keyed_phone =
+                    registered.filter(|_| source.validated_phone && field == Field::Phone);
+                let validated = keyed_phone.is_some()
+                    || source.validated_address && matches!(field, Field::City | Field::Zip);
                 let noise = NoiseConfig {
                     typo: if carried || field == Field::Dob {
                         0.0
@@ -668,7 +671,19 @@ impl Generator {
                 let corrupted = corrupt(field, value.clone(), &noise, &mut self.rng);
                 let value = if validated { value } else { corrupted };
                 let mut rng = ChaCha8Rng::seed_from_u64(typo_key ^ field as u64);
-                if carried && rng.random_bool(typo_rate) {
+                if let Some(registered) = keyed_phone {
+                    let mut rng = ChaCha8Rng::seed_from_u64(
+                        person.seed
+                            ^ ((source_index as u64) << 32)
+                            ^ PHONE_TYPO
+                            ^ u64::from(registered),
+                    );
+                    if rng.random_bool(typo_rate) {
+                        mistyped_digit(&value, &mut rng)
+                    } else {
+                        value
+                    }
+                } else if carried && rng.random_bool(typo_rate) {
                     typo(&value, &mut rng)
                 } else {
                     value
@@ -721,6 +736,7 @@ const MOVED_AWAY: u64 = 1 << 62;
 const YEAR_ONLY: u64 = 1 << 63;
 const UNDATED_LIVING: u64 = 1 << 47;
 const UNDATED_KEPT: u64 = 1 << 46;
+const PHONE_TYPO: u64 = 1 << 45;
 const LEGACY_PIVOT: u32 = 1945;
 const LEGACY_HALVING: f64 = 10.0;
 const LEGACY_SHAPE: [(u32, f64); 9] = [

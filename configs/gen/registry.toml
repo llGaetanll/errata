@@ -57,6 +57,7 @@ reregister = 0.08
 rekeyed = 0.2
 aged_snapshots = true
 validated_address = true
+validated_phone = true
 undated = 0.08
 undated_living = 0.004
 undated_kept = 0.4

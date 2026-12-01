@@ -36,6 +36,11 @@ whether or not the voter moved.
 A source with `validated_address` never mistypes city or zip, as the
 registry checks addresses against county street files. The registry sets
 it: real NC pairs at the same street almost never differ in city or zip.
+A source with `validated_phone` keys the phone once per registration: its
+typo is drawn per person, source, and registration year, and replaces one
+digit, as the registry stores ten digits. The typo stays until the voter
+re-registers. The registry sets it: real NC pairs at the same street
+almost never differ by a digit, and phones never gain or lose one.
 A source with `aged_snapshots` publishes age as of the next New Year in
 every snapshot but the last, and the birth year is read back from it, so
 a voter born on January 1 appears a year older. The registry sets it: NC's

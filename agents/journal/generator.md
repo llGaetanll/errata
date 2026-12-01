@@ -2418,3 +2418,27 @@ partner 0.5 alone 0.98874/0.98983/0.98970/0.98957/0.98952/0.98963
 close 212 -> 0, zip exact 9652 -> 9920 (9898 real), 1 resident 20438 ->
 19821 (17813). Next candidates: one-person households (still short),
 surname concentration, birth_decade 1990s excess.
+
+## 2026-12-01: registry phones are keyed once per registration
+
+Real dev pairs with a phone in both snapshots that differ by one or two
+digits (agreement/phone close, 37 per 20000 pairs vs 72 generated) are
+nearly all voters who moved (195 of 203 in 114149 pairs) and are all
+substitutions or swaps: real phones are 10 digits (98.8%, 7-digit local
+numbers 1.2%, never 11). Generated close phones were mostly same-street
+per-record typos, half of them inserting or dropping a digit (seed 7: 92
+nine-digit and 109 eleven-digit phones). New source flag
+`validated_phone`: a snapshot source's phone typo is drawn per person,
+source, and registration year (the year that already sets phone
+presence) and replaces one digit, so it persists until the voter
+re-registers; the per-record typo is still drawn so the rng stream is
+unchanged. Dev realism seeds 7-12 baseline
+0.98911/0.99025/0.99022/0.99043/0.99014/0.99010 (mean 0.99004), new
+0.98917/0.99027/0.99028/0.99048/0.99020/0.99012 (0.99009); seeds 13-18
+baseline 0.98987, new 0.98955/0.99035/0.98974/0.99015/0.98919/0.99055
+(0.98992). Better on all 12 seeds; only agreement/phone moved (mean
+0.0262 -> 0.0248). Seed 7 phone close 72 -> 23 (37 real), all movers.
+Real moved close is still higher (0.17% of pairs vs 0.07%), with many
+two-digit differences, likely new numbers in the same exchange. Next
+candidates: 7-digit local phones without the area code (1.2% of real
+records), surname concentration, birth_decade 1990s excess.
