@@ -1878,3 +1878,30 @@ DAVIS 2-2.4 vs 0.3-0.7). Next candidates: surnames given as middle names
 at birth (not the maiden name), which lengthens middles; men change
 surname 3-14% of generated pairs vs under 1% real (two earlier tries
 discarded; still the largest agreement/last_name driver).
+
+## 2026-12-01: widowed and divorced female heads were married (discarded)
+
+Surnames given as middles at birth are not a gap: surname-like middles
+(in the surname table, not a given or filler name) among people born in
+the 1990s-2000s are 26-48 per 1000 real women and 36-39 men, generated
+31-35 and 41-44. The gap is older women: real 373/330/283/249/204 per
+1000 for births in the 1900s/1920s/1940s/1950s/1960s, generated 64/61/48
+/54, while generated men are already above real (127 vs 71 for the
+1920s). Only a head's partner ever gets a birth surname, so unpartnered
+female heads, a third of adult women and mostly widows or divorcees in
+the real roll, never carry a maiden middle. Tried a population
+`single_head_married_rate`: such a head gets her own birth surname and
+takes the household surname at 20-30. Marriages inside 2000-2025 changed
+the middle between snapshots (seed 7 agreement/middle_name 0.010 ->
+0.026), so only marriages before the start year apply. Dev realism seeds
+7-12 with the rate at 0 0.9883/0.9881/0.9887/0.9884/0.9879/0.9880 (mean
+0.98823); 0.6 mean 0.98803; 0.85 0.9875/0.9887/0.9879/0.9877/0.9880/
+0.9882 (0.98800). At 0.85 women's 1940s rate 48 -> 145 and seed 7-9
+length/middle_name 0.026 -> 0.019, but agreement/middle_name 0.010 ->
+0.016 and missing/middle_name 0.007 -> 0.010: a maiden middle replaces
+a missing one, and maiden_middle 0.8 is redrawn at each new
+registration, so a reregistered widow flips between her given and maiden
+middle in about a third of pairs (real maiden middles are stable).
+Next candidates: make maiden_middle a stable per-person choice the
+registry rarely changes, then retry this; the partnered-female-head
+surname fix with it.
