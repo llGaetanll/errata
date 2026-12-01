@@ -2037,3 +2037,28 @@ the long-name gap must come from elsewhere (inventive spellings,
 CHRISTOPHER 79 vs 71, ELIZABETH, MARGARET, JONATHAN). Next candidates:
 regional surnames from the same archive route (Census surnames have no
 state split; none found yet), the 1900s birth decade (37 vs 141 real).
+
+## 2026-12-01: deadwood lingers only if alive when the rolls began (discarded)
+
+Real dev 2016 snapshots hold voters born up to 1900 (age 116), thinning
+going back: per year 1914 594, 1910 377, 1905 161, 1901 79 (pairs file),
+and birth_decade 1900s 141 vs 37 generated, as heads are at most 115 at
+2025 (born 1910). Tried, all shared code: heads up to 125, partners
+clamped to that, people who die before the start year get a real death
+year (Gompertz inverse) instead of start - 1, and a lingering rate that
+depends on the death year. MAX_AGE 125 alone pushed the 1930s 3009 ->
+3450 (2297 real) through children of the new old heads; giving heads
+over 115 no children fixed that (2918). Dev realism seeds 7-9 baseline
+0.9883/0.9885/0.9881 (mean 0.98830). No decay, lingering 0.3: 1900s 500,
+1910s 625, 0.9880/0.9881/0.9874. Lingering halving every h years dead:
+0.4/h20 1900s 281, 1910s 436, 0.98780; 0.7/h6 112/342, 0.98793; 0.9/h5
+72/346, 0.98850; exponential decay cannot keep the 1910s while cutting
+the 1900s. Lingering only for voters alive at a cutoff year (the
+statewide rolls): 0.3/1995 123/396, seeds 7-12 0.9883/0.9885/0.9886/
+0.9876/0.9881/0.9881 (0.98820, baseline 0.98833); 0.4/1993 197/537,
+0.9888/0.9882/0.9883/0.9872/0.9887/0.9891 (0.98838, noise). The 1900s
+gap is only 104 records of 50000; birth_decade is dominated by the 1930s
+and 1990s excess and the 1950s-1960s shortfall. Decay with h, no MAX_AGE
+change, 0.4/h20 0.98843 (noise, 1900s unchanged). Next candidates:
+grown children form their own households (the 1990s excess and old
+heads' children), then retry the 1900s with the 1995 cutoff.
