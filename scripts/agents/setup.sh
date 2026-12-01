@@ -17,7 +17,7 @@ rules() {
         done
     done
     for path in $2; do
-        for tool in Edit Write; do
+        for tool in Edit; do
             printf '      "%s(/%s)",\n      "%s(/%s/**)",\n' "$tool" "$path" "$tool" "$path"
         done
     done
