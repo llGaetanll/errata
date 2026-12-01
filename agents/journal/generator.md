@@ -2345,3 +2345,29 @@ reaches records outside pairs), so lowering different without the
 placeholder overshoots. Generated close is also high (0.41-0.44% vs
 0.375%). Next candidates: the 1899 placeholder year in 2016 snapshots of
 living voters, then retry this misread-year model with it.
+
+## 2026-12-01: living voters with a placeholder birth date in 2016 (discarded)
+
+Real dev pairs show the 1899 placeholder in the 2016 record 61 times of
+109432 (0.056%), none with a phone. In 25 the current record still holds
+1900 (1900 vs 1899 counts as close); in 36 the registry has since filled
+the birth date, by today's decade 1920s 0.41%, 1930s 0.26%, 1940s 0.11%,
+1950s 0.014%, none later. Generated pairs never carry it: `undated` only
+reaches voters gone from the last snapshot. Tried source rates
+`undated_living`, per person, times `legacy_gradient` squared (doubling
+every five years before 1945), placing 1900-01-01 in earlier snapshots of
+voters alive at the end, and `undated_kept` 0.4 keeping it in the last
+snapshot too. At 0.004 seed 7 gives 14 such pairs of 22396 (7 kept, 7
+filled; real-equivalent 12.5). Dev realism seeds 7-12 baseline
+0.98918/0.98940/0.98951/0.98927/0.98987/0.98921 (mean 0.98941), new
+0.98916/0.98937/0.98948/0.98924/0.98983/0.98917 (0.98937);
+agreement/birth_year 0.0008 -> 0.0018, birth_decade unchanged 0.0575.
+Generated birth-year agreement per 20000 pairs on seeds 7/8 was already
+different 45.5/40.6 and close 86.6/88.3 (real 28 and 75); the placeholder
+raises them to 51.8/54.7 and 92.9/97.1. The excess different comes from
+`Date::mistyped` year digit typos, so this only pays once those shrink.
+Retry together with the misread-year model of the previous entry (typos
+to month and day digits, 25% to a small year gap), which lowered
+different and needed this placeholder to avoid overshooting. Next
+candidates: that combined retry; surname concentration; birth_decade
+1990s excess.
