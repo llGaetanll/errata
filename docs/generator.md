@@ -41,6 +41,9 @@ those people's last-snapshot record is a removed registration, with street
 and has no other missing address fields, as NC voter files redact the
 address of voters removed from the rolls and never leave it blank otherwise.
 
+The registry never leaves first name, last name, or birth date blank, as
+NC registration requires them.
+
 Household heads are 22 to 105 years old at the end year. Each person dies
 by a Gompertz hazard exp(-10.2 + 0.09 age) per year from the start year,
 and no source observes anyone in or after their year of death: a snapshot

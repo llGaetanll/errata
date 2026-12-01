@@ -327,3 +327,18 @@ in-town move keeps the old zip with probability SAME_ZIP. Seed 7 (baseline
 gap is that real NC has many one-zip towns (45% of records) while
 cities.txt has no town under 9000 people. Next candidates: small towns in
 cities.txt, birth_decade (0.091), surnames_at_shared_address (0.082).
+
+## 2026-12-01: registry requires name and birth date
+
+Real dev records never lack a first or last name and lack a birth year 5
+times in 50000 (0.01%); NC registration requires them. The registry left
+each blank at the 2% default missing rate, so 4% to 5% of generated pairs
+had one missing on first name, last name, and birth year (real about 0).
+Set the registry's missing rate for first_name, last_name, and dob to 0.
+Dev realism seed 7 0.9681 -> 0.9740, seed 8 0.9686 -> 0.9749, seed 9
+0.9688 -> 0.9746. agreement/first_name 0.060, last_name 0.058, and
+birth_year 0.047 left the top list. Real first name pairs still differ
+outright 132 times vs 3 generated, while generated close (typo) is 535 vs
+139. Next candidates: small towns in cities.txt (agreement/zip 0.065),
+birth_decade (0.093), surname concentration (0.069), first name typo rate
+vs real first name changes.
