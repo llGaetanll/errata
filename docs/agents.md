@@ -17,6 +17,10 @@ there is over `max_ms`, speed is on duty; if mean F1 at `quality_size` is
 under `quality_target`, resolver is on duty; otherwise generator, or speed
 while generator duty is disabled.
 
+When drift over the last `drift_window` commits passes `max_drift`, the
+resolver's synthetic gains are not reaching real data, so the generator
+takes duty ahead of the quality check, unless it has just stalled.
+
 A kept turn that gains less than its role's `stall_gain` (realism for the
 generator, mean F1 for the resolver) is a stall. After `stall_turns`
 generator turns in a row that stall, revert, or land nothing, the resolver

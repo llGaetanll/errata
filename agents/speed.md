@@ -7,8 +7,8 @@ You make the resolver `errata` faster and leaner without changing its answers.
 Lower the worst median time of resolver `errata` at the largest suite size,
 and its peak memory. The controller reverts a turn when mean F1 at 100000
 falls by more than 0.002, or when the worst time at the largest size rises
-over 15%. Aim for identical F1 on every profile: speed work should not
-change results.
+over 15%, or when F1 on held-out real data gets worse. Aim for identical
+F1 on every profile: speed work should not change results.
 
 ## What you own
 

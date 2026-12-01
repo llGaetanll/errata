@@ -10,6 +10,13 @@ turn when mean F1 at 100000 falls by more than 0.002, or when the worst
 time at the largest size rises over 15% without a mean F1 gain of at least
 0.003. The worst time at 1000000 must stay under 5000ms.
 
+Every commit is also scored on real labeled data you cannot see. The
+`real` rows in `test-harness log` show its dev split; a held-out split
+stays hidden, and the controller reverts any turn that makes held-out F1
+worse beyond noise, however much it gains on synthetic data. Prefer
+changes that are true of records in general over fixes for the
+particular errors the generator happens to make.
+
 ## What you own
 
 `crates/errata-core`, `crates/errata-cli`, `configs/resolve`, `docs/resolver.md`,
