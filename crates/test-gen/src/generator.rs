@@ -464,7 +464,22 @@ impl Generator {
                         let Some(middle) = &person.middle_name else {
                             continue;
                         };
+                        let legacy = persists(
+                            person,
+                            source_index,
+                            LEGACY_INITIAL,
+                            (source.legacy_initial * legacy_shape(person.dob.year)).min(1.0),
+                        ) && !(source.snapshots
+                            && year == to
+                            && year > from
+                            && persists(
+                                person,
+                                source_index,
+                                INITIAL_COMPLETED,
+                                source.initial_completed,
+                            ));
                         if self.rng.random_bool(noise.initial)
+                            || legacy
                             || persists(person, source_index, MIDDLE_INITIAL, source.middle_initial)
                         {
                             initial(middle)
@@ -589,12 +604,39 @@ const REGISTERED: u64 = 1 << 54;
 const DECEASED: u64 = 1 << 55;
 const REKEYED: u64 = 1 << 56;
 const UNDATED: u64 = 1 << 57;
+const LEGACY_INITIAL: u64 = 1 << 58;
+const INITIAL_COMPLETED: u64 = 1 << 59;
+const LEGACY_SHAPE: [(u32, f64); 9] = [
+    (1915, 1.44),
+    (1925, 1.24),
+    (1935, 1.0),
+    (1945, 0.8),
+    (1955, 0.68),
+    (1965, 0.6),
+    (1975, 0.4),
+    (1985, 0.08),
+    (1995, 0.0),
+];
 const UNDATED_DOB: Date = Date {
     year: 1900,
     month: 1,
     day: 1,
 };
 const REMOVED_STREET: &str = "REMOVED";
+
+fn legacy_shape(birth_year: u32) -> f64 {
+    let (first_year, first) = LEGACY_SHAPE[0];
+    if birth_year <= first_year {
+        return first;
+    }
+    LEGACY_SHAPE
+        .windows(2)
+        .find(|pair| birth_year <= pair[1].0)
+        .map_or(0.0, |pair| {
+            let ((from, low), (to, high)) = (pair[0], pair[1]);
+            low + (high - low) * f64::from(birth_year - from) / f64::from(to - from)
+        })
+}
 
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {
     persists(person, source, field as u64, rate)

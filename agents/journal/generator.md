@@ -1167,3 +1167,30 @@ around the wrong one. Next candidates: find why shared-address surnames
 diverge when women hold the married name (children, roommates), then
 retry; the registry dropping one part of a compound surname; birth_decade
 1990s (7605 vs 5727 real); residents_per_address 5+ (1382 vs 668 real).
+
+## 2026-12-01: legacy registrations carry only the middle initial
+
+Real dev 2016 records have a one-letter middle name 16% of the time,
+current ones 4.7%, and both fall with age: 2016 27% (1930s births), 22%
+(1940s), 19% (1950s), 17% (1960s), 12% (1970s), 4% (1980s), 1.8%
+(1990s); current 15%, 10%, 8.4%, 5.7%, 3.1%, 2.1%, 1.8%. So 4.0% of real
+pairs have the full middle now and the initial in 2016 (0.6% the
+reverse), 6.3% of movers and 4.2% of stayers: old records were completed
+later, not only on re-registration. Generated used a flat 10% per person,
+so middle close was 939 vs 1400 real per 20000 pairs. New source rates
+`legacy_initial` (per person, times a birth-year shape from 1.44 at 1915
+to 0 at 1995) and `initial_completed` (per person, full middle in the
+last snapshot); registry middle_initial 0.10 -> 0.04. Dev realism seeds
+7/8/9 baseline 0.9844/0.9845/0.9840 (mean 0.98430); middle_initial/
+legacy/completed 0/0.25/0.6 0.98327 (too few initials, 4178 vs 5370
+real); 0.01/0.25/0.6 0.98347; 0/0.25/0.5 0.98373; 0.03/0.25/0.4
+0.98450; 0.05/0.25/0.3 0.98450; 0.02/0.35/0.4 0.98413; 0.05/0.15/0.5
+0.98437; 0.04/0.3/0.3 0.98420; 0.04/0.25/0.35 0.9845/0.9847/0.9843
+(0.98450); noise initial 0.01 and 0.005 slightly worse. Kept
+0.04/0.25/0.35; seeds 10/11/12 0.9849/0.9841/0.9841 -> 0.9848/0.9841/
+0.9843 (seeds 7-12 mean 0.98433 -> 0.98445). The draws use keyed RNGs,
+so other statistics are unchanged. On seed 10 middle close 1355 (1400
+real), one-letter middles 5988 (5370 real). Next candidates: the
+registry dropping one part of a compound surname (last name different
+876 vs 1511 real), birth_decade 1990s (7605 vs 5727 real),
+residents_per_address 5+ (1382 vs 668 real).

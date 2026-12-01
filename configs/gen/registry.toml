@@ -37,7 +37,9 @@ missing_rate = 0.02
 missing = { first_name = 0.0, last_name = 0.0, dob = 0.0, phone = 0.4, suffix = 0.1, sex = 0.028, street = 0.0, city = 0.0, state = 0.0, zip = 0.0 }
 withheld = { phone = 0.29, suffix = 0.1, sex = 0.017 }
 unknown = { sex = "U" }
-middle_initial = 0.10
+middle_initial = 0.04
+legacy_initial = 0.25
+initial_completed = 0.35
 maiden_middle = 0.8
 maiden_appended = 0.1
 removed = 0.02

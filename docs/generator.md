@@ -60,7 +60,16 @@ record and withheld by 1.7% of voters, as NC voters may decline to state it.
 
 A source's `middle_initial` rate is also drawn once per person and source:
 those people have only their middle initial on file in that source. The
-registry uses 10%, since many voters write just an initial on the form.
+registry uses 4%, since some voters write just an initial on the form.
+
+A source's `legacy_initial` rate, drawn once per person and source and
+scaled by birth year (1.44 for 1915, 1.0 for 1935, 0.6 for 1965, 0.4 for
+1975, 0.08 for 1985, none from 1995), also leaves only the middle initial
+on file: older registrations kept just the initial. In a snapshot source,
+`initial_completed` of those people have the full middle name in the last
+snapshot, as the record was later completed. The registry uses 0.25 and
+0.35, matching NC 2016 records (22% initials for 1940s births, 4% for the
+1980s) against current ones (10% and 2%).
 
 The `first_initial` noise rate is the chance a record has only the first
 initial, defaulting to a quarter of `initial`. The registry almost never
