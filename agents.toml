@@ -11,3 +11,11 @@ max_ms = 5000.0
 f1_tolerance = 0.002
 slowdown_tolerance = 0.15
 f1_gain_for_slowdown = 0.003
+
+[realism]
+profile = "mixed"
+size = 100000
+seed = 7
+reference = ".harness/realism/test.json"
+tolerance = 0.002
+pin_margin = 0.005

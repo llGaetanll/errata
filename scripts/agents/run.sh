@@ -50,6 +50,32 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
     measure "$(git -C "$root" rev-parse master)"
 }
 
+pin() {
+    decision=$("$harness" pin --sha "$1") || {
+        say "checking the pin failed"
+        return
+    }
+    say "pin: $decision"
+    case $decision in
+    move*) ;;
+    *) return ;;
+    esac
+    tag=$(printf '%s' "$decision" | cut -d' ' -f2)
+    git -C "$root" tag -a "$tag" "$1" -m "Generator release $tag
+
+$decision"
+    checkout "$controller" "$1"
+    sed -i "s/^generator = .*/generator = \"$tag\"/" "$controller/suite.toml"
+    git -C "$controller" commit --quiet --no-verify -am "Pin generator $tag
+
+The controller judged: $decision
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+    git -C "$root" update-ref refs/heads/master "$(git -C "$controller" rev-parse HEAD)" "$1"
+    say "pinned $tag at $(git -C "$root" rev-parse --short master)"
+    measure "$(git -C "$root" rev-parse master)"
+}
+
 mkdir -p "$root/.agents" "$root/results"
 rm -f "$stop"
 checkout "$controller" master
@@ -101,5 +127,6 @@ while [ ! -e "$stop" ]; do
     say "verdict: $verdict"
     case $verdict in
     revert*) revert "$before" "$after" "$role" "${verdict#revert }" ;;
+    keep*) if [ "$role" = generator ]; then pin "$after"; fi ;;
     esac
 done

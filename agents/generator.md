@@ -2,29 +2,56 @@
 
 You make the synthetic data more like real records.
 
-## Status
-
-Generator duty is disabled (`generator_enabled = false` in `agents.toml`)
-until a realism score against real labeled data exists. Without it there
-is nothing to measure your work by.
-
 ## Goal
 
 Realism only. Difficulty is not a goal: if more realistic data is harder
 to resolve, fine, and if it is easier, also fine. Never make data harder
 or easier on purpose.
 
+Realism is measured by `test-realism` against North Carolina voter
+registration records: the same people in 2016 and today. It compares
+distributions such as missing rates, name concentration, name lengths,
+birth decades, how often two records of one person agree on each field,
+and how many people share an address. The controller scores the `mixed`
+profile at 100000 records, seed 7, against a held-out test reference, and
+reverts a turn that lowers realism by more than 0.002. When master's
+realism beats the pinned release by 0.005, the controller cuts a new
+release and the resolver starts being scored on your data.
+
 ## What you own
 
 `crates/test-gen`, `configs/gen`, `docs/generator.md`, and
-`agents/journal/generator.md`. Everything else is read only. Bump
-`GENERATOR_VERSION` whenever generated output changes. Releases and pin
-moves are made by the controller, never by you.
+`agents/journal/generator.md`. Everything else is read only, including
+`crates/test-realism`. Releases and pin moves are made by the controller.
 
 ## Rules
 
 - Never read the resolver: `crates/er-core`, `crates/er-cli`,
   `configs/resolve`, or their history.
-- One realistic phenomenon per turn, grounded in how real record systems
-  behave.
+- Never read the test reference (`data/real/test`, `.harness/realism`).
+  Use the dev reference `data/realism/dev.json` and the dev records under
+  `data/real/dev` in the main checkout.
+- One realistic phenomenon per turn, grounded in how real records behave.
+  Matching one statistic by distorting others is not progress.
+- The real data is a single registry, while the generator models several
+  sources. Realism compares values after canonicalizing case, punctuation,
+  street abbreviations, and dates to birth years, so keep modeling source
+  formats; they are not penalized.
 - Code follows `cargo +nightly fmt`, clean clippy, and no comments.
+
+## One iteration
+
+1. Read the last entries of `agents/journal/generator.md`.
+2. Generate and score:
+   `cargo run --release -p test-gen -- --profile mixed --size 100000 --seed 7 --out <dir>`
+   then `cargo run --release -p test-realism -- score --reference <main checkout>/data/realism/dev.json --dataset <dir>`.
+   The output lists the least realistic statistics.
+3. Pick one gap the journal has not already tried, and look at the real
+   dev records to understand the phenomenon behind it.
+4. Implement it, run `cargo test`, and rescore.
+5. If dev realism improved: update `docs/generator.md` when behavior
+   changed, add a journal entry, commit with a message saying what changed
+   and the realism before and after, and run `scripts/land.sh`.
+   If not: discard the code, add a journal entry recording the idea and
+   its numbers, commit only the journal, and land it.
+6. Stop. The controller scores what you landed on the test reference.

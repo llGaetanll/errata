@@ -522,6 +522,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "test-realism"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "api-common",
+ "clap",
+ "csv",
+ "serde",
+ "serde_json",
+ "strsim",
+ "tracing",
+ "tracing-subscriber",
+ "util-csv",
+]
+
+[[package]]
 name = "thiserror"
 version = "2.0.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"

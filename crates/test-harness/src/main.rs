@@ -12,6 +12,8 @@ mod memory;
 mod one_entity;
 mod paths;
 mod perf;
+mod pin;
+mod realism;
 mod run;
 mod run_result;
 mod scorecard;
@@ -38,6 +40,8 @@ fn main() -> Result<()> {
         Command::Suite { sha, out } => suite::run_suite(&sha, out.as_deref()),
         Command::Log { n, resolver, size } => history::show(n, &resolver, size),
         Command::Duty { sha } => duty::duty(&sha),
+        Command::Realism { sha } => realism::show(&sha),
+        Command::Pin { sha } => pin::pin(&sha),
         Command::Judge {
             before,
             after,

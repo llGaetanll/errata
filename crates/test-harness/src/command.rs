@@ -49,4 +49,16 @@ pub enum Command {
         #[arg(long)]
         role: String,
     },
+    /// Print the realism of the generator at a commit, scored on the test reference
+    Realism {
+        /// Commit whose generator is scored
+        #[arg(long, default_value = "master")]
+        sha: String,
+    },
+    /// Print whether the generator at a commit should become the next pinned release
+    Pin {
+        /// Commit whose generator is the candidate
+        #[arg(long, default_value = "master")]
+        sha: String,
+    },
 }

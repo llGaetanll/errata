@@ -12,6 +12,7 @@ pub struct AgentsConfig {
     pub generator_enabled: bool,
     pub duty: DutyConfig,
     pub judge: JudgeConfig,
+    pub realism: RealismConfig,
 }
 
 #[derive(Debug, Deserialize)]
@@ -29,6 +30,17 @@ pub struct JudgeConfig {
     pub f1_tolerance: f64,
     pub slowdown_tolerance: f64,
     pub f1_gain_for_slowdown: f64,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RealismConfig {
+    pub profile: String,
+    pub size: usize,
+    pub seed: u64,
+    pub reference: String,
+    pub tolerance: f64,
+    pub pin_margin: f64,
 }
 
 impl AgentsConfig {

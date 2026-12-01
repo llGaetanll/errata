@@ -6,12 +6,25 @@ use anyhow::Result;
 use crate::agents_config::AgentsConfig;
 use crate::git::git;
 use crate::paths::Paths;
+use crate::realism::measure;
 use crate::scorecard::Scorecard;
 
 pub fn judge(before: &str, after: &str, role: &str) -> Result<()> {
     let paths = Paths::discover()?;
     let config = AgentsConfig::load(&paths.root.join("agents.toml"))?;
     let resolve = |sha: &str| git(&paths.root, ["rev-parse", &format!("{sha}^{{commit}}")]);
+    if role == "generator" {
+        let tolerance = config.realism.tolerance;
+        let old = measure(&paths, &config.realism, before)?;
+        let new = measure(&paths, &config.realism, after)?;
+        let verdict = if new < old - tolerance {
+            format!("revert realism fell from {old:.4} to {new:.4}")
+        } else {
+            format!("keep realism {old:.4} -> {new:.4}")
+        };
+        writeln!(io::stdout().lock(), "{verdict}")?;
+        return Ok(());
+    }
     let verdict = match (
         Scorecard::load(&paths, &resolve(before)?, &config.resolver),
         Scorecard::load(&paths, &resolve(after)?, &config.resolver),

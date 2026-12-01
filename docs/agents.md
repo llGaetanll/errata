@@ -7,7 +7,7 @@ chosen by the controller from the latest harness results on master.
 |---|---|---|
 | speed | `er-core` performance | Faster, leaner, same answers |
 | resolver | `er-core` accuracy, `configs/resolve` | Mean F1 on the pinned generator |
-| generator | `test-gen`, `configs/gen` | Realism against real data (disabled until a realism score exists) |
+| generator | `test-gen`, `configs/gen` | Realism against real North Carolina voter records |
 
 ## Duty
 
@@ -31,10 +31,24 @@ to keep the turn. A rejected turn gets a revert commit explaining why.
 History only grows, and every turn ends in a landed change, a revert, or
 nothing, so stopping at any moment leaves master consistent.
 
+Generator turns are judged on realism instead: the controller scores
+the generator at master against the held-out test reference and reverts a
+turn that lowers it. After a kept generator turn, if master's realism beats
+the pinned release by `pin_margin`, the controller tags the next `gen-vN`
+release and commits the new pin to `suite.toml`. The resolver is then
+scored on the new data, which may put it back on duty.
+
 Agents keep journals in `agents/journal/` so later turns do not retry
 failed ideas.
 
 ## Running
+
+Realism needs real reference data once (about 1.4GB of downloads, kept in
+the gitignored `data/`):
+
+    scripts/realism/prepare.sh
+
+Then:
 
     scripts/agents/setup.sh
     tmux new -s agents scripts/agents/run.sh
