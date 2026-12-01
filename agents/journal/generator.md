@@ -742,3 +742,22 @@ agreement/first_name 0.007 -> 0.004 on every seed; seed 7 buckets close
 0.29%, different 0.73%. Next candidates: close first-name variants
 between snapshots (spelling, truncations, 0.4% short), middle name as
 first (0.15%), surname concentration, Hispanic double surnames.
+
+## 2026-12-01: registry addresses are validated, city and zip never mistyped (discarded)
+
+Real dev pairs at the same street almost never differ in city (12 of
+6080) or zip (9, all real reassignments like 27518/27511), and city
+"close" is 10 pairs, all different towns (CHARLOTTE/SHALLOTTE) or format
+(WINSTON SALEM). Generated pairs at the same street differ in city 392 of
+21135 and zip 455 (DETROIT/EDTROIT, 93704/938704), city close 251: the
+snapshot typo hits city and zip per record. Tried: snapshot sources skip
+the typo on city and zip. Dev realism seeds 7-12: baseline
+0.9792/0.9790/0.9783/0.9793/0.9795/0.9788 (mean 0.9790), new
+0.9783/0.9790/0.9786/0.9794/0.9786/0.9793 (mean 0.9789). On seed 7 city
+close 251 -> 1, but city exact 11684 -> 12092 (real 11113) and
+agreement/city 0.041 -> 0.049, agreement/zip 0.056 -> 0.063, street
+0.043 -> 0.056: the typos were standing in for address changes that
+generated pairs make too rarely (street exact 42% vs 38% real). Retry
+after pairs move more often. Next candidates: in-state move rate, surname
+concentration (rest bucket 26989 vs 23965 real), sex ratio (53% female
+real vs 50%), middle name as first.
