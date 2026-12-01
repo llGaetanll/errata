@@ -9,6 +9,7 @@ use crate::text::category;
 use crate::text::digits;
 use crate::text::name;
 use crate::text::non_empty;
+use crate::text::sounded;
 use crate::text::within_one_edit;
 use crate::text::words;
 
@@ -57,20 +58,17 @@ impl Kind {
                         forms.extend(nicknames.forms(&variant));
                     }
                 }
-                let sounded = name
-                    .replace("ph", "f")
-                    .replace("ck", "k")
-                    .replace('c', "k")
-                    .replace('z', "s");
+                let sounded = sounded(&name);
                 if sounded != name && !forms.iter().any(|form| *form == sounded) {
                     forms.extend(nicknames.forms(&sounded));
                 }
                 Some(Value::Name {
                     forms,
-                    name: name.into(),
+                    name: sounded.into(),
                 })
             }
-            Self::FamilyName | Self::MiddleName => name(raw).map(text),
+            Self::FamilyName => name(raw).map(|name| text(sounded(&name))),
+            Self::MiddleName => name(raw).map(text),
             Self::Date => {
                 let readings = Date::readings(raw);
                 (!readings.is_empty()).then_some(Value::Dates(readings))

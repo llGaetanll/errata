@@ -103,3 +103,19 @@ to 1887-1967ms, since the new forms also block (1M lookalike pairs 7.14M
 to 7.40M). Landed. Untried next: transposed three-letter given names
 ("ana"/"naa", "lee"/"ele", 53 true and 0 false), OCR "m"/"rn" in family
 names.
+
+## 2026-12-01: sound-alike spellings in family names
+
+Hypothesis: the "ph"/"f", "c"/"k", "z"/"s" rewrite that helped given names
+also fits family names ("johnzon"/"johnson", "zmith"/"smith",
+"karter"/"carter"), which were only fuzzy at best and, when the first
+letter changed, never blocked together by soundex. Family names are now
+stored in that spelling, and the given name's text used for term
+frequency and swaps is too. The rewrite equalizes 4501 of 37048 noisy true
+pairs with differing family names. F1 at 100000 (gen-v103): noisy 0.919
+to 0.920 (recall 0.853 to 0.855), lookalike 0.963 to 0.964, mixed 0.971
+and clean 0.996 unchanged; precision unchanged; mean about 0.9623 to
+0.9628. At 1M noisy 0.908 to 0.909, mixed 0.962 to 0.963. Worst 1M time
+on the same machine 1822ms to 1920ms (lookalike pairs 7.40M to 7.64M).
+Landed. Untried next: OCR "rn"/"m" in family names (542 true pairs),
+transposed three-letter given names.

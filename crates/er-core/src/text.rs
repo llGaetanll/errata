@@ -77,6 +77,13 @@ pub(crate) fn name(value: &str) -> Option<String> {
     (!name.is_empty()).then_some(name)
 }
 
+pub(crate) fn sounded(name: &str) -> String {
+    name.replace("ph", "f")
+        .replace("ck", "k")
+        .replace('c', "k")
+        .replace('z', "s")
+}
+
 pub(crate) fn words(value: &str) -> Option<String> {
     let lowered = value.to_lowercase().replace('#', " unit ");
     let words: Vec<&str> = lowered

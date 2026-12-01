@@ -10,8 +10,9 @@ and compare two values: `given_name` (with nickname forms, plus the forms
 of its reading with "rn" as "m", a common OCR error, and of its spelling
 with "ie" as "y", as in Jamie/Jamy or Riean/Ryan, and of its sound-alike
 spelling with "ph" as "f", "c" as "k" and "z" as "s", as in Phred/Fred or
-Cim/Kim), `family_name`,
-`middle_name`, `date` (every valid reading), `phone`, `email`, `address`,
+Cim/Kim), `family_name` (kept in that sound-alike spelling, as in
+Zmith/Smith or Karter/Carter, which the given name also uses for term
+frequency and swaps), `middle_name`, `date` (every valid reading), `phone`, `email`, `address`,
 `category`, `postal_code`. A new domain such as products needs new kinds
 (identifiers, quantities with units, titles) and a new config, not changes
 to the pipeline.
