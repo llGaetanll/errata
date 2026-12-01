@@ -6,4 +6,4 @@ root=$(dirname "$common")
 sha=$(git rev-parse HEAD)
 mkdir -p "$root/results"
 cd "$root" || exit 0
-nohup sh -c "cargo run -q --release -p test-harness -- run --sha $sha && python3 scripts/readme/charts.py" >"$root/results/$sha.log" 2>&1 &
+nohup sh -c "cargo run -q --release -p test-harness -- run --sha $sha && python3 scripts/readme/charts.py && python3 scripts/readme/social.py" >"$root/results/$sha.log" 2>&1 &
