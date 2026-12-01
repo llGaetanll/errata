@@ -3,7 +3,7 @@ start_year = 2000
 end_year = 2025
 
 [population]
-middle_name_rate = 0.6
+middle_name_rate = 0.94
 partner_rate = 0.55
 shared_surname_rate = 0.7
 children_mean = 1.0
