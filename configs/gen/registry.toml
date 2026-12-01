@@ -41,8 +41,9 @@ bare_unit = 1.0
 directional_dropped = 0.045
 missing_rate = 0.02
 missing = { first_name = 0.0, middle_name = 0.0125, last_name = 0.0, dob = 0.0, phone = 0.4, suffix = 0.1, sex = 0.028, street = 0.0, city = 0.0, state = 0.0, zip = 0.0 }
-withheld = { phone = 0.29, suffix = 0.1, sex = 0.017 }
+withheld = { phone = 0.29, suffix = 0.1, sex = 0.005 }
 unknown = { sex = "U" }
+recent_missing = { sex = 0.06 }
 middle_initial = 0.04
 legacy_initial = 0.25
 initial_completed = 0.35

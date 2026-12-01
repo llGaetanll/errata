@@ -83,8 +83,15 @@ People change phone numbers at 10% a year (`phone_change_rate`). The
 registry uses `reregister` 0.08.
 
 A source's `unknown` map gives the code it writes for a missing field
-instead of leaving it blank. The registry writes sex `U`, missing 2.8% per
-record and withheld by 1.7% of voters, as NC voters may decline to state it.
+instead of leaving it blank. The registry writes sex `U`, as NC voters may
+decline to state it: withheld by 0.5% of voters, and otherwise left blank
+on the registration form. A snapshot source's `recent_missing` rates key a
+field's missing draw once per registration, the later of the household's
+last move and the voter reaching `min_age`, using that rate for forms
+filed after the first snapshot year and the `missing` rate before. The
+registry leaves sex blank on 2.8% of forms before 2016 and 6% after, so a
+voter's sex turns `U` mostly when they move: real NC 2016 records are `U`
+0.5-3%, current records of voters new since 2016 10-16%.
 
 A source's `middle_initial` rate is also drawn once per person and source:
 those people have only their middle initial on file in that source. The

@@ -469,6 +469,22 @@ impl Generator {
                         ^ u64::from(registered),
                 )
                 .random_bool(source.missing_rate(field)),
+                Some(_) if source.recent_missing.contains_key(&field) => {
+                    self.rng.random_bool(source.missing_rate(field));
+                    let enrolled = household.addresses.since(year).max(adult);
+                    let rate = if enrolled > from {
+                        source.recent_missing[&field]
+                    } else {
+                        source.missing_rate(field)
+                    };
+                    ChaCha8Rng::seed_from_u64(
+                        person.seed
+                            ^ ((source_index as u64) << 32)
+                            ^ RECENT_MISSING
+                            ^ u64::from(enrolled),
+                    )
+                    .random_bool(rate)
+                }
                 _ => self.rng.random_bool(source.missing_rate(field)),
             };
             if missing || withholds(person, source_index, field, source.withheld_rate(field)) {
@@ -737,6 +753,7 @@ const YEAR_ONLY: u64 = 1 << 63;
 const UNDATED_LIVING: u64 = 1 << 47;
 const UNDATED_KEPT: u64 = 1 << 46;
 const PHONE_TYPO: u64 = 1 << 45;
+const RECENT_MISSING: u64 = 1 << 44;
 const LEGACY_PIVOT: u32 = 1945;
 const LEGACY_HALVING: f64 = 10.0;
 const LEGACY_SHAPE: [(u32, f64); 9] = [

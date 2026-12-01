@@ -63,6 +63,9 @@ impl GenConfig {
             for (field, value) in &source.withheld {
                 rate(field.name(), *value)?;
             }
+            for (field, value) in &source.recent_missing {
+                rate(field.name(), *value)?;
+            }
             for (noise, value) in source.noise.rates() {
                 rate(noise, value)?;
             }

@@ -2442,3 +2442,33 @@ Real moved close is still higher (0.17% of pairs vs 0.07%), with many
 two-digit differences, likely new numbers in the same exchange. Next
 candidates: 7-digit local phones without the area code (1.2% of real
 records), surname concentration, birth_decade 1990s excess.
+
+## 2026-12-01: sex is left blank on newer registration forms
+
+Real dev pairs with a known sex in 2016 have `U` in the current record
+mostly when the voter moved: by birth decade 1.4% (1920s) to 10.5%
+(1990s) for movers, 0.3% to 4.2% at the same street. Sex `U` is 0.5-3%
+of 2016 records but 10-16% of current-only (new since 2016) records, and
+both-`U` pairs are 0.56% of pairs vs 1.81% generated, where the 2.8%
+missing was drawn per record and 1.7% of voters withheld it for good.
+New snapshot source map `recent_missing`: the field's missing draw is
+keyed once per registration (the household's last move or the voter
+reaching min_age) with that rate for forms after the first snapshot year,
+the `missing` rate before; the per-record draw is still made so the rng
+stream is unchanged. Keying on the phone's registration year (which
+includes yearly `reregister` updates) made most voters recent: seeds
+7-12 0.98827 to 0.98904. Keyed on moves, sex missing/withheld/recent,
+seeds 7-12 baseline 0.98917/0.99027/0.99028/0.99048/0.99020/0.99012
+(mean 0.99009): 0.028/0.005/0.06 0.98942/0.99029/0.99041/0.99069/
+0.99026/0.99019 (0.99021); 0.022/0.005/0.06 0.99007; 0.034/0.005/0.06
+0.99010; 0.028/0.002/0.06 0.99017; 0.028/0.008/0.06 0.99015;
+0.028/0.005/0.07 0.99002; 0.028/0.005/0.05 0.99000. Seeds 13-18 baseline
+0.98955/0.99035/0.98974/0.99015/0.98919/0.99055 (0.98992), new
+0.98958/0.99041/0.98993/0.99029/0.98921/0.99062 (0.99001); higher on all
+12 seeds. Seed 7 sex u 4.73% -> 4.48% (4.43% real), agreement/sex close
+5.59% -> 4.87% (4.91%). Also seen: 80% of real 7-digit phones (2.2% of
+2016 phones) belong to 2016-only voters, mostly born before 1970, and
+2016-only voters give a phone 31-36% vs 42% for those in both; the
+7-digit format alone moves under 0.3% of pairs. Next candidates: 2016-only
+voters giving a phone less often, surname concentration, birth_decade
+1990s excess.
