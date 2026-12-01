@@ -483,3 +483,22 @@ join or replace households (a population of people placed into
 addresses, not independent households). Next candidates: fewer large
 families (children_mean shape: geometric gives too many 4+), registration
 propensity by age, agreement/zip one missing (7.4% vs 10.3%).
+
+## 2026-12-01: registry name typos carry forward
+
+Real dev pairs differ in first name by spelling or close variant 0.7% of
+the time (139 per 20000) and in last name 0.25% (50), while generated were
+2.9% (578) and 2.0% (396): the registry's 0.01 typo rate was drawn per
+record, so each snapshot had its own misspelling. Real 2016 and current
+records are the same registration carried forward, so a misspelled name
+stays misspelled. A snapshot source's first and last name typo is now
+drawn once per person and source. Dev realism seed 7/8/9: baseline
+0.9769/0.9761/0.9768 (mean 0.9766); all typed fields persistent
+0.9767/0.9765/0.9768 (0.9767; zip, street, phone, middle close dropped
+where real already has more); names only 0.9776/0.9765/0.9776 (0.9772).
+first_name close 578 -> 196, last_name close 396 -> 0. Real first names
+still differ outright 132 times vs 0: nicknames (DANIEL/DAN, 365 of 114149
+real pairs) and going by the middle name (DONALD ELLIS/ELLIS, 190); first
+initials are 29 real vs about 190 generated from the 0.02 initial noise.
+Next candidates: registry nicknames and middle-name-as-first, first
+initial rate, birth_decade (0.058), surname concentration (0.061).

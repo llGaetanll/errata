@@ -14,6 +14,7 @@ use rand_chacha::ChaCha8Rng;
 use crate::Dataset;
 use crate::Field;
 use crate::GenConfig;
+use crate::NoiseConfig;
 use crate::date::Date;
 use crate::date::days_in_month;
 use crate::gazetteer::Gazetteer;
@@ -22,6 +23,7 @@ use crate::household::Household;
 use crate::names::Names;
 use crate::noise::corrupt;
 use crate::noise::initial;
+use crate::noise::typo;
 use crate::person::Person;
 use crate::sex::Sex;
 
@@ -407,7 +409,25 @@ impl Generator {
                 Field::State => address.city.state.to_string(),
                 Field::Zip => address.zip.clone(),
             };
-            let value = corrupt(field, value, noise, &mut self.rng);
+            let value = if source.snapshots {
+                let typo_rate = noise.typo;
+                let carried = matches!(field, Field::FirstName | Field::LastName);
+                let noise = NoiseConfig {
+                    typo: if carried { 0.0 } else { typo_rate },
+                    ..*noise
+                };
+                let value = corrupt(field, value, &noise, &mut self.rng);
+                let mut rng = ChaCha8Rng::seed_from_u64(
+                    person.seed ^ ((source_index as u64) << 32) ^ TYPO ^ field as u64,
+                );
+                if carried && rng.random_bool(typo_rate) {
+                    typo(&value, &mut rng)
+                } else {
+                    value
+                }
+            } else {
+                corrupt(field, value, noise, &mut self.rng)
+            };
             let value = if source.uppercase {
                 value.to_uppercase()
             } else {
@@ -437,6 +457,7 @@ const GOMPERTZ_SLOPE: f64 = 0.09;
 const MIDDLE_INITIAL: u64 = 1 << 48;
 const REMOVED: u64 = 1 << 49;
 const LINGERING: u64 = 1 << 50;
+const TYPO: u64 = 1 << 51;
 const REMOVED_STREET: &str = "REMOVED";
 
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {

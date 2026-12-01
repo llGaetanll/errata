@@ -17,6 +17,11 @@ the source's `duplicate` probability, and is dropped otherwise. The
 registry uses this for its 2016 and 2025 extracts, with 0.25: NC's 2016
 extract carries some voters twice, today's never does.
 
+A snapshot source's name typos are drawn once per person and source: a
+misspelled first or last name stays misspelled in every snapshot, as both
+extracts come from the same registration record. Other fields are typed
+anew per record, since addresses and phones are rekeyed on each update.
+
 A source's `withheld` rates are drawn once per person and source: a person
 who withholds a field never has it in that source's records, on top of the
 per-record `missing` rate. The registry withholds phone for 43% of voters,
