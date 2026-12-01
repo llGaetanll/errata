@@ -49,3 +49,19 @@ compares two integers. Sums run in the same order, so probabilities and
 partitions are identical. Model stage 0.26s to 0.15s, score 0.29s to about
 0.1s; worst 1M time 2234ms to 1904ms (lookalike), clean 2218 to 1855.
 Memory unchanged. Landed.
+
+## 2026-12-01: normalized values hold short strings inline
+
+Normalized records were about 850MB at 1M, one heap string per field.
+`Value` now stores `CompactString` (new dependency `compact_str`), which
+keeps strings up to 24 bytes inline, so names, phones, zips, cities and
+most forms need no allocation and comparisons chase one pointer less.
+Partitions identical. Worst 1M time 1904ms to 1718ms (lookalike), clean
+1855 to 1660; peak memory 1339MB to 1174MB. Landed.
+
+Left at 1M lookalike, 1.73s: compare 0.69s (parallel), block 0.47s (key
+strings and SipHash per record, then two sorts), normalize 0.17s, model
+0.13s. Untried: hashing blocking keys without building strings; a
+symmetric pair cache for the remaining cross-pair conflict checks was
+rejected because swapped name levels depend on argument order; `Value` is
+still 48 bytes per field, so a per-record arena would cut memory further.

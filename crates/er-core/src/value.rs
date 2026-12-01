@@ -1,9 +1,14 @@
+use compact_str::CompactString;
+
 use crate::Date;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Value {
-    Text(String),
-    Name { name: String, forms: Vec<String> },
+    Text(CompactString),
+    Name {
+        name: CompactString,
+        forms: Vec<CompactString>,
+    },
     Dates(Vec<Date>),
 }
 

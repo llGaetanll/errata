@@ -1,5 +1,7 @@
 use std::collections::HashMap;
 
+use compact_str::CompactString;
+
 pub(crate) struct Nicknames {
     formal: HashMap<&'static str, Vec<&'static str>>,
 }
@@ -20,11 +22,11 @@ impl Nicknames {
         Self { formal }
     }
 
-    pub(crate) fn forms(&self, name: &str) -> Vec<String> {
+    pub(crate) fn forms(&self, name: &str) -> Vec<CompactString> {
         let formal = self.formal.get(name).into_iter().flatten();
 
-        std::iter::once(name.to_string())
-            .chain(formal.map(|name| name.to_string()))
+        std::iter::once(CompactString::from(name))
+            .chain(formal.map(|name| CompactString::from(*name)))
             .collect()
     }
 }

@@ -79,7 +79,7 @@ fn nicknames_add_formal_forms() {
     assert_eq!(
         record.value(first),
         Some(&Value::Name {
-            name: "pat".to_string(),
+            name: "pat".into(),
             forms: vec!["pat".into(), "patricia".into(), "patrick".into()],
         })
     );

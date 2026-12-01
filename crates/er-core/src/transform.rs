@@ -17,8 +17,10 @@ pub enum Transform {
 impl Transform {
     pub(crate) fn apply(self, value: &Value) -> Vec<String> {
         match (self, value) {
-            (Self::Exact, Value::Name { forms, .. }) => forms.clone(),
-            (Self::Exact, Value::Text(text)) => vec![text.clone()],
+            (Self::Exact, Value::Name { forms, .. }) => {
+                forms.iter().map(|form| form.to_string()).collect()
+            }
+            (Self::Exact, Value::Text(text)) => vec![text.to_string()],
             (Self::Exact, Value::Dates(dates)) => dates
                 .iter()
                 .map(|date| format!("{:04}{:02}{:02}", date.year, date.month, date.day))

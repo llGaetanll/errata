@@ -1,3 +1,4 @@
+use compact_str::CompactString;
 use serde::Deserialize;
 use strsim::jaro_winkler;
 
@@ -50,9 +51,12 @@ impl Kind {
                 if read != name {
                     forms.extend(nicknames.forms(&read));
                 }
-                Some(Value::Name { forms, name })
+                Some(Value::Name {
+                    forms,
+                    name: name.into(),
+                })
             }
-            Self::FamilyName | Self::MiddleName => name(raw).map(Value::Text),
+            Self::FamilyName | Self::MiddleName => name(raw).map(text),
             Self::Date => {
                 let readings = Date::readings(raw);
                 (!readings.is_empty()).then_some(Value::Dates(readings))
@@ -63,12 +67,12 @@ impl Kind {
                     Some(rest) if phone.len() == 11 => rest.to_string(),
                     _ => phone,
                 };
-                (phone.len() >= 7).then_some(Value::Text(phone))
+                (phone.len() >= 7).then(|| text(phone))
             }
-            Self::Email => non_empty(raw.to_lowercase()).map(Value::Text),
-            Self::Address => words(raw).map(Value::Text),
-            Self::Category => category(raw).map(Value::Text),
-            Self::PostalCode => non_empty(digits(raw).chars().take(5).collect()).map(Value::Text),
+            Self::Email => non_empty(raw.to_lowercase()).map(text),
+            Self::Address => words(raw).map(text),
+            Self::Category => category(raw).map(text),
+            Self::PostalCode => non_empty(digits(raw).chars().take(5).collect()).map(text),
         }
     }
 
@@ -134,7 +138,11 @@ impl Kind {
     }
 }
 
-fn given_name(x: &[String], y: &[String]) -> u8 {
+fn text(value: String) -> Value {
+    Value::Text(CompactString::from(value.as_str()))
+}
+
+fn given_name(x: &[CompactString], y: &[CompactString]) -> u8 {
     if x.iter().any(|form| y.contains(form)) {
         return 0;
     }
