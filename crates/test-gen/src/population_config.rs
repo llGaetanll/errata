@@ -4,6 +4,7 @@ use serde::Deserialize;
 #[serde(deny_unknown_fields)]
 pub struct PopulationConfig {
     pub middle_name_rate: f64,
+    pub filler_middle_rate: f64,
     pub partner_rate: f64,
     pub shared_surname_rate: f64,
     pub children_mean: f64,
@@ -15,9 +16,10 @@ pub struct PopulationConfig {
 }
 
 impl PopulationConfig {
-    pub(crate) fn rates(&self) -> [(&'static str, f64); 8] {
+    pub(crate) fn rates(&self) -> [(&'static str, f64); 9] {
         [
             ("middle_name_rate", self.middle_name_rate),
+            ("filler_middle_rate", self.filler_middle_rate),
             ("partner_rate", self.partner_rate),
             ("shared_surname_rate", self.shared_surname_rate),
             ("twin_rate", self.twin_rate),

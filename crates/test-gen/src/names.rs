@@ -12,6 +12,7 @@ type Table = (Vec<&'static str>, Vec<f64>);
 pub(crate) struct Names {
     first: BTreeMap<(Sex, u32), Weighted<&'static str>>,
     last: Weighted<&'static str>,
+    middle: BTreeMap<Sex, Weighted<&'static str>>,
     nicknames: HashMap<&'static str, Vec<&'static str>>,
 }
 
@@ -43,6 +44,21 @@ impl Names {
             })
             .unzip();
 
+        let mut middle: BTreeMap<Sex, Table> = BTreeMap::new();
+        for line in lines(include_str!("../data/middle_names.txt")) {
+            let mut parts = line.split_whitespace();
+            let (Some(sex), Some(name), Some(weight)) = (parts.next(), parts.next(), parts.next())
+            else {
+                continue;
+            };
+            let (Some(sex), Ok(weight)) = (Sex::from_code(sex), weight.parse()) else {
+                continue;
+            };
+            let (names, weights) = middle.entry(sex).or_default();
+            names.push(name);
+            weights.push(weight);
+        }
+
         let nicknames = lines(include_str!("../data/nicknames.txt"))
             .into_iter()
             .filter_map(|line| {
@@ -57,6 +73,10 @@ impl Names {
                 .map(|(key, (names, weights))| (key, Weighted::new(names, weights)))
                 .collect(),
             last: Weighted::new(surnames, counts),
+            middle: middle
+                .into_iter()
+                .map(|(sex, (names, weights))| (sex, Weighted::new(names, weights)))
+                .collect(),
             nicknames,
         }
     }
@@ -72,6 +92,10 @@ impl Names {
             .expect("first name tables cover both sexes");
 
         table.sample(rng)
+    }
+
+    pub(crate) fn middle(&self, sex: Sex, rng: &mut impl Rng) -> &'static str {
+        self.middle[&sex].sample(rng)
     }
 
     pub(crate) fn last(&self, rng: &mut impl Rng) -> &'static str {

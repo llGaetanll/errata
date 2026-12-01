@@ -99,3 +99,18 @@ ANN, RAY, MAE, KAY, SUE, JO) are 7.9% vs 2% generated, because middle names
 are drawn from the first name table; real pairs also differ outright 5%.
 Next candidates: a middle name distribution, unrelated co-residents (then
 retry mortality), richer gazetteer then in-state moves.
+
+## 2026-12-01: filler middle names
+
+Real NC middle names concentrate on short filler names given mostly as
+middles (LEE, ANN, MARIE, LYNN, WAYNE, RAY, ALLEN, JEAN, RENEE, MAE, KAY,
+SUE): 3-letter middles are 7.8% of real vs 1.9% generated. Middle names
+came only from the first name table. Added a hand-written `middle_names.txt`
+table by sex and a population `filler_middle_rate`; 30% of middle names
+come from it. A table of only short fillers overshot 3-4 letter lengths and
+lost 5-9 letter ones (rate 0.5: 0.9321, 0.7: 0.9297); adding common long
+middles (Elizabeth, Nicole, Michelle, Edward, Alexander) fixed that. Dev
+realism seed 7 0.9334 -> 0.9347, seed 8 0.9327 -> 0.9344, seed 9 0.9334 ->
+0.9349; length/middle_name 0.074 -> off the top list (rate 0.4 slightly
+worse). Next candidates: unrelated co-residents (then retry mortality),
+richer gazetteer then in-state moves, first name concentration (0.11).

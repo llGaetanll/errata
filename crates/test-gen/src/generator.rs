@@ -172,7 +172,13 @@ impl Generator {
         let middle_name = self
             .rng
             .random_bool(population.middle_name_rate)
-            .then(|| self.names.first(sex, year, &mut self.rng))
+            .then(|| {
+                if self.rng.random_bool(population.filler_middle_rate) {
+                    self.names.middle(sex, &mut self.rng)
+                } else {
+                    self.names.first(sex, year, &mut self.rng)
+                }
+            })
             .filter(|middle| *middle != first_name);
         let month = self.rng.random_range(1..=12);
         let day = self.rng.random_range(1..=days_in_month(year, month));

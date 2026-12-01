@@ -23,5 +23,10 @@ A source's `middle_initial` rate is also drawn once per person and source:
 those people have only their middle initial on file in that source. The
 registry uses 10%, since many voters write just an initial on the form.
 
+Middle names are drawn from the first name table, except that a
+`filler_middle_rate` share (30%) come from `middle_names.txt`, the short
+names Americans favor as middle names (Ann, Marie, Lynn, Lee, Wayne, Ray)
+and rarely give as first names.
+
 People who use the household landline report its number, which changes
 whenever the household moves.
