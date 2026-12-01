@@ -1315,3 +1315,24 @@ between snapshots 2-3% of the time (real under 1.4%) and 1990s women only
 twenties and early thirties), then retry the wedding move; divorce with
 reversion to the maiden name; the registry dropping one part of a
 compound surname; birth_decade 1990s (7673 vs 5727 real).
+
+## 2026-12-01: marriage at realistic ages (discarded)
+
+The last entry found partners marrying uniformly from 20 to the end year.
+Tried: the marriage age is 18 plus a gamma(2) wait whose mean rises with
+the birth cohort (21 for 1950, 0.2 a year, clamped 20.5 to 29); a wedding
+after the end year leaves the birth surname. Dev realism seeds 7-12
+baseline mean 0.98518; marriage ages 0.9837/0.9840/0.9845/0.9835/0.9835/
+0.9834 (mean 0.9838). agreement/last_name rose from 0.031 to 0.062 on
+seed 7: pairs with a different last name fell from 1216 (5.4%) to 412
+(1.8%) per 22600 pairs, real 1511 per 20000 (7.6%). Women changing
+surname between snapshots by decade, base vs tried: 1960s 3.4% vs 0.2%,
+1970s 4.1% vs 0.5%, 1980s 6.5% vs 3.0%, 1990s 11% vs 6.5% (real 7.4%,
+12%, 21%, 27%). The uniform year was hiding the gap: only a head's
+partner ever marries, so the young women who make up most real changes
+(daughters, and anyone single at the start) never do, and nobody
+divorces or remarries. Next candidates: adult children marry and change
+surname (daughters born before the end year minus 20), then realistic
+marriage ages; divorce with reversion to the maiden name for women in
+their 40s-60s; the registry dropping one part of a compound surname;
+birth_decade 1990s.
