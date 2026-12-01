@@ -2192,3 +2192,23 @@ lever alone helps. Next candidates: current-only voters as late
 registrants and in-migrants with record_count no longer deciding
 snapshot presence, then purged 2016 voters drawn from movers and the
 dead rather than uniformly.
+
+## 2026-12-01: registry addresses are validated, retried after cross-town moves (discarded)
+
+Retried now that moves reach distant towns (seed 7 city different 6629 vs
+6815 real). City close is still 219 vs 10 real, all snapshot typos
+(DLLAS/DALLAS at the same street). Tried a source flag
+`validated_address`: the registry still draws the snapshot typo on city
+and zip but discards it. Dev realism seeds 7-12 baseline
+0.98929/0.98939/0.98901/0.98961/0.98930/0.98940 (mean 0.98933); new
+0.98908/0.98949/0.98855/0.98949/0.98897/0.98949 (0.98918). On seed 7
+city close 219 -> 0, exact 11102 -> 11320 (11113 real); zip exact 9727
+-> 9904 (9898), different 4830 -> 4703 (4702), close 3393 -> 3343
+(3337), so zip now matches. But residents_per_address 0.007 -> 0.022:
+one-resident addresses 20388 -> 19292 (real 45.8% of addresses,
+generated 45.5% -> 44.0%), since a mistyped city or zip had made a lone
+address. Third failure for the same reason: generated households hold
+too few people living alone, and typos were hiding it. Next candidates:
+more one-person households (real singles at an address, widowed and
+never-married adults) without typos, then retry this; surname
+concentration; agreement/last_name (different 890 vs 1511 real).
