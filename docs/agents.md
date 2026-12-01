@@ -17,6 +17,13 @@ there is over `max_ms`, speed is on duty; if mean F1 at `quality_size` is
 under `quality_target`, resolver is on duty; otherwise generator, or speed
 while generator duty is disabled.
 
+A kept turn that gains less than its role's `stall_gain` (realism for the
+generator, mean F1 for the resolver) is a stall. After `stall_turns`
+generator turns in a row that stall, revert, or land nothing, the resolver
+takes duty even above `quality_target`, and keeps it until one of its own
+turns makes no progress. Configs are read from git, never the working
+tree: `agents.toml` at master and `suite.toml` at the commit in question.
+
 ## A turn
 
 The agent runs headless in its own worktree under `.agents/`. Each
