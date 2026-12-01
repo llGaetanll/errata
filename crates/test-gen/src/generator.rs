@@ -293,7 +293,9 @@ impl Generator {
         let source = &self.config.sources[source_index];
         let [from, to] = source.years;
         let alive_until = person.death.map_or(to, |death| death.saturating_sub(1));
-        if alive_until < from {
+        if alive_until < from
+            && !(source.snapshots && persists(person, source_index, LINGERING, source.lingering))
+        {
             return None;
         }
         let adult = person.dob.year + source.min_age;
@@ -423,11 +425,12 @@ impl Generator {
     }
 }
 
-const MAX_AGE: u32 = 105;
+const MAX_AGE: u32 = 115;
 const GOMPERTZ_BASE: f64 = -10.2;
 const GOMPERTZ_SLOPE: f64 = 0.09;
 const MIDDLE_INITIAL: u64 = 1 << 48;
 const REMOVED: u64 = 1 << 49;
+const LINGERING: u64 = 1 << 50;
 const REMOVED_STREET: &str = "REMOVED";
 
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {

@@ -41,6 +41,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub duplicate: f64,
     #[serde(default)]
+    pub lingering: f64,
+    #[serde(default)]
     pub noise: NoiseConfig,
 }
 

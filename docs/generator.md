@@ -44,10 +44,15 @@ address of voters removed from the rolls and never leave it blank otherwise.
 The registry never leaves first name, last name, or birth date blank, as
 NC registration requires them.
 
-Household heads are 22 to 105 years old at the end year. Each person dies
+Household heads are 22 to 115 years old at the end year. Each person dies
 by a Gompertz hazard exp(-10.2 + 0.09 age) per year from the start year,
 and no source observes anyone in or after their year of death: a snapshot
 source keeps their first-snapshot record and drops the last one.
+
+A snapshot source's `lingering` rate is drawn once per person and source:
+those who died before the first snapshot still appear in it, as dead
+voters stay on the rolls until purged. The registry uses 0.3, which gives
+NC's 2016 extract its share of voters born in the 1900s and 1910s.
 
 A household without a partner has an unrelated housemate 40% of the time
 (`roommate_rate`): an adult of either sex within eight years of the head's

@@ -404,3 +404,24 @@ voter born after 1997 (1997 at a third), generated includes 1998 and 1999
 (3.4% of 2016 records). Next candidates: snapshot presence from the
 timeline (adult and in the registry at each snapshot) with leaving
 registrants, the January 2016 age cutoff, surname concentration (0.070).
+
+## 2026-12-01: dead voters linger in the 2016 snapshot
+
+Real dev voters born in the 1900s and 1910s (8000 of 380000, 1.6% of
+records with 1890s placeholders aside) are 98% to 99% 2016-only: aged 97
+to 116 in 2016, they are dead registrations not yet purged. Generated had
+none, since heads were at most 105 at the end year and the dead never
+appeared after death. Heads now go up to 115, and a snapshot source's
+`lingering` rate, drawn per person, keeps those who died before the first
+snapshot in it. Dev realism seed 7/8/9: baseline 0.9745/0.9754/0.9744
+(mean 0.9748); 115 alone 0.9751/0.9745/0.9751; 115 with 0.15
+0.9752/0.9746/0.9752 (0.9750); 0.3 0.9752/0.9743/0.9751 (0.9749); 0.5
+0.9735/0.9737/0.9736; 110 with 0.5 0.9754/0.9739/0.9752; 120 with 0.3
+seed 7 0.9742. Kept 115/0.3, which matches the real 1910s count (588 vs
+594 per 50000) where 0.15 gives about half. birth_decade 0.093 -> 0.054
+(1920s still 1040 vs 1405, 1900s 33 vs 141), but surnames_at_shared_address
+0.065 -> 0.078: older households have fewer roommates, adding to the
+existing excess of one-surname addresses (62% vs 53% real). Next
+candidates: surnames at shared address (more unrelated adults per
+address), registration propensity by age (1990s 17% vs 11.5% real),
+surname concentration (0.064).

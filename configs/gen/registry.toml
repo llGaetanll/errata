@@ -35,4 +35,5 @@ middle_initial = 0.10
 maiden_middle = 0.8
 removed = 0.08
 duplicate = 0.25
+lingering = 0.3
 noise = { typo = 0.01, initial = 0.02 }
