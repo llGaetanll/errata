@@ -85,3 +85,17 @@ realism seed 7 0.9297 -> 0.9305, seed 8 0.9305 -> 0.9301, seed 9 0.9297 ->
 0.9305; agreement/phone 0.094 -> 0.065-0.071 on all three. Remaining phone
 gap is mobile churn over 9 years. Next candidates: unrelated co-residents
 (then retry mortality), richer gazetteer then in-state moves.
+
+## 2026-12-01: voters register a middle initial
+
+Real NC records have a one-letter middle name 11.7% of the time vs 2.1%
+generated, and it persists: 6% of real pairs have an initial in both
+snapshots. Initials came only from per-record noise (2%). Added a source
+`middle_initial` rate drawn once per person and source; registry uses 0.10
+(0.06 and 0.08 also helped, less). Dev realism seed 7 0.9305 -> 0.9334,
+seed 8 0.9301 -> 0.9327, seed 9 0.9305 -> 0.9334; length/middle_name 0.168
+-> 0.074. Remaining middle name gaps: real 2-3 letter middle names (LEE,
+ANN, RAY, MAE, KAY, SUE, JO) are 7.9% vs 2% generated, because middle names
+are drawn from the first name table; real pairs also differ outright 5%.
+Next candidates: a middle name distribution, unrelated co-residents (then
+retry mortality), richer gazetteer then in-state moves.

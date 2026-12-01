@@ -19,5 +19,9 @@ who withholds a field never has it in that source's records, on top of the
 per-record `missing` rate. The registry withholds phone for 43% of voters,
 so a voter's two snapshots usually agree on whether a phone is on file.
 
+A source's `middle_initial` rate is also drawn once per person and source:
+those people have only their middle initial on file in that source. The
+registry uses 10%, since many voters write just an initial on the form.
+
 People who use the household landline report its number, which changes
 whenever the household moves.

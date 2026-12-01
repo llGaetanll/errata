@@ -296,7 +296,9 @@ impl Generator {
                     let Some(middle) = person.middle_name else {
                         continue;
                     };
-                    if self.rng.random_bool(noise.initial) {
+                    if self.rng.random_bool(noise.initial)
+                        || persists(person, source_index, MIDDLE_INITIAL, source.middle_initial)
+                    {
                         initial(middle)
                     } else {
                         middle.to_string()
@@ -363,11 +365,17 @@ impl Generator {
     }
 }
 
+const MIDDLE_INITIAL: u64 = 1 << 48;
+
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {
+    persists(person, source, field as u64, rate)
+}
+
+fn persists(person: &Person, source: usize, trait_key: u64, rate: f64) -> bool {
     if rate == 0.0 {
         return false;
     }
-    let key = person.seed ^ ((source as u64) << 32) ^ field as u64;
+    let key = person.seed ^ ((source as u64) << 32) ^ trait_key;
 
     ChaCha8Rng::seed_from_u64(key).random_bool(rate)
 }

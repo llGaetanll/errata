@@ -47,6 +47,7 @@ impl GenConfig {
                 "{name}: years must lie within start_year..=end_year"
             );
             rate("abbreviate_street", source.abbreviate_street)?;
+            rate("middle_initial", source.middle_initial)?;
             rate("missing_rate", source.missing_rate)?;
             for (field, value) in &source.missing {
                 rate(field.name(), *value)?;

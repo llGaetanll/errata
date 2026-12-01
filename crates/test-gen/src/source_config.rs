@@ -31,6 +31,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub withheld: BTreeMap<Field, f64>,
     #[serde(default)]
+    pub middle_initial: f64,
+    #[serde(default)]
     pub noise: NoiseConfig,
 }
 

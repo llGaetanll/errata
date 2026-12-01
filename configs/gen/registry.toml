@@ -27,4 +27,5 @@ abbreviate_street = 1.0
 missing_rate = 0.02
 missing = { phone = 0.26, suffix = 0.3 }
 withheld = { phone = 0.43 }
+middle_initial = 0.10
 noise = { typo = 0.01, initial = 0.02 }
