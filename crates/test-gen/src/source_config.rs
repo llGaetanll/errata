@@ -57,6 +57,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub deceased_removed: f64,
     #[serde(default)]
+    pub moved_away: f64,
+    #[serde(default)]
     pub reregister: f64,
     #[serde(default)]
     pub rekeyed: f64,

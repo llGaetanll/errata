@@ -55,6 +55,7 @@ impl GenConfig {
             rate("first_initial", source.first_initial)?;
             rate("maiden_middle", source.maiden_middle)?;
             rate("maiden_appended", source.maiden_appended)?;
+            rate("moved_away", source.moved_away)?;
             rate("missing_rate", source.missing_rate)?;
             for (field, value) in &source.missing {
                 rate(field.name(), *value)?;

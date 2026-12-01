@@ -99,9 +99,17 @@ given middle name before it (NICOLE HATCH). The registry uses 10%.
 
 A snapshot source's `removed` rate is drawn once per person and source:
 those people's last-snapshot record is a removed registration, with street
-`REMOVED` and no phone, email, city, state, or zip. The registry uses 2%,
-and has no other missing address fields, as NC voter files redact the
-address of voters removed from the rolls and never leave it blank otherwise.
+`REMOVED` and no phone, email, city, state, or zip. NC voter files redact
+the address of voters removed from the rolls and never leave it blank
+otherwise. The registry uses 0, as its removals come from deaths and
+moves out of state.
+
+A snapshot source's `moved_away` rate is drawn once per person and source:
+those whose last-snapshot address is in another state than their
+first-snapshot address get a removed registration in the last snapshot,
+as a state registry cancels voters who register elsewhere and never
+records an out-of-state address. The registry uses 1, which gives young
+voters, who move most, their real share of removals.
 
 The registry never leaves first name, last name, or birth date blank, as
 NC registration requires them.
@@ -122,8 +130,7 @@ NC's 2016 extract its share of voters born in the 1900s and 1910s.
 A snapshot source's `deceased_removed` rate is drawn once per person and
 source: those who die between the snapshots, adult and alive at the first,
 keep a removed registration in the last one, as the rolls mark dead voters
-removed rather than delete them. The registry uses 0.7, which with the
-age-blind `removed` rate gives removals their real rise with age. A voter
+removed rather than delete them. The registry uses 0.7. A voter
 who dies between the snapshots was on the rolls at the first, so their
 first record is in the first snapshot and the removed one is a second
 record; a removed registration never stands alone.

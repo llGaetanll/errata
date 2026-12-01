@@ -2062,3 +2062,30 @@ and 1990s excess and the 1950s-1960s shortfall. Decay with h, no MAX_AGE
 change, 0.4/h20 0.98843 (noise, 1900s unchanged). Next candidates:
 grown children form their own households (the 1990s excess and old
 heads' children), then retry the 1900s with the 1995 cutoff.
+
+## 2026-12-01: voters who move out of state are cancelled
+
+Real dev pairs never disagree on state (17938 exact, 2062 one missing),
+while generated had 541 close from moves across a state line, which a
+state registry never records. Real removals also fall less with youth
+than generated: pairs with one record removed by birth decade 1970s
+4.4%, 1980s 4.4%, 1990s 5.8% real vs 3.9%, 2.5%, 1.9% generated, since
+the age-blind `removed` rate (0.02) stood in for cancellations. New
+source rate `moved_away`: a voter whose last-snapshot address is in
+another state than the first is removed in the last snapshot. Unlike the
+earlier attempt, `removed` now goes to 0: deaths and departures account
+for the removals. Dev realism seeds 7-12 baseline 0.98829/0.98845/
+0.98805/0.98824/0.98861/0.98829 (mean 0.98832); moved_away 1.0 with
+removed 0.02 0.9857 (seed 7, one missing 2483); 1.0/0.004 0.98810/
+0.98898/0.98750/0.98827/0.98831/0.98857 (0.98829); 1.0/0 0.98894/
+0.98940/0.98813/0.98833/0.98828/0.98876 (0.98864, kept); 0.8/0
+0.98942/0.98891/0.98885/0.98901/0.98885/0.98979 (0.98914); 0.7/0
+0.98878; 0.6/0 0.98833; move_rate 0.115-0.12 with it 0.9850-0.9863
+(seeds 7-9). 0.8 scores best but keeps state changes real rolls never
+show, and its gain is cross-state pairs padding city and zip
+"different" (seed 7 at 1.0: city different 6162 vs 6815 real, zip 4385
+vs 4702), so kept 1.0. Seed 7 agreement/state 0.027 -> 0, removed by
+decade 1980s 4.5%, 1990s 3.9%; agreement/city 0.014 -> 0.033 (close
+251 vs 10 real stays). Next candidates: why generated city "close" is
+25 times real (similar city names in the gazetteer), more in-state moves
+for the young.

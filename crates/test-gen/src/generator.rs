@@ -420,9 +420,12 @@ impl Generator {
         };
         let noise = &source.noise;
         let address = household.addresses.at(year);
+        let moved_away = source.snapshots
+            && address.city.state != household.addresses.at(from).city.state
+            && persists(person, source_index, MOVED_AWAY, source.moved_away);
         let removed = year == to
             && year > from
-            && (deceased || persists(person, source_index, REMOVED, source.removed));
+            && (deceased || moved_away || persists(person, source_index, REMOVED, source.removed));
 
         let typo_key = person.seed
             ^ ((source_index as u64) << 32)
@@ -681,6 +684,7 @@ const LEGACY_INITIAL: u64 = 1 << 58;
 const INITIAL_COMPLETED: u64 = 1 << 59;
 const FIRST_INITIAL: u64 = 1 << 60;
 const MAIDEN_MIDDLE: u64 = 1 << 61;
+const MOVED_AWAY: u64 = 1 << 62;
 const FIRST_INITIAL_PIVOT: u32 = 1945;
 const FIRST_INITIAL_HALVING: f64 = 10.0;
 const LEGACY_SHAPE: [(u32, f64); 9] = [
