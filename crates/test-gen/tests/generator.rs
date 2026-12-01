@@ -79,3 +79,17 @@ fn rejects_invalid_rates() {
 
     assert!(config(&text).validate().is_err());
 }
+
+#[test]
+fn registry_shares_the_mixed_population() {
+    let registry: GenConfig =
+        toml::from_str(include_str!("../../../configs/gen/registry.toml")).unwrap();
+    let mixed: GenConfig = toml::from_str(PROFILES[2].1).unwrap();
+
+    assert_eq!(
+        format!("{:?}", registry.population),
+        format!("{:?}", mixed.population)
+    );
+    assert_eq!(registry.start_year, mixed.start_year);
+    assert_eq!(registry.end_year, mixed.end_year);
+}

@@ -13,7 +13,7 @@ slowdown_tolerance = 0.15
 f1_gain_for_slowdown = 0.003
 
 [realism]
-profile = "mixed"
+profile = "registry"
 size = 100000
 seed = 7
 reference = ".harness/realism/test.json"

@@ -1,0 +1,27 @@
+mean_records_per_person = 2.0
+start_year = 2000
+end_year = 2025
+
+[population]
+middle_name_rate = 0.6
+partner_rate = 0.55
+shared_surname_rate = 0.7
+children_mean = 1.0
+twin_rate = 0.02
+junior_rate = 0.05
+landline_rate = 0.15
+move_rate = 0.1
+phone_change_rate = 0.05
+
+[[sources]]
+name = "registry"
+weight = 1.0
+years = [2015, 2025]
+fields = ["first_name", "middle_name", "last_name", "suffix", "sex", "dob", "phone", "street", "city", "state", "zip"]
+date_format = "iso"
+phone_format = "digits"
+uppercase = true
+abbreviate_street = 1.0
+missing_rate = 0.02
+missing = { phone = 0.5, suffix = 0.3 }
+noise = { typo = 0.01, initial = 0.02 }

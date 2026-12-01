@@ -56,14 +56,16 @@ fn main() -> Result<()> {
             let score = Score::compare(&reference, &Profile::compute(&records, &truth, None));
             match out {
                 Some(path) => fs::write(path, serde_json::to_string_pretty(&score)?)?,
-                None => {
-                    let mut stdout = io::stdout().lock();
-                    writeln!(stdout, "realism {:.4}", score.realism)?;
-                    for (name, distance) in score.distances.iter().take(top) {
-                        writeln!(stdout, "  {distance:.3}  {name}")?;
-                    }
-                }
+                None => print(&score, top)?,
             }
+        }
+        Command::Compare {
+            reference,
+            candidate,
+        } => {
+            let reference: Profile = serde_json::from_str(&fs::read_to_string(&reference)?)?;
+            let candidate: Profile = serde_json::from_str(&fs::read_to_string(&candidate)?)?;
+            print(&Score::compare(&reference, &candidate), 15)?;
         }
         Command::PrepareNc {
             current,
@@ -71,6 +73,16 @@ fn main() -> Result<()> {
             snapshot_year,
             out,
         } => prepare::prepare(&current, &snapshot, snapshot_year, &out)?,
+    }
+
+    Ok(())
+}
+
+fn print(score: &Score, top: usize) -> Result<()> {
+    let mut stdout = io::stdout().lock();
+    writeln!(stdout, "realism {:.4}", score.realism)?;
+    for (name, distance) in score.distances.iter().take(top) {
+        writeln!(stdout, "  {distance:.3}  {name}")?;
     }
 
     Ok(())

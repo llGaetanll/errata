@@ -31,6 +31,15 @@ pub enum Command {
         #[arg(long, default_value_t = 15)]
         top: usize,
     },
+    /// Score one profile against another
+    Compare {
+        /// Reference profile JSON
+        #[arg(long)]
+        reference: PathBuf,
+        /// Candidate profile JSON
+        #[arg(long)]
+        candidate: PathBuf,
+    },
     /// Turn North Carolina voter files into dev and test reference datasets
     PrepareNc {
         /// Current statewide file as UTF-8 tab separated text

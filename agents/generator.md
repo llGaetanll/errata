@@ -12,7 +12,7 @@ Realism is measured by `test-realism` against North Carolina voter
 registration records: the same people in 2016 and today. It compares
 distributions such as missing rates, name concentration, name lengths,
 birth decades, how often two records of one person agree on each field,
-and how many people share an address. The controller scores the `mixed`
+and how many people share an address. The controller scores the `registry`
 profile at 100000 records, seed 7, against a held-out test reference, and
 reverts a turn that lowers realism by more than 0.002. When master's
 realism beats the pinned release by 0.005, the controller cuts a new
@@ -33,17 +33,23 @@ release and the resolver starts being scored on your data.
   `data/real/dev` in the main checkout.
 - One realistic phenomenon per turn, grounded in how real records behave.
   Matching one statistic by distorting others is not progress.
-- The real data is a single registry, while the generator models several
-  sources. Realism compares values after canonicalizing case, punctuation,
-  street abbreviations, and dates to birth years, so keep modeling source
-  formats; they are not penalized.
+- The real data is one voter registry observed in 2016 and today. The
+  `registry` profile models that one source over the same population as
+  every other profile. Population, household, timeline, and noise changes
+  belong in shared code or the shared `[population]` section, which a test
+  keeps identical between `registry` and `mixed`, so realism gains reach
+  the profiles the resolver is scored on. Tune the `registry` source
+  itself only to describe how a voter registry records people.
+- Realism compares values after canonicalizing case, punctuation, street
+  abbreviations, and dates to birth years, so source formats are not
+  penalized.
 - Code follows `cargo +nightly fmt`, clean clippy, and no comments.
 
 ## One iteration
 
 1. Read the last entries of `agents/journal/generator.md`.
 2. Generate and score:
-   `cargo run --release -p test-gen -- --profile mixed --size 100000 --seed 7 --out <dir>`
+   `cargo run --release -p test-gen -- --profile registry --size 100000 --seed 7 --out <dir>`
    then `cargo run --release -p test-realism -- score --reference <main checkout>/data/realism/dev.json --dataset <dir>`.
    The output lists the least realistic statistics.
 3. Pick one gap the journal has not already tried, and look at the real
