@@ -55,3 +55,17 @@ domain = "companies"
 split = "holdout"
 dir = "data/real/test/companies"
 config = "configs/resolve/companies.toml"
+
+[[datasets]]
+name = "places"
+domain = "places"
+split = "dev"
+dir = "data/real/dev/places"
+config = "configs/resolve/places.toml"
+
+[[datasets]]
+name = "places"
+domain = "places"
+split = "holdout"
+dir = "data/real/test/places"
+config = "configs/resolve/places.toml"
