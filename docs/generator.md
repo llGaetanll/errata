@@ -137,5 +137,10 @@ people, and an address draws one of them. A move within the same city keeps
 the old zip 40% of the time, since most in-town moves are to a nearby
 street.
 
+An address is an apartment unit at the population `unit_rate`. Households
+in a unit are mostly renters and move each year at `unit_move_rate`
+instead of `move_rate`, so few voters keep the same apartment between
+snapshots.
+
 People who use the household landline report its number, which changes
 whenever the household moves.

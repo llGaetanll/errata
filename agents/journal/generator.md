@@ -811,3 +811,24 @@ agreement/phone counts are both missing 9301 (real 8902), one 5146
 on a frozen number should carry like names). Next candidates: phone typo
 carried per registration, surname concentration (0.066), birth_decade,
 agreement/zip.
+
+## 2026-12-01: apartment dwellers move often
+
+Real dev current records carry a unit (#) 10.9% of the time, generated
+24% (a hard-coded 0.25 per address), and real pairs that keep the same
+apartment are rare: about 0.7% of pairs (the 2016 snapshot writes the
+unit bare, 2025 with #, so they show as street close), against 10.7% of
+generated pairs, since households in a unit moved at the owner rate.
+Added population `unit_rate` and `unit_move_rate` (a household whose
+current address has a unit moves at that rate); other profiles keep 0.25
+and their move_rate. Registry and mixed: unit_rate 0.11. Dev realism
+seeds 7/8/9: baseline 0.9797/0.9792/0.9790 (mean 0.9793); unit_rate
+alone 0.9796/0.9796/0.9801; unit_move_rate 0.15 0.9795/0.9801/0.9803,
+0.2 0.9810/0.9804/0.9811 (mean 0.9808), 0.25 0.9806/0.9804/0.9808, 0.3
+0.9801/0.9797/0.9802, 0.35 0.9791/0.9796/0.9809. Kept 0.2; seeds
+10/11/12 0.9809/0.9804/0.9812 vs 0.9801/0.9800/0.9796. Per-statistic
+moves are mixed by seed (street exact did not fall on seed 7: 8644 vs
+7556 real). Next candidates: the 2016 snapshot writes the unit without a
+designator (real street close 2.3% of pairs: 1.0% house number changes
+on the same street, 0.7% unit format, 0.5% street name variants), house
+renumbering on the same street, surname concentration.

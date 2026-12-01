@@ -188,13 +188,23 @@ impl Generator {
         }
         members.insert(0, head);
 
-        let mut addresses = History::new(self.gazetteer.address(None, &mut self.rng));
+        let mut addresses = History::new(self.gazetteer.address(
+            None,
+            population.unit_rate,
+            &mut self.rng,
+        ));
         let mut landlines = History::new(self.phone());
         for year in self.config.start_year..=end {
-            if self.rng.random_bool(population.move_rate) {
-                let address = self
-                    .gazetteer
-                    .address(Some(addresses.latest()), &mut self.rng);
+            let move_rate = match addresses.latest().unit {
+                Some(_) => population.unit_move_rate,
+                None => population.move_rate,
+            };
+            if self.rng.random_bool(move_rate) {
+                let address = self.gazetteer.address(
+                    Some(addresses.latest()),
+                    population.unit_rate,
+                    &mut self.rng,
+                );
                 addresses.change(year, address);
                 landlines.change(year, self.phone());
             }

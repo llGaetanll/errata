@@ -56,7 +56,12 @@ impl Gazetteer {
         }
     }
 
-    pub(crate) fn address(&self, near: Option<&Address>, rng: &mut impl Rng) -> Address {
+    pub(crate) fn address(
+        &self,
+        near: Option<&Address>,
+        unit_rate: f64,
+        rng: &mut impl Rng,
+    ) -> Address {
         let city = match near.map(|address| address.city) {
             Some(city) if rng.random_bool(SAME_CITY) => city,
             Some(city) if rng.random_bool(NEARBY) => {
@@ -70,7 +75,7 @@ impl Gazetteer {
             Some(city) => other(&self.cities, city, rng).unwrap_or(city),
             None => *self.cities.sample(rng),
         };
-        let unit = rng.random_bool(0.25).then(|| rng.random_range(1..=40));
+        let unit = rng.random_bool(unit_rate).then(|| rng.random_range(1..=40));
 
         Address {
             number: rng.random_range(1..=9999),
