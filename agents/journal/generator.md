@@ -2164,3 +2164,31 @@ were adults years before 2016, and the generated single/pair mix is off
 35%, 26%, 39%, since removed voters are later purged). Next candidates:
 purged removals (2016-only voters) with a lower current-only rate, then
 retry the lag.
+
+## 2026-12-01: voters purged from today's rolls appear only in 2016 (discarded)
+
+Real dev voters are 39.5% only in the 2016 snapshot (149897 of 379457,
+all with an NC address, 67% without phone; born 1920s 8%, 1930s 8%,
+1960s 19%, 1990s 5%), 25.7% only current (born 1990s 25%, 2000s 32%),
+and 34.8% in both. Generated on seed 7: 55% single (nearly all current
+only, spread over every birth decade), 43% pairs, since a person with
+one record from record_count gets only the last snapshot. Tried first
+forcing at least two records per person (the first-snapshot record is
+certain for those on its rolls): seed 7 0.9893 -> 0.9829
+(residents_per_address 0.007 -> 0.100, as 100000 records then hold 52000
+people instead of 65000). Then a snapshot rate `purged`, drawn once per
+person and source for voters adult at the first snapshot: their only
+record is a first-snapshot one. Baseline seeds 7-9 0.9893/0.9894/0.9890
+(mean 0.98923). With purged duplicates kept at `duplicate`: 0.2 mean
+0.98513 (street exact 7681 -> 8640, the duplicates are same-street
+pairs). Without duplicates: 0.1 0.98827; 0.2 0.98673; 0.4 0.98330. At
+0.2 on seed 7 agreement/zip 0.009 -> 0.035 and birth_decade 0.059 ->
+0.064: removed pairs keep their count while ordinary pairs shrink, and
+purged voters of every age add old records. With mean_records_per_person
+raised to cut current-only singles: 0.2/2.5 0.98800; 0.3/3.0 0.98507;
+0.0/2.5 0.98727. The real single/pair mix is coupled to records per
+person and to who leaves (the dead and the young movers), so neither
+lever alone helps. Next candidates: current-only voters as late
+registrants and in-migrants with record_count no longer deciding
+snapshot presence, then purged 2016 voters drawn from movers and the
+dead rather than uniformly.
