@@ -63,7 +63,7 @@ given middle name before it (NICOLE HATCH). The registry uses 10%.
 
 A snapshot source's `removed` rate is drawn once per person and source:
 those people's last-snapshot record is a removed registration, with street
-`REMOVED` and no phone, email, city, state, or zip. The registry uses 8%,
+`REMOVED` and no phone, email, city, state, or zip. The registry uses 2%,
 and has no other missing address fields, as NC voter files redact the
 address of voters removed from the rolls and never leave it blank otherwise.
 
@@ -79,6 +79,12 @@ A snapshot source's `lingering` rate is drawn once per person and source:
 those who died before the first snapshot still appear in it, as dead
 voters stay on the rolls until purged. The registry uses 0.3, which gives
 NC's 2016 extract its share of voters born in the 1900s and 1910s.
+
+A snapshot source's `deceased_removed` rate is drawn once per person and
+source: those who die between the snapshots, adult and alive at the first,
+keep a removed registration in the last one, as the rolls mark dead voters
+removed rather than delete them. The registry uses 0.5, which with the
+age-blind `removed` rate gives removals their real rise with age.
 
 A household without a partner has an unrelated housemate 40% of the time
 (`roommate_rate`): an adult of either sex within eight years of the head's

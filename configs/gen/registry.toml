@@ -39,8 +39,9 @@ unknown = { sex = "U" }
 middle_initial = 0.10
 maiden_middle = 0.8
 maiden_appended = 0.1
-removed = 0.08
+removed = 0.02
 duplicate = 0.25
 lingering = 0.3
+deceased_removed = 0.5
 reregister = 0.08
 noise = { typo = 0.01, initial = 0.02, first_initial = 0.0001, nickname = 0.015 }

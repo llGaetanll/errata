@@ -352,9 +352,13 @@ impl Generator {
             return None;
         }
         let adult = person.dob.year + source.min_age;
+        let deceased = source.snapshots
+            && alive_until < to
+            && alive_until >= from.max(adult)
+            && persists(person, source_index, DECEASED, source.deceased_removed);
         let year = if source.snapshots && adult <= to {
             match index {
-                0 if alive_until == to => to,
+                0 if alive_until == to || deceased => to,
                 1 if adult <= from => from,
                 2.. if adult <= from && self.rng.random_bool(source.duplicate) => from,
                 _ => return None,
@@ -368,8 +372,9 @@ impl Generator {
         };
         let noise = &source.noise;
         let address = household.addresses.at(year);
-        let removed =
-            year == to && year > from && persists(person, source_index, REMOVED, source.removed);
+        let removed = year == to
+            && year > from
+            && (deceased || persists(person, source_index, REMOVED, source.removed));
 
         let registered = source.snapshots.then(|| {
             let mut rng =
@@ -552,6 +557,7 @@ const TYPO: u64 = 1 << 51;
 const MAIDEN_APPENDED: u64 = 1 << 52;
 const REREGISTER: u64 = 1 << 53;
 const REGISTERED: u64 = 1 << 54;
+const DECEASED: u64 = 1 << 55;
 const REMOVED_STREET: &str = "REMOVED";
 
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {

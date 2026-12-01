@@ -832,3 +832,25 @@ moves are mixed by seed (street exact did not fall on seed 7: 8644 vs
 designator (real street close 2.3% of pairs: 1.0% house number changes
 on the same street, 0.7% unit format, 0.5% street name variants), house
 renumbering on the same street, surname concentration.
+
+## 2026-12-01: dead voters stay on the rolls as removed
+
+Real dev pairs are removed (2025 record REMOVED) by birth decade 71%
+(1920s), 49% (1930s), 24% (1940s), 12% (1950s), 6.5% (1960s), 4.4%
+(1970s-1980s), 5.8% (1990s): the rolls mark dead voters removed. Generated
+removal was age-blind at 8% (1920s 2%, the dead just vanished from the
+last snapshot). Added a snapshot source `deceased_removed` rate: a person
+adult and alive at the first snapshot who dies before the last keeps a
+removed record in it. Dev realism (removed/deceased_removed) seeds 7/8/9:
+baseline 0.08/0 0.9810/0.9804/0.9811 (mean 0.9808); 0.08/0.5
+0.9754/0.9760/0.9761; 0.03/1.0 0.9729/0.9743/0.9726; 0.03/0.5
+0.9812/0.9808/0.9808; 0.03/0.4 0.9812/0.9812/0.9810; 0.04/0.3
+0.9814/0.9816/0.9803; 0.02/0.6 0.9804/0.9806/0.9811; 0.02/0.5
+0.9812/0.9811/0.9815 (mean 0.9813). Kept 0.02/0.5; seeds 10/11/12
+0.9812/0.9809/0.9809 vs 0.9809/0.9804/0.9812. At 1.0 the age shape
+matched (1920s 74%, 1950s 16%, 1980s 4%) but pairs removed 15.6% vs 11.8%
+and missing/city 9% of records vs 3.9%: generated pairs are older (1930s
+7% of pairs vs 5% real, 1990s 16% vs 11%), so too many die between
+snapshots. At 0.02/0.5 the shape is flatter (1920s 58%, 1950s 9%, 1980s
+2.8%). Next candidates: fewer generated deaths or younger pair mix, then
+deceased_removed toward 1.0; surname concentration (0.065).

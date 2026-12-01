@@ -45,6 +45,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub lingering: f64,
     #[serde(default)]
+    pub deceased_removed: f64,
+    #[serde(default)]
     pub reregister: f64,
     #[serde(default)]
     pub noise: NoiseConfig,
