@@ -464,3 +464,22 @@ too few 3-resident addresses (9.3% vs 11.8%) and too many 5+ (2.9% vs
 1.7%). Next candidates: household size (fewer large families, more
 three-person ones), registration propensity by age, agreement/zip one
 missing (7.4% vs 10.3%).
+
+## 2026-12-01: adult children leave home (discarded)
+
+Real dev addresses with 3 residents are 11.8% vs 9.3% generated and 5+
+are 1.7% vs 2.9%. Counting residents born 18+ years after the oldest,
+generated 5+ addresses hold 4+ such children 57% of the time vs 35% real,
+and 3-resident addresses 2 children 33% vs 22%: generated children never
+leave. Tried a population `leave_rate`, a yearly hazard from age 18 of
+moving to an own address near the household (then moving at move_rate,
+own phone instead of the landline). Dev realism seed 7/8/9: baseline
+0.9769/0.9761/0.9768 (mean 0.9766); 0.15 0.9658/0.9658/0.9660; 0.05
+0.9690/0.9689/0.9696; 0.02 0.9731/0.9733/0.9727. residents_per_address
+0.031 -> 0.282 at 0.15 (1 resident 74% vs 45.8% real), 0.157 at 0.02:
+every leaver is a new one-person address, while young adults already
+come from their own generated households. Leaving only works if leavers
+join or replace households (a population of people placed into
+addresses, not independent households). Next candidates: fewer large
+families (children_mean shape: geometric gives too many 4+), registration
+propensity by age, agreement/zip one missing (7.4% vs 10.3%).
