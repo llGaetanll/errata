@@ -35,6 +35,7 @@ impl Clusters {
         schema: &Schema,
         rule: &IdentityRule,
     ) -> bool {
+        let pair = (a, b);
         let (a, b) = (self.find(a), self.find(b));
         if a == b {
             return true;
@@ -44,9 +45,10 @@ impl Clusters {
             return false;
         }
         let conflict = left.iter().any(|x| {
-            right
-                .iter()
-                .any(|y| rule.conflicts(schema, &records[*x as usize], &records[*y as usize]))
+            right.iter().any(|y| {
+                (*x, *y) != pair
+                    && rule.conflicts(schema, &records[*x as usize], &records[*y as usize])
+            })
         });
         if conflict {
             return false;

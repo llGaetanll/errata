@@ -117,8 +117,10 @@ impl Resolver for Er {
                     &normalized[a as usize],
                     &normalized[b as usize],
                 );
-                (probability >= self.config.threshold && self.identity.agrees(comparison))
-                    .then_some((probability, a, b))
+                (probability >= self.config.threshold
+                    && self.identity.agrees(comparison)
+                    && !self.identity.conflicts_in(comparison))
+                .then_some((probability, a, b))
             })
             .collect();
         matches.par_sort_by(|x, y| y.0.total_cmp(&x.0).then((x.1, x.2).cmp(&(y.1, y.2))));

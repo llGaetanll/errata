@@ -5,6 +5,7 @@ use anyhow::ensure;
 
 use crate::Comparison;
 use crate::IdentityConfig;
+use crate::MAX_FIELDS;
 use crate::NormalizedRecord;
 use crate::Schema;
 
@@ -63,12 +64,19 @@ impl IdentityRule {
     }
 
     pub fn conflicts(&self, schema: &Schema, a: &NormalizedRecord, b: &NormalizedRecord) -> bool {
+        let mut known = [None; MAX_FIELDS];
+
+        self.conflicts_at(|field| *known[field].get_or_insert_with(|| schema.level(field, a, b)))
+    }
+
+    pub fn conflicts_in(&self, comparison: &Comparison) -> bool {
+        self.conflicts_at(|field| comparison.level(field))
+    }
+
+    fn conflicts_at(&self, mut level: impl FnMut(usize) -> Option<u8>) -> bool {
         let distinct = self.distinct.iter().any(|rule| {
-            rule.iter().all(|(field, levels)| {
-                schema
-                    .level(*field, a, b)
-                    .is_some_and(|level| levels.contains(&level))
-            })
+            rule.iter()
+                .all(|(field, levels)| level(*field).is_some_and(|level| levels.contains(&level)))
         });
         if distinct {
             return true;
@@ -76,7 +84,7 @@ impl IdentityRule {
 
         let mut compared = false;
         for (field, worst) in &self.conflict {
-            if let Some(level) = schema.level(*field, a, b) {
+            if let Some(level) = level(*field) {
                 if level <= *worst {
                     return false;
                 }
