@@ -201,6 +201,11 @@ the unit without a designator (`12 MAPLE ST 4`, not `#4`) in every snapshot
 but the last. The registry uses 1.0: NC's 2016 extract writes units bare,
 the current file with `#`.
 
+A household not in a unit also moves each year at `street_move_rate` to
+another house on its own road: same street, city, and zip, a house number
+1 to 600 away on a log scale, and a new landline. Real registry pairs
+change only the house number 1.2% of the time, mostly by under 50.
+
 A street in a city carries a directional at the population
 `directional_rate`, keyed by the street so every address on it agrees:
 a prefix (`N MAIN ST`) 63% of the time, otherwise a suffix that may be a

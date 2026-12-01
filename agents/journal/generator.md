@@ -1532,3 +1532,25 @@ instead of a street key gave mean 0.98553. Remaining close-street gaps:
 compound words split or joined (SILVER LEAF / SILVERLEAF, 14 per 10000
 real pairs vs 1), suffix word changes (DR -> CT, 13 vs 0), and longer
 rural street names.
+
+## 2026-12-01: households move down their own road
+
+Real dev pairs keep the street and change only the house number 1.2% of
+the time (1335 of 114149; zip agrees 98%, number within 10 35%, within 50
+66%; phone agrees 54%, between staying 81% and moving 40%, so mostly
+short moves with some readdressing). Generated pairs did so 0.6%, nearly
+all coincidental common street names with numbers over 1000 apart. Street
+exact was too high (7810 vs 7556 real) and close too low (201 vs 444), so
+unlike the discarded same-street share of moves, these are added moves:
+a population `street_move_rate`, a yearly hazard for a household not in a
+unit, keeps street, kind, directional, city, and zip and moves the number
+1 to 600 on a log scale, with a new landline. Dev realism seeds 7-12
+baseline 0.98578/0.98558/0.98547/0.98550/0.98518/0.98621 (mean 0.98562);
+0.0 with the extra draws 0.98576; 0.001 0.98582; 0.0015 0.98549; 0.003
+0.98588; 0.005 0.98572/0.98649/0.98592/0.98609/0.98601/0.98546 (mean
+0.98595); 0.008 0.98589; 0.012 0.98570. Kept 0.005 in every profile.
+agreement/street mean 0.0177 -> 0.0065 (seed 7 exact 7574, close 350 vs
+7556/444 real); the added moves are about 1.4% of pairs, near the real
+1.2%. Other moves are noise. Remaining close-street gaps: apostrophes in
+road names the 2016 extract drops (MOORE'S -> MOORES, 17 per 10000 real
+pairs), street type changes (DR -> CT), longer rural road names.

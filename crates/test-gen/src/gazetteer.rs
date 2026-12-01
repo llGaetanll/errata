@@ -21,6 +21,7 @@ const SAME_STATE: f64 = 0.8;
 const PEOPLE_PER_ZIP: f64 = 35.0;
 const SAME_ZIP: f64 = 0.4;
 const DIRECTIONAL_PREFIX: f64 = 0.63;
+const MAX_STREET_MOVE: f64 = 600.0;
 
 pub(crate) struct Gazetteer {
     streets: Weighted<&'static str>,
@@ -100,6 +101,20 @@ impl Gazetteer {
         address.directional = directional(&address, directional_rate);
 
         address
+    }
+
+    pub(crate) fn down_the_street(&self, address: &Address, rng: &mut impl Rng) -> Address {
+        let offset = MAX_STREET_MOVE.powf(rng.random::<f64>()).round() as u32;
+        let number = if rng.random_bool(0.5) || offset >= address.number {
+            address.number + offset.max(1)
+        } else {
+            address.number - offset.max(1)
+        };
+
+        Address {
+            number,
+            ..address.clone()
+        }
     }
 }
 

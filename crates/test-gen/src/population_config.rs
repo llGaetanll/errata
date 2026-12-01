@@ -20,12 +20,13 @@ pub struct PopulationConfig {
     pub move_rate: f64,
     pub unit_rate: f64,
     pub unit_move_rate: f64,
+    pub street_move_rate: f64,
     pub directional_rate: f64,
     pub phone_change_rate: f64,
 }
 
 impl PopulationConfig {
-    pub(crate) fn rates(&self) -> [(&'static str, f64); 18] {
+    pub(crate) fn rates(&self) -> [(&'static str, f64); 19] {
         [
             ("middle_name_rate", self.middle_name_rate),
             ("filler_middle_rate", self.filler_middle_rate),
@@ -43,6 +44,7 @@ impl PopulationConfig {
             ("move_rate", self.move_rate),
             ("unit_rate", self.unit_rate),
             ("unit_move_rate", self.unit_move_rate),
+            ("street_move_rate", self.street_move_rate),
             ("directional_rate", self.directional_rate),
             ("phone_change_rate", self.phone_change_rate),
         ]
