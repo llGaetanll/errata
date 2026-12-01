@@ -130,9 +130,11 @@ A household without a partner has a female head 65% of the time
 people living alone in old age are mostly widows. Partnered heads are
 either sex at even odds.
 
-A household without a partner has an unrelated housemate 40% of the time
+A household without a partner has an unrelated housemate 30% of the time
 (`roommate_rate`): an adult of either sex within eight years of the head's
-age, with their own surname, who moves with the household. These stand for
+age, with their own surname, who moves with the household. Each housemate
+is followed by another 30% of the time (`extra_roommate_rate`), so shared
+houses of three or more unrelated adults appear. These stand for
 roommates and unmarried couples, who make a third of real shared addresses
 carry all different surnames.
 

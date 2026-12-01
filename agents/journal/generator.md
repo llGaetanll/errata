@@ -1752,3 +1752,28 @@ removal. Real 2016-only voters miss phone 67% vs 52% current-only and
 58% in both; generated is flat at 58%. Next candidates: a female
 middle pool that excludes popular first names, longer male middles,
 surname concentration.
+
+## 2026-12-01: shared houses hold several housemates
+
+Real dev household addresses with three or more residents who all have
+different surnames are 3.9% of addresses (3: 1157, 4: 241, 5: 51, 6+: 74
+of 38935), spread over every age, including student housing in Wilmington
+with 10-34 young voters at one dorm address. Generated had 0.6%, since an
+unpartnered head got at most one housemate, and too many two-person
+addresses (39.2% vs 36.7%) and too few 5+ (1.1% vs 1.7%). Added a
+population `extra_roommate_rate`: each housemate is followed by another at
+that rate. Dev realism seeds 7-12 baseline 0.98738/0.98778/0.98799/
+0.98753/0.98752/0.98753 (mean 0.98762); extra 0.2 at roommate 0.4 mean
+0.98761; 0.3 at 0.4 0.98733; 0.3 at 0.35 0.98775 (residents_per_address
+0.0236 -> 0.0143, surnames_at_shared_address 0.0087 -> 0.0061); 0.3 at
+0.3 0.98819/0.98822/0.98791/0.98816/0.98865/0.98844 (0.98826). Kept 0.3 at
+0.3, which keeps the housemates per unpartnered head near the old 0.4
+(0.43). Six-seed means: residents_per_address 0.0236 -> 0.0074, agreement/zip
+0.0135 -> 0.0085, concentration/last_name 0.0433 -> 0.0400, but
+surnames_at_shared_address 0.0087 -> 0.0175 (all different 33.3% -> 31.7%
+vs 33.4% real): fewer housemate households means fewer unrelated pairs.
+Housemates still sit within eight years of the head, while real
+all-different groups often span 30+ years (grown children with married
+surnames, boarders). Next candidates: wider housemate age gaps, surname
+concentration (national list overweights Midwestern names: SCHMIDT,
+HANSEN, OLSON 3x real; NC names LOCKLEAR, STRICKLAND, ALSTON 10x short).
