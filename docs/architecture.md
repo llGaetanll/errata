@@ -18,25 +18,37 @@ generator's internals only learns to undo them.
 
 ## Resolver pipeline (`er-core`)
 
-1. Normalize (`normalizer.rs`, `text.rs`, `date.rs`): case, punctuation, OCR
-   digits, every valid reading of a date, phone digits, street words,
-   nickname forms of first names.
-2. Block (`blocking.rs`): records sharing a key become candidate pairs.
-   Keys are phonetic name plus birth date, phone, email, and phonetic
-   first plus last name. Blocks over `max_block_size` are skipped.
-3. Compare (`comparison.rs`): each field of a pair gets a level such as
-   exact, fuzzy, initial, close, or different, or none when missing.
+The resolver knows nothing about people. A config file declares the
+dataset: each field is a column name plus a kind, and the config also holds
+weights, blocking keys, swappable field pairs, and identity rules.
+`configs/resolve/default.toml` describes people.
+
+Kinds (`kind.rs`) each normalize a raw value, name their comparison levels,
+and compare two values: `given_name` (with nickname forms), `family_name`,
+`middle_name`, `date` (every valid reading), `phone`, `email`, `address`,
+`category`, `postal_code`. A new domain such as products needs new kinds
+(identifiers, quantities with units, titles) and a new config, not changes
+to the pipeline.
+
+1. Normalize (`normalizer.rs`): each field's kind turns its column into a
+   `Value`.
+2. Block (`blocking.rs`): each `[[blocking]]` key combines transformed
+   field values (exact, soundex, year, local part). Records sharing a key
+   become candidate pairs. Keys with the same name share a namespace, and
+   `unordered` keys ignore part order. Blocks over `max_block_size` are
+   skipped.
+3. Compare (`schema.rs`): each field of a pair gets a level, or none when
+   either side is missing. `swaps` lets two fields match crosswise, such
+   as first and last name.
 4. Score (`model.rs`, `estimation.rs`): Fellegi-Sunter. m comes from the
    config. u is estimated from random record pairs and blended with the
-   config by evidence. Exact name agreement is weighted by the name's
-   frequency. EM for m exists but is off because it learns households.
+   config by evidence. Fields with `term_frequency` weigh exact agreement
+   by the value's frequency. EM for m exists but is off because it learns
+   households.
 5. Assign (`identity_rule.rs`, `clusters.rs`): a pair needs a match
-   probability over `threshold` and agreement on an identity field, and
-   must not hit a distinct rule (twins, different birth years, Jr/Sr).
-   Matches merge strongest first, and a merge is refused when any two
-   records across the clusters conflict.
-
-Everything tunable is in `configs/resolve/default.toml`.
+   probability over `threshold`, agreement on an `identity.agree` field,
+   and no `identity.distinct` pattern. Matches merge strongest first, and a
+   merge is refused when any two records across the clusters conflict.
 
 ## Generator (`test-gen`)
 

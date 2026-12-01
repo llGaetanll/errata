@@ -1,12 +1,10 @@
-use std::collections::BTreeMap;
-
 use anyhow::Context;
 use anyhow::Result;
 use anyhow::ensure;
 use serde::Deserialize;
 
+use crate::BlockingConfig;
 use crate::EstimateConfig;
-use crate::Field;
 use crate::FieldConfig;
 use crate::IdentityConfig;
 
@@ -17,10 +15,11 @@ pub struct ErConfig {
     pub matches_per_record: f64,
     pub max_block_size: usize,
     pub estimate: Option<EstimateConfig>,
-    pub identity: IdentityConfig,
     #[serde(default)]
-    pub term_frequency: Vec<Field>,
-    pub fields: BTreeMap<Field, FieldConfig>,
+    pub swaps: Vec<[String; 2]>,
+    pub identity: IdentityConfig,
+    pub blocking: Vec<BlockingConfig>,
+    pub fields: Vec<FieldConfig>,
 }
 
 impl ErConfig {
@@ -50,21 +49,19 @@ impl ErConfig {
                 "estimate.initial_prior must be within 0..1"
             );
         }
-        for field in Field::ALL {
-            let config = self
-                .fields
-                .get(&field)
-                .with_context(|| format!("missing weights for {field:?}"))?;
-            let levels = field.levels().len();
-            for (name, values) in [("m", &config.m), ("u", &config.u)] {
+        for field in &self.fields {
+            let levels = field.kind.levels();
+            for (name, values) in [("m", &field.m), ("u", &field.u)] {
                 ensure!(
-                    values.len() == levels,
-                    "{field:?}.{name} needs {levels} values, one per level {:?}",
-                    field.levels()
+                    values.len() == levels.len(),
+                    "{}.{name} needs {} values, one per level {levels:?}",
+                    field.name,
+                    levels.len()
                 );
                 ensure!(
                     values.iter().all(|value| 0.0 < *value && *value <= 1.0),
-                    "{field:?}.{name} values must be within 0..=1 and positive"
+                    "{}.{name} values must be positive and at most 1",
+                    field.name
                 );
             }
         }

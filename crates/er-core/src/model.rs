@@ -3,16 +3,14 @@ use std::collections::HashMap;
 
 use crate::Comparison;
 use crate::ErConfig;
-use crate::FIELD_COUNT;
-use crate::Field;
 use crate::NormalizedRecord;
 
 #[derive(Clone, Debug)]
 pub struct Model {
-    pub m: [Vec<f64>; FIELD_COUNT],
-    pub u: [Vec<f64>; FIELD_COUNT],
+    pub m: Vec<Vec<f64>>,
+    pub u: Vec<Vec<f64>>,
     pub prior: f64,
-    pub frequencies: BTreeMap<Field, HashMap<String, f64>>,
+    pub frequencies: BTreeMap<usize, HashMap<String, f64>>,
 }
 
 impl Model {
@@ -20,20 +18,17 @@ impl Model {
         let prior = (config.matches_per_record / records.saturating_sub(1).max(1) as f64).min(0.5);
 
         Self {
-            m: Field::ALL.map(|field| config.fields[&field].m.clone()),
-            u: Field::ALL.map(|field| config.fields[&field].u.clone()),
+            m: config.fields.iter().map(|field| field.m.clone()).collect(),
+            u: config.fields.iter().map(|field| field.u.clone()).collect(),
             prior,
             frequencies: BTreeMap::new(),
         }
     }
 
     pub fn log_bayes_factor(&self, comparison: &Comparison) -> f64 {
-        comparison
-            .levels
-            .iter()
-            .enumerate()
-            .filter_map(|(field, level)| {
-                let level = usize::from((*level)?);
+        (0..self.m.len())
+            .filter_map(|field| {
+                let level = usize::from(comparison.level(field)?);
                 Some((self.m[field][level] / self.u[field][level]).ln())
             })
             .sum()
@@ -50,36 +45,35 @@ impl Model {
         b: &NormalizedRecord,
     ) -> f64 {
         let mut log_bayes_factor = self.log_bayes_factor(comparison);
-        for (field, frequencies) in &self.frequencies {
-            let index = field.index();
-            if comparison.levels[index] != Some(0) {
+        for (&field, frequencies) in &self.frequencies {
+            if comparison.level(field) != Some(0) {
                 continue;
             }
-            let (Some(value), Some(other)) = (a.text(*field), b.text(*field)) else {
+            let (Some(value), Some(other)) = (a.text(field), b.text(field)) else {
                 continue;
             };
             if value != other {
                 continue;
             }
             if let Some(frequency) = frequencies.get(value) {
-                log_bayes_factor += (self.u[index][0] / frequency).ln();
+                log_bayes_factor += (self.u[field][0] / frequency).ln();
             }
         }
 
         self.posterior(log_bayes_factor)
     }
 
-    pub fn learn_frequencies(&mut self, fields: &[Field], records: &[NormalizedRecord]) {
-        for field in fields {
+    pub fn learn_frequencies(&mut self, fields: &[usize], records: &[NormalizedRecord]) {
+        for &field in fields {
             let mut counts: HashMap<&str, f64> = HashMap::new();
             for record in records {
-                if let Some(value) = record.text(*field) {
+                if let Some(value) = record.text(field) {
                     *counts.entry(value).or_default() += 1.0;
                 }
             }
             let total: f64 = counts.values().sum();
             self.frequencies.insert(
-                *field,
+                field,
                 counts
                     .into_iter()
                     .map(|(value, count)| (value.to_string(), count / total))

@@ -3,17 +3,33 @@ use std::collections::BTreeMap;
 use api_common::Record;
 use api_common::RecordId;
 use er_core::Date;
-use er_core::Normalizer;
+use er_core::Er;
+use er_core::NormalizedRecord;
+use er_core::Value;
 
-fn record(fields: &[(&str, &str)]) -> Record {
-    Record {
+const CONFIG: &str = include_str!("../../../configs/resolve/default.toml");
+
+fn normalize(fields: &[(&str, &str)]) -> (Er, NormalizedRecord) {
+    let er = Er::from_toml(CONFIG).unwrap();
+    let record = Record {
         id: RecordId(0),
         source: "test".to_string(),
         fields: fields
             .iter()
             .map(|(name, value)| (name.to_string(), value.to_string()))
             .collect::<BTreeMap<_, _>>(),
-    }
+    };
+    let normalized = er.normalize(&[record]).remove(0);
+
+    (er, normalized)
+}
+
+fn text(fields: &[(&str, &str)], field: &str) -> Option<String> {
+    let (er, record) = normalize(fields);
+
+    record
+        .text(er.schema().index(field).unwrap())
+        .map(str::to_string)
 }
 
 fn date(year: u32, month: u32, day: u32) -> Date {
@@ -49,29 +65,29 @@ fn invalid_dates_have_no_reading() {
 
 #[test]
 fn names_are_lowercased_and_ocr_repaired() {
-    let normalized = Normalizer::new().normalize(&record(&[
-        ("first_name", "MARY-ANN"),
-        ("last_name", "8ROWN"),
-    ]));
+    let fields = [("first_name", "MARY-ANN"), ("last_name", "8ROWN")];
 
-    assert_eq!(normalized.first_name.as_deref(), Some("maryann"));
-    assert_eq!(normalized.last_name.as_deref(), Some("brown"));
+    assert_eq!(text(&fields, "first_name").as_deref(), Some("maryann"));
+    assert_eq!(text(&fields, "last_name").as_deref(), Some("brown"));
 }
 
 #[test]
 fn nicknames_add_formal_forms() {
-    let normalized = Normalizer::new().normalize(&record(&[("first_name", "Pat")]));
+    let (er, record) = normalize(&[("first_name", "Pat")]);
+    let first = er.schema().index("first_name").unwrap();
 
     assert_eq!(
-        normalized.first_name_forms,
-        vec!["pat", "patricia", "patrick"]
+        record.value(first),
+        Some(&Value::Name {
+            name: "pat".to_string(),
+            forms: vec!["pat".into(), "patricia".into(), "patrick".into()],
+        })
     );
 }
 
 #[test]
 fn phones_keep_only_digits() {
-    let normalizer = Normalizer::new();
-    let phone = |value| normalizer.normalize(&record(&[("phone", value)])).phone;
+    let phone = |value| text(&[("phone", value)], "phone");
 
     assert_eq!(phone("(512) 555-0101").as_deref(), Some("5125550101"));
     assert_eq!(phone("1-512-555-0101").as_deref(), Some("5125550101"));
@@ -80,7 +96,25 @@ fn phones_keep_only_digits() {
 
 #[test]
 fn streets_expand_abbreviations() {
-    let normalized = Normalizer::new().normalize(&record(&[("street", "42 OAK ST #3")]));
+    assert_eq!(
+        text(&[("street", "42 OAK ST #3")], "street").as_deref(),
+        Some("42 oak street unit 3")
+    );
+}
 
-    assert_eq!(normalized.street.as_deref(), Some("42 oak street unit 3"));
+#[test]
+fn unknown_columns_are_ignored() {
+    let (er, record) = normalize(&[("favorite_color", "blue")]);
+
+    assert_eq!(record.values.len(), er.schema().len());
+    assert!(record.values.iter().all(Option::is_none));
+}
+
+#[test]
+fn categories_repair_ocr_digits_inside_words() {
+    assert_eq!(text(&[("suffix", "5R")], "suffix").as_deref(), Some("sr"));
+    assert_eq!(
+        text(&[("city", "C1eveland")], "city").as_deref(),
+        Some("cleveland")
+    );
 }

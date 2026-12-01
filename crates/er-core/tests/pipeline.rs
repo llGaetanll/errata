@@ -3,12 +3,8 @@ use std::collections::BTreeMap;
 use api_common::Record;
 use api_common::RecordId;
 use api_common::Resolver;
-use er_core::Comparison;
 use er_core::Er;
 use er_core::ErConfig;
-use er_core::Field;
-use er_core::IdentityRule;
-use er_core::Normalizer;
 
 const CONFIG: &str = include_str!("../../../configs/resolve/default.toml");
 
@@ -23,21 +19,22 @@ fn record(id: u64, fields: &[(&str, &str)]) -> Record {
     }
 }
 
-fn level(field: Field, a: &[(&str, &str)], b: &[(&str, &str)]) -> Option<&'static str> {
-    let normalizer = Normalizer::new();
-    let comparison = Comparison::new(
-        &normalizer.normalize(&record(0, a)),
-        &normalizer.normalize(&record(1, b)),
-    );
+fn level(field: &str, a: &[(&str, &str)], b: &[(&str, &str)]) -> Option<&'static str> {
+    let er = Er::from_toml(CONFIG).unwrap();
+    let schema = er.schema();
+    let field = schema.index(field).unwrap();
+    let records = er.normalize(&[record(0, a), record(1, b)]);
 
-    comparison.levels[field.index()].map(|level| field.levels()[usize::from(level)])
+    schema
+        .level(field, &records[0], &records[1])
+        .map(|level| schema.kind(field).levels()[usize::from(level)])
 }
 
 #[test]
 fn nicknames_compare_as_exact_first_names() {
     assert_eq!(
         level(
-            Field::FirstName,
+            "first_name",
             &[("first_name", "Bob")],
             &[("first_name", "ROBERT")]
         ),
@@ -45,7 +42,7 @@ fn nicknames_compare_as_exact_first_names() {
     );
     assert_eq!(
         level(
-            Field::FirstName,
+            "first_name",
             &[("first_name", "R")],
             &[("first_name", "Robert")]
         ),
@@ -58,8 +55,8 @@ fn swapped_names_compare_as_exact() {
     let a = [("first_name", "Smith"), ("last_name", "John")];
     let b = [("first_name", "John"), ("last_name", "Smith")];
 
-    assert_eq!(level(Field::FirstName, &a, &b), Some("exact"));
-    assert_eq!(level(Field::LastName, &a, &b), Some("exact"));
+    assert_eq!(level("first_name", &a, &b), Some("exact"));
+    assert_eq!(level("last_name", &a, &b), Some("exact"));
 }
 
 #[test]
@@ -67,38 +64,38 @@ fn near_dates_compare_as_close() {
     let dob = |value| [("dob", value)];
 
     assert_eq!(
-        level(Field::Dob, &dob("1984-03-12"), &dob("12/03/1984")),
+        level("dob", &dob("1984-03-12"), &dob("12/03/1984")),
         Some("exact")
     );
     assert_eq!(
-        level(Field::Dob, &dob("1984-03-12"), &dob("1984-03-13")),
+        level("dob", &dob("1984-03-12"), &dob("1984-03-13")),
         Some("close")
     );
     assert_eq!(
-        level(Field::Dob, &dob("1984-03-12"), &dob("1984-03-21")),
+        level("dob", &dob("1984-03-12"), &dob("1984-03-21")),
         Some("close")
     );
     assert_eq!(
-        level(Field::Dob, &dob("1984-03-12"), &dob("1984-07-30")),
+        level("dob", &dob("1984-03-12"), &dob("1984-07-30")),
         Some("same_year")
     );
     assert_eq!(
-        level(Field::Dob, &dob("1984-03-12"), &dob("1961-07-30")),
+        level("dob", &dob("1984-03-12"), &dob("1961-07-30")),
         Some("different")
     );
 }
 
 #[test]
 fn missing_values_have_no_level() {
-    assert_eq!(level(Field::Phone, &[("phone", "5125550101")], &[]), None);
+    assert_eq!(level("phone", &[("phone", "5125550101")], &[]), None);
 }
 
 #[test]
 fn twins_and_juniors_are_distinct() {
-    let config = ErConfig::parse(CONFIG).unwrap();
-    let rule = IdentityRule::new(&config.identity).unwrap();
-    let normalizer = Normalizer::new();
-    let normalize = |fields: &[(&str, &str)]| normalizer.normalize(&record(0, fields));
+    let er = Er::new(ErConfig::parse(CONFIG).unwrap()).unwrap();
+    let normalize = |fields: &[(&str, &str)]| er.normalize(&[record(0, fields)]).remove(0);
+    let rule = er.identity();
+    let schema = er.schema();
 
     let twin = normalize(&[
         ("first_name", "Anna"),
@@ -110,7 +107,7 @@ fn twins_and_juniors_are_distinct() {
         ("last_name", "Lee"),
         ("dob", "2001-05-01"),
     ]);
-    assert!(rule.conflicts(&twin, &sister));
+    assert!(rule.conflicts(schema, &twin, &sister));
 
     let senior = normalize(&[
         ("first_name", "John"),
@@ -122,14 +119,14 @@ fn twins_and_juniors_are_distinct() {
         ("last_name", "Day"),
         ("dob", "1988-09-14"),
     ]);
-    assert!(rule.conflicts(&senior, &junior));
+    assert!(rule.conflicts(schema, &senior, &junior));
 
     let same = normalize(&[
         ("first_name", "Jon"),
         ("last_name", "Day"),
         ("dob", "1960-02-02"),
     ]);
-    assert!(!rule.conflicts(&senior, &same));
+    assert!(!rule.conflicts(schema, &senior, &same));
 }
 
 #[test]

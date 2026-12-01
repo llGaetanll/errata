@@ -5,8 +5,6 @@ use std::path::Path;
 use api_common::EntityId;
 use er_core::Comparison;
 use er_core::Er;
-use er_core::Field;
-use er_core::IdentityRule;
 
 fn main() {
     let dir = std::env::args().nth(1).unwrap();
@@ -14,16 +12,28 @@ fn main() {
     let truth = util_csv::read_partition(&Path::new(&dir).join("truth.csv")).unwrap();
     let config = std::fs::read_to_string("configs/resolve/default.toml").unwrap();
     let er = Er::from_toml(&config).unwrap();
-    let identity = IdentityRule::new(&er_core::ErConfig::parse(&config).unwrap().identity).unwrap();
+    let schema = er.schema();
     let entity = |index: u32| truth.entity_of(records[index as usize].id).unwrap();
 
     let normalized = er.normalize(&records);
     let pairs = er.candidate_pairs(&normalized);
-    let comparisons: Vec<Comparison> = pairs
-        .iter()
-        .map(|&(a, b)| Comparison::new(&normalized[a as usize], &normalized[b as usize]))
-        .collect();
+    let comparisons = er.compare(&normalized, &pairs);
     let model = er.model(&normalized, &comparisons);
+
+    println!("prior {:.6}", model.prior);
+    for field in 0..schema.len() {
+        let weights: Vec<String> = schema
+            .kind(field)
+            .levels()
+            .iter()
+            .enumerate()
+            .map(|(level, name)| {
+                let (m, u) = (model.m[field][level], model.u[field][level]);
+                format!("{name} {:+.1}", (m / u).log2())
+            })
+            .collect();
+        println!("  {:<12} {}", schema.name(field), weights.join("  "));
+    }
 
     let mut sizes: HashMap<EntityId, u64> = HashMap::new();
     for (_, entity) in truth.iter() {
@@ -42,15 +52,17 @@ fn main() {
     );
 
     let describe = |comparison: &Comparison| {
-        Field::ALL
-            .iter()
-            .map(|field| match comparison.levels[field.index()] {
-                Some(level) => field.levels()[usize::from(level)][..3].to_string(),
+        (0..schema.len())
+            .map(|field| match comparison.level(field) {
+                Some(level) => schema.kind(field).levels()[usize::from(level)][..3].to_string(),
                 None => "-".to_string(),
             })
             .collect::<Vec<_>>()
             .join(" ")
     };
+    let header: Vec<&str> = (0..schema.len()).map(|field| schema.name(field)).collect();
+    println!("fields: {}", header.join(" "));
+
     let mut members: HashMap<EntityId, Vec<u32>> = HashMap::new();
     for index in 0..records.len() as u32 {
         members.entry(entity(index)).or_default().push(index);
@@ -61,63 +73,56 @@ fn main() {
             for &b in &group[position + 1..] {
                 if !candidate_true.contains(&(a.min(b), a.max(b))) {
                     let comparison =
-                        Comparison::new(&normalized[a as usize], &normalized[b as usize]);
+                        schema.compare(&normalized[a as usize], &normalized[b as usize]);
                     *unblocked.entry(comparison).or_default() += 1;
                 }
             }
         }
     }
+    print_top("true pairs never compared", unblocked, &describe, &model);
 
-    let mut missed: HashMap<(&str, Comparison), u64> = HashMap::new();
+    let mut missed: HashMap<Comparison, u64> = HashMap::new();
+    let mut unidentified: HashMap<Comparison, u64> = HashMap::new();
     let mut false_matches: HashMap<Comparison, u64> = HashMap::new();
     for (&(a, b), comparison) in pairs.iter().zip(&comparisons) {
         let same = entity(a) == entity(b);
         let probable =
             model.pair_probability(comparison, &normalized[a as usize], &normalized[b as usize])
                 >= 0.8;
-        let agrees = identity.agrees(comparison);
-        match (same, probable, agrees) {
-            (true, false, _) => *missed.entry(("low score", *comparison)).or_default() += 1,
-            (true, true, false) => *missed.entry(("no identity", *comparison)).or_default() += 1,
-            (false, true, true) => *false_matches.entry(*comparison).or_default() += 1,
-            _ => {}
-        }
+        let agrees = er.identity().agrees(comparison);
+        let bucket = match (same, probable, agrees) {
+            (true, false, _) => &mut missed,
+            (true, true, false) => &mut unidentified,
+            (false, true, true) => &mut false_matches,
+            _ => continue,
+        };
+        *bucket.entry(*comparison).or_default() += 1;
     }
-
-    println!("fields: first middle last suffix sex dob phone email street city zip");
-    let mut unblocked: Vec<_> = unblocked.into_iter().collect();
-    unblocked.sort_by_key(|(_, count)| std::cmp::Reverse(*count));
-    println!("true pairs never compared");
-    for (comparison, count) in unblocked.iter().take(12) {
-        println!(
-            "  {count:>6} p {:.3}  {}",
-            model.probability(comparison),
-            describe(comparison)
-        );
-    }
-    let mut missed: Vec<_> = missed.into_iter().collect();
-    missed.sort_by_key(|(_, count)| std::cmp::Reverse(*count));
-    let mut totals: HashMap<&str, u64> = HashMap::new();
-    for ((reason, _), count) in &missed {
-        *totals.entry(reason).or_default() += count;
-    }
-    println!("missed candidate matches {totals:?}");
-    for ((reason, comparison), count) in missed.iter().take(10) {
-        println!(
-            "  {count:>6} {reason:<11} p {:.3}  {}",
-            model.probability(comparison),
-            describe(comparison)
-        );
-    }
-    let mut false_matches: Vec<_> = false_matches.into_iter().collect();
-    false_matches.sort_by_key(|(_, count)| std::cmp::Reverse(*count));
-    println!(
-        "false match edges {}",
-        false_matches.iter().map(|(_, count)| count).sum::<u64>()
+    print_top("true matches scored too low", missed, &describe, &model);
+    print_top(
+        "true matches failing identity",
+        unidentified,
+        &describe,
+        &model,
     );
-    for (comparison, count) in false_matches.iter().take(10) {
+    print_top("false matches", false_matches, &describe, &model);
+}
+
+fn print_top(
+    title: &str,
+    counts: HashMap<Comparison, u64>,
+    describe: &dyn Fn(&Comparison) -> String,
+    model: &er_core::Model,
+) {
+    let mut counts: Vec<_> = counts.into_iter().collect();
+    counts.sort_by_key(|(_, count)| std::cmp::Reverse(*count));
+    println!(
+        "{title}: {}",
+        counts.iter().map(|(_, count)| count).sum::<u64>()
+    );
+    for (comparison, count) in counts.iter().take(10) {
         println!(
-            "  {count:>6} p {:.3}  {}",
+            "  {count:>7} p {:.3}  {}",
             model.probability(comparison),
             describe(comparison)
         );

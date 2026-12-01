@@ -1,5 +1,6 @@
 use crate::IdentityRule;
 use crate::NormalizedRecord;
+use crate::Schema;
 
 const MAX_CHECKS: usize = 4096;
 
@@ -31,6 +32,7 @@ impl Clusters {
         a: u32,
         b: u32,
         records: &[NormalizedRecord],
+        schema: &Schema,
         rule: &IdentityRule,
     ) -> bool {
         let (a, b) = (self.find(a), self.find(b));
@@ -44,7 +46,7 @@ impl Clusters {
         let conflict = left.iter().any(|x| {
             right
                 .iter()
-                .any(|y| rule.conflicts(&records[*x as usize], &records[*y as usize]))
+                .any(|y| rule.conflicts(schema, &records[*x as usize], &records[*y as usize]))
         });
         if conflict {
             return false;

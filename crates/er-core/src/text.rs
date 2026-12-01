@@ -70,3 +70,27 @@ pub(crate) fn words(value: &str) -> Option<String> {
 pub(crate) fn non_empty(value: String) -> Option<String> {
     (!value.is_empty()).then_some(value)
 }
+
+pub(crate) fn category(value: &str) -> Option<String> {
+    let words = words(value)?;
+    let repaired: Vec<String> = words
+        .split(' ')
+        .map(|word| {
+            if word.chars().any(|c| c.is_ascii_alphabetic()) {
+                word.chars()
+                    .map(|c| match c {
+                        '0' => 'o',
+                        '1' => 'l',
+                        '5' => 's',
+                        '8' => 'b',
+                        other => other,
+                    })
+                    .collect()
+            } else {
+                word.to_string()
+            }
+        })
+        .collect();
+
+    Some(repaired.join(" "))
+}

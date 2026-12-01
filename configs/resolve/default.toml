@@ -1,7 +1,7 @@
 threshold = 0.8
 matches_per_record = 1.0
 max_block_size = 100
-term_frequency = ["first_name", "last_name"]
+swaps = [["first_name", "last_name"]]
 
 [estimate]
 u_samples = 200000
@@ -18,15 +18,91 @@ distinct = [
     { suffix = ["different"] },
 ]
 
-[fields]
-first_name = { m = [0.80, 0.08, 0.06, 0.06], u = [0.02, 0.01, 0.05, 0.92] }
-middle_name = { m = [0.80, 0.15, 0.05], u = [0.02, 0.06, 0.92] }
-last_name = { m = [0.85, 0.07, 0.08], u = [0.01, 0.01, 0.98] }
-suffix = { m = [0.90, 0.10], u = [0.50, 0.50] }
-sex = { m = [0.98, 0.02], u = [0.50, 0.50] }
-dob = { m = [0.90, 0.05, 0.02, 0.03], u = [0.0005, 0.001, 0.02, 0.9785] }
-phone = { m = [0.60, 0.05, 0.35], u = [0.0001, 0.0005, 0.9994] }
-email = { m = [0.85, 0.05, 0.10], u = [0.0001, 0.0005, 0.9994] }
-street = { m = [0.60, 0.10, 0.30], u = [0.001, 0.002, 0.997] }
-city = { m = [0.80, 0.20], u = [0.05, 0.95] }
-zip = { m = [0.60, 0.20, 0.20], u = [0.005, 0.03, 0.965] }
+[[blocking]]
+name = "name-dob"
+parts = [{ field = "first_name", transform = "soundex" }, { field = "dob" }]
+
+[[blocking]]
+name = "name-dob"
+parts = [{ field = "last_name", transform = "soundex" }, { field = "dob" }]
+
+[[blocking]]
+name = "phone"
+parts = [{ field = "phone" }]
+
+[[blocking]]
+name = "email"
+parts = [{ field = "email" }]
+
+[[blocking]]
+name = "names"
+parts = [{ field = "first_name", transform = "soundex" }, { field = "last_name", transform = "soundex" }]
+unordered = true
+
+[[fields]]
+name = "first_name"
+kind = "given_name"
+m = [0.80, 0.08, 0.06, 0.06]
+u = [0.02, 0.01, 0.05, 0.92]
+term_frequency = true
+
+[[fields]]
+name = "middle_name"
+kind = "middle_name"
+m = [0.80, 0.15, 0.05]
+u = [0.02, 0.06, 0.92]
+
+[[fields]]
+name = "last_name"
+kind = "family_name"
+m = [0.85, 0.07, 0.08]
+u = [0.01, 0.01, 0.98]
+term_frequency = true
+
+[[fields]]
+name = "suffix"
+kind = "category"
+m = [0.90, 0.10]
+u = [0.50, 0.50]
+
+[[fields]]
+name = "sex"
+kind = "category"
+m = [0.98, 0.02]
+u = [0.50, 0.50]
+
+[[fields]]
+name = "dob"
+kind = "date"
+m = [0.90, 0.05, 0.02, 0.03]
+u = [0.0005, 0.001, 0.02, 0.9785]
+
+[[fields]]
+name = "phone"
+kind = "phone"
+m = [0.60, 0.05, 0.35]
+u = [0.0001, 0.0005, 0.9994]
+
+[[fields]]
+name = "email"
+kind = "email"
+m = [0.85, 0.05, 0.10]
+u = [0.0001, 0.0005, 0.9994]
+
+[[fields]]
+name = "street"
+kind = "address"
+m = [0.60, 0.10, 0.30]
+u = [0.001, 0.002, 0.997]
+
+[[fields]]
+name = "city"
+kind = "category"
+m = [0.80, 0.20]
+u = [0.05, 0.95]
+
+[[fields]]
+name = "zip"
+kind = "postal_code"
+m = [0.60, 0.20, 0.20]
+u = [0.005, 0.03, 0.965]

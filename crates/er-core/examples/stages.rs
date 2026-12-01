@@ -1,32 +1,34 @@
 use std::path::Path;
 use std::time::Instant;
 
-use er_core::Comparison;
+use api_common::Resolver;
 use er_core::Er;
-use rayon::prelude::*;
 
 fn main() {
     let dir = std::env::args().nth(1).unwrap();
     let records = util_csv::read_records(&Path::new(&dir).join("records.csv")).unwrap();
-    let er =
-        Er::from_toml(&std::fs::read_to_string("configs/resolve/default.toml").unwrap()).unwrap();
-    let t = Instant::now();
+    let config = std::fs::read_to_string("configs/resolve/default.toml").unwrap();
+    let er = Er::from_toml(&config).unwrap();
+
+    let started = Instant::now();
     let normalized = er.normalize(&records);
-    eprintln!("normalize {:?}", t.elapsed());
-    let t = Instant::now();
+    let normalize = started.elapsed();
+    let started = Instant::now();
     let pairs = er.candidate_pairs(&normalized);
-    eprintln!("block {:?} {}", t.elapsed(), pairs.len());
-    let t = Instant::now();
-    let comparisons: Vec<Comparison> = pairs
-        .par_iter()
-        .map(|&(a, b)| Comparison::new(&normalized[a as usize], &normalized[b as usize]))
-        .collect();
-    eprintln!("compare {:?}", t.elapsed());
-    let t = Instant::now();
-    let _model = er.model(&normalized, &comparisons);
-    eprintln!("model {:?}", t.elapsed());
-    let t = Instant::now();
-    use api_common::Resolver;
+    let block = started.elapsed();
+    let started = Instant::now();
+    let comparisons = er.compare(&normalized, &pairs);
+    let compare = started.elapsed();
+    let started = Instant::now();
+    er.model(&normalized, &comparisons);
+    let model = started.elapsed();
+    let started = Instant::now();
     er.resolve(&records);
-    eprintln!("full resolve {:?}", t.elapsed());
+    let total = started.elapsed();
+
+    println!("normalize {normalize:?}");
+    println!("block     {block:?} ({} pairs)", pairs.len());
+    println!("compare   {compare:?}");
+    println!("model     {model:?}");
+    println!("resolve   {total:?} end to end");
 }

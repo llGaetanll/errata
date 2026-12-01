@@ -2,13 +2,11 @@ use std::collections::BTreeMap;
 
 use serde::Deserialize;
 
-use crate::Field;
-
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct IdentityConfig {
-    pub agree: BTreeMap<Field, String>,
-    pub conflict: BTreeMap<Field, String>,
+    pub agree: BTreeMap<String, String>,
+    pub conflict: BTreeMap<String, String>,
     #[serde(default)]
-    pub distinct: Vec<BTreeMap<Field, Vec<String>>>,
+    pub distinct: Vec<BTreeMap<String, Vec<String>>>,
 }

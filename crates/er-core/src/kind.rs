@@ -1,0 +1,185 @@
+use serde::Deserialize;
+use strsim::jaro_winkler;
+use strsim::osa_distance;
+
+use crate::Date;
+use crate::Value;
+use crate::nicknames::Nicknames;
+use crate::text::category;
+use crate::text::digits;
+use crate::text::name;
+use crate::text::non_empty;
+use crate::text::words;
+
+const FUZZY: f64 = 0.9;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Kind {
+    GivenName,
+    FamilyName,
+    MiddleName,
+    Date,
+    Phone,
+    Email,
+    Address,
+    Category,
+    PostalCode,
+}
+
+impl Kind {
+    pub fn levels(self) -> &'static [&'static str] {
+        match self {
+            Self::GivenName => &["exact", "fuzzy", "initial", "different"],
+            Self::FamilyName | Self::Address => &["exact", "fuzzy", "different"],
+            Self::MiddleName => &["exact", "initial", "different"],
+            Self::Date => &["exact", "close", "same_year", "different"],
+            Self::Phone => &["exact", "close", "different"],
+            Self::Email => &["exact", "same_local", "different"],
+            Self::Category => &["exact", "different"],
+            Self::PostalCode => &["exact", "same_prefix", "different"],
+        }
+    }
+
+    pub(crate) fn normalize(self, raw: &str, nicknames: &Nicknames) -> Option<Value> {
+        match self {
+            Self::GivenName => {
+                let name = name(raw)?;
+                Some(Value::Name {
+                    forms: nicknames.forms(&name),
+                    name,
+                })
+            }
+            Self::FamilyName | Self::MiddleName => name(raw).map(Value::Text),
+            Self::Date => {
+                let readings = Date::readings(raw);
+                (!readings.is_empty()).then_some(Value::Dates(readings))
+            }
+            Self::Phone => {
+                let phone = digits(raw);
+                let phone = match phone.strip_prefix('1') {
+                    Some(rest) if phone.len() == 11 => rest.to_string(),
+                    _ => phone,
+                };
+                (phone.len() >= 7).then_some(Value::Text(phone))
+            }
+            Self::Email => non_empty(raw.to_lowercase()).map(Value::Text),
+            Self::Address => words(raw).map(Value::Text),
+            Self::Category => category(raw).map(Value::Text),
+            Self::PostalCode => non_empty(digits(raw).chars().take(5).collect()).map(Value::Text),
+        }
+    }
+
+    pub(crate) fn compare(self, a: &Value, b: &Value) -> u8 {
+        match (a, b) {
+            (Value::Name { forms: x, .. }, Value::Name { forms: y, .. }) => given_name(x, y),
+            (Value::Dates(x), Value::Dates(y)) => dates(x, y),
+            (Value::Text(x), Value::Text(y)) => self.compare_text(x, y),
+            _ => (self.levels().len() - 1) as u8,
+        }
+    }
+
+    fn compare_text(self, x: &str, y: &str) -> u8 {
+        match self {
+            Self::FamilyName | Self::Address => {
+                if x == y {
+                    0
+                } else if jaro_winkler(x, y) >= FUZZY {
+                    1
+                } else {
+                    2
+                }
+            }
+            Self::MiddleName => {
+                if x == y {
+                    0
+                } else if (x.len() == 1 || y.len() == 1) && x[..1] == y[..1] {
+                    1
+                } else {
+                    2
+                }
+            }
+            Self::Phone => match osa_distance(x, y) {
+                0 => 0,
+                1 => 1,
+                _ => 2,
+            },
+            Self::Email => {
+                if x == y {
+                    0
+                } else if x.split('@').next() == y.split('@').next() {
+                    1
+                } else {
+                    2
+                }
+            }
+            Self::PostalCode => {
+                if x == y {
+                    0
+                } else if x.len() >= 3 && y.len() >= 3 && x[..3] == y[..3] {
+                    1
+                } else {
+                    2
+                }
+            }
+            Self::Category | Self::GivenName | Self::Date => u8::from(x != y),
+        }
+    }
+}
+
+fn given_name(x: &[String], y: &[String]) -> u8 {
+    if x.iter().any(|form| y.contains(form)) {
+        return 0;
+    }
+    let (a, b) = (&x[0], &y[0]);
+    if a.len() == 1 || b.len() == 1 {
+        return if a[..1] == b[..1] { 2 } else { 3 };
+    }
+    let close = x
+        .iter()
+        .any(|p| y.iter().any(|q| jaro_winkler(p, q) >= FUZZY));
+
+    if close { 1 } else { 3 }
+}
+
+fn dates(a: &[Date], b: &[Date]) -> u8 {
+    let pairs = || a.iter().flat_map(|x| b.iter().map(move |y| (x, y)));
+    if pairs().any(|(x, y)| x == y) {
+        return 0;
+    }
+    let close = pairs().any(|(x, y)| {
+        (x.year == y.year && x.month == y.day && x.day == y.month) || one_digit_edit(x, y)
+    });
+    if close {
+        return 1;
+    }
+
+    if pairs().any(|(x, y)| x.year == y.year) {
+        2
+    } else {
+        3
+    }
+}
+
+fn one_digit_edit(a: &Date, b: &Date) -> bool {
+    let (a, b) = (date_digits(a), date_digits(b));
+    let differing: Vec<usize> = (0..a.len()).filter(|&index| a[index] != b[index]).collect();
+
+    match differing.as_slice() {
+        [_] => true,
+        [first, second] => {
+            *second == first + 1 && a[*first] == b[*second] && a[*second] == b[*first]
+        }
+        _ => false,
+    }
+}
+
+fn date_digits(date: &Date) -> [u32; 8] {
+    let mut digits = [0; 8];
+    let value = date.year * 10_000 + date.month * 100 + date.day;
+    for (index, digit) in digits.iter_mut().rev().enumerate() {
+        *digit = value / 10_u32.pow(index as u32) % 10;
+    }
+
+    digits
+}

@@ -1,67 +1,73 @@
 use std::collections::BTreeMap;
 
-use anyhow::Context;
 use anyhow::Result;
 use anyhow::ensure;
 
 use crate::Comparison;
-use crate::Field;
 use crate::IdentityConfig;
 use crate::NormalizedRecord;
-use crate::comparison::level;
+use crate::Schema;
 
 #[derive(Clone, Debug)]
 pub struct IdentityRule {
-    agree: Vec<(Field, u8)>,
-    conflict: Vec<(Field, u8)>,
-    distinct: Vec<Vec<(Field, Vec<u8>)>>,
+    agree: Vec<(usize, u8)>,
+    conflict: Vec<(usize, u8)>,
+    distinct: Vec<Vec<(usize, Vec<u8>)>>,
 }
 
 impl IdentityRule {
-    pub fn new(config: &IdentityConfig) -> Result<Self> {
+    pub fn new(config: &IdentityConfig, schema: &Schema) -> Result<Self> {
         ensure!(
             !config.agree.is_empty(),
             "identity.agree must name at least one field"
         );
+        let distinct = config
+            .distinct
+            .iter()
+            .map(|rule| {
+                rule.iter()
+                    .map(|(name, levels)| {
+                        let field = schema.index(name)?;
+                        let levels = levels
+                            .iter()
+                            .map(|level| schema.level_index(field, level))
+                            .collect::<Result<_>>()?;
+                        Ok((field, levels))
+                    })
+                    .collect::<Result<_>>()
+            })
+            .collect::<Result<_>>()?;
 
         Ok(Self {
-            agree: levels(&config.agree)?,
-            conflict: levels(&config.conflict)?,
-            distinct: config
-                .distinct
-                .iter()
-                .map(|rule| {
-                    rule.iter()
-                        .map(|(field, names)| {
-                            let levels = names
-                                .iter()
-                                .map(|name| position(*field, name))
-                                .collect::<Result<_>>()?;
-                            Ok((*field, levels))
-                        })
-                        .collect::<Result<_>>()
-                })
-                .collect::<Result<_>>()?,
+            agree: levels(&config.agree, schema)?,
+            conflict: levels(&config.conflict, schema)?,
+            distinct,
         })
     }
 
     pub fn agrees(&self, comparison: &Comparison) -> bool {
         let agree = self.agree.iter().any(|(field, worst)| {
-            comparison.levels[field.index()].is_some_and(|level| level <= *worst)
+            comparison
+                .level(*field)
+                .is_some_and(|level| level <= *worst)
         });
 
         agree
             && !self.distinct.iter().any(|rule| {
                 rule.iter().all(|(field, levels)| {
-                    comparison.levels[field.index()].is_some_and(|level| levels.contains(&level))
+                    comparison
+                        .level(*field)
+                        .is_some_and(|level| levels.contains(&level))
                 })
             })
     }
 
-    pub fn conflicts(&self, a: &NormalizedRecord, b: &NormalizedRecord) -> bool {
+    pub fn conflicts(&self, schema: &Schema, a: &NormalizedRecord, b: &NormalizedRecord) -> bool {
         let distinct = self.distinct.iter().any(|rule| {
             rule.iter().all(|(field, levels)| {
-                level(*field, a, b).is_some_and(|level| levels.contains(&level))
+                schema
+                    .level(*field, a, b)
+                    .is_some_and(|level| levels.contains(&level))
             })
         });
         if distinct {
@@ -70,7 +76,7 @@ impl IdentityRule {
 
         let mut compared = false;
         for (field, worst) in &self.conflict {
-            if let Some(level) = level(*field, a, b) {
+            if let Some(level) = schema.level(*field, a, b) {
                 if level <= *worst {
                     return false;
                 }
@@ -82,19 +88,12 @@ impl IdentityRule {
     }
 }
 
-fn levels(fields: &BTreeMap<Field, String>) -> Result<Vec<(Field, u8)>> {
+fn levels(fields: &BTreeMap<String, String>, schema: &Schema) -> Result<Vec<(usize, u8)>> {
     fields
         .iter()
-        .map(|(field, name)| Ok((*field, position(*field, name)?)))
+        .map(|(name, level)| {
+            let field = schema.index(name)?;
+            Ok((field, schema.level_index(field, level)?))
+        })
         .collect()
-}
-
-fn position(field: Field, name: &str) -> Result<u8> {
-    let level = field
-        .levels()
-        .iter()
-        .position(|level| *level == name)
-        .with_context(|| format!("{field:?} has no level {name:?}"))?;
-
-    Ok(level as u8)
 }
