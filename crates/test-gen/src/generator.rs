@@ -655,6 +655,8 @@ impl Generator {
             let value = if source.snapshots {
                 let typo_rate = noise.typo;
                 let carried = matches!(field, Field::FirstName | Field::LastName);
+                let validated =
+                    source.validated_address && matches!(field, Field::City | Field::Zip);
                 let noise = NoiseConfig {
                     typo: if carried || field == Field::Dob {
                         0.0
@@ -663,7 +665,8 @@ impl Generator {
                     },
                     ..*noise
                 };
-                let value = corrupt(field, value, &noise, &mut self.rng);
+                let corrupted = corrupt(field, value.clone(), &noise, &mut self.rng);
+                let value = if validated { value } else { corrupted };
                 let mut rng = ChaCha8Rng::seed_from_u64(typo_key ^ field as u64);
                 if carried && rng.random_bool(typo_rate) {
                     typo(&value, &mut rng)

@@ -33,6 +33,9 @@ the name and birth date in the last snapshot with fresh typos, so a 2016
 misspelling is corrected or a new one appears. The registry uses 0.2: real
 NC pairs differ by a spelling or a birth year about 0.3% of the time
 whether or not the voter moved.
+A source with `validated_address` never mistypes city or zip, as the
+registry checks addresses against county street files. The registry sets
+it: real NC pairs at the same street almost never differ in city or zip.
 A source with `aged_snapshots` publishes age as of the next New Year in
 every snapshot but the last, and the birth year is read back from it, so
 a voter born on January 1 appears a year older. The registry sets it: NC's
@@ -152,6 +155,9 @@ removed rather than delete them. The registry uses 0.7. A voter
 who dies between the snapshots was on the rolls at the first, so their
 first record is in the first snapshot and the removed one is a second
 record; a removed registration never stands alone.
+
+A household head has a partner 50% of the time (`partner_rate`), about
+the share of NC households that are married or cohabiting couples.
 
 A household without a partner has a female head 65% of the time
 (`single_head_female_rate`), since single parents are mostly mothers and

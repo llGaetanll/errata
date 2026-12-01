@@ -65,6 +65,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub aged_snapshots: bool,
     #[serde(default)]
+    pub validated_address: bool,
+    #[serde(default)]
     pub undated: f64,
     #[serde(default)]
     pub undated_living: f64,

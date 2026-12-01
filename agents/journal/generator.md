@@ -2393,3 +2393,28 @@ agreement/birth_year mean 0.00075 -> 0.00078 (7-12), 0.00067 -> 0.00061
 sets. Next candidates: fewer sons named after their fathers on the
 per-person suffix rng (rate 0.14); surname concentration; birth_decade
 1990s excess.
+
+## 2026-12-01: registry addresses are validated, with fewer couples
+
+Third try of the validated-address idea, after moves across towns and
+shared houses landed, as the last entry on it asked. Real dev pairs at
+the same street almost never differ in city or zip, and city close is 10
+per 20000 pairs vs 212 generated, all snapshot typos. New source flag
+`validated_address`: the registry drops the snapshot typo on city and zip,
+still drawing it so the rng stream is unchanged. Alone, dev realism seeds
+7-12 baseline 0.98918/0.98941/0.98954/0.98930/0.98986/0.98921 (mean
+0.98942), new 0.98912/0.98949/0.98952/0.98933/0.98935/0.98941 (0.98937);
+seeds 13-18 baseline 0.98951, new 0.98952. agreement/zip and city fell
+(seed 7 0.0124 -> 0.0026, 0.0112 -> 0.0076) but residents_per_address
+rose 0.006 -> 0.021: typos split addresses into fake one-resident ones,
+standing in for the one-person households generated lacks (1 resident
+44.0% vs 45.8% real without the typos, 2 residents 37.9% vs 36.7%). Fewer
+partnered heads fill that: `partner_rate` 0.55 -> 0.5 in the shared
+population (NC married plus cohabiting households are about half).
+partner 0.5 alone 0.98874/0.98983/0.98970/0.98957/0.98952/0.98963
+(0.98950, noise); both 0.98911/0.99025/0.99022/0.99043/0.99014/0.99010
+(0.99004), seeds 13-18 0.98951/0.99028/0.98969/0.99009/0.98915/0.99048
+(0.98987 vs 0.98951); partner 0.45 with validation 0.98980. Seed 7 city
+close 212 -> 0, zip exact 9652 -> 9920 (9898 real), 1 resident 20438 ->
+19821 (17813). Next candidates: one-person households (still short),
+surname concentration, birth_decade 1990s excess.
