@@ -1847,3 +1847,34 @@ letters 1290 -> 1096 vs 1075 real on seed 7); the drops on seeds
 spread 0.004-0.014). Next candidates: Southern diminutive given names
 (JIMMY, BOBBY, TONY 1.3-2.5x real), surname concentration with an
 offline regional source, one-letter middles.
+
+## 2026-12-01: middle names avoid fashionable first names (discarded)
+
+Real dev male middles overweight older or less fashionable names
+relative to first names (per 1000 men: SCOTT 11.5 vs 2.6 generated,
+DOUGLAS 5.4 vs 1.6, FRANKLIN 4.1 vs 0.6, LEWIS 3.5 vs 0.7, HENRY 4.1 vs
+1.2, LAMONT 2.9 vs 0.2) and rarely use the fashionable ones (JASON 1.2 vs
+4.3, JEFFREY 1.2 vs 4.4, JOSHUA 0.6 vs 3.5, GARY 0.6 vs 3.4). Women's are
+similar (MARY 2.3 vs 8.5, KAREN 0.4 vs 3.5, LISA 0.3 vs 3.6, AMANDA 0.6
+vs 3.7). The 70% of middles drawn from the person's own birth-decade
+first-name table cause this. Tried two population parameters. First,
+`middle_name_lag`: middles come from the first-name table some years
+before the birth, as names honoring a parent or grandparent would. Dev
+realism seeds 7-12 baseline 0.98741/0.98846/0.98803/0.98788/0.98835/
+0.98834 (mean 0.98808); lag 15 0.98796, 25 0.98777, 30 0.98769, 40
+0.98773, 50 0.98743. Older names are shorter, so on seed 7 at 30, 7-9
+letter middles 11154 -> 10398 (11762 real) and length/middle_name
+0.025 -> 0.042. Second, `middle_name_exponent`: middles come from the
+first-name table with weights raised to a power. 0.8 0.98806, 0.65
+0.98767/0.98851/0.98750/0.98811/0.98847/0.98790 (0.98803), 0.5 0.98787.
+At 0.65 six-seed agreement/middle_name 0.0102 -> 0.0075, but
+length/middle_name 0.0259 -> 0.0306 (seed 7 7-9 letters 11154 -> 10779,
+one letter 6141 -> 6349). Both approaches change which names appear,
+and no scored statistic measures middle-name identity. Their only scored
+effect is to shorten middles. The real long middles are rarer names
+(FRANKLIN, LAMONT, DOUGLAS, DANIELLE, MONIQUE) plus surnames used as
+middles (SMITH 3.5 vs 0.9 per 1000 women, JONES, WILLIAMS, JOHNSON,
+DAVIS 2-2.4 vs 0.3-0.7). Next candidates: surnames given as middle names
+at birth (not the maiden name), which lengthens middles; men change
+surname 3-14% of generated pairs vs under 1% real (two earlier tries
+discarded; still the largest agreement/last_name driver).
