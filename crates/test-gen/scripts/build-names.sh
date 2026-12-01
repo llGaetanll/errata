@@ -11,19 +11,24 @@ fetch() {
 fetch surnames.csv https://raw.githubusercontent.com/fivethirtyeight/data/master/most-common-name/surnames.csv
 fetch baby-names.csv https://raw.githubusercontent.com/hadley/data-baby-names/master/baby-names.csv
 
-awk -F, -v keep=20000 'NR > 1 && $3 ~ /^[0-9]+$/ {
-    covered += $3
-    coverage = $5 / 100000
-    if (NR - 1 <= keep) {
-        name[NR - 1] = substr($1, 1, 1) tolower(substr($1, 2))
-        count[NR - 1] = $3
-        kept += $3
-        n = NR - 1
+awk -F, -v keep=20000 -v here="$here" '
+function share(v) { return v == "(S)" ? fill : v / 100 }
+NR > 1 && $3 ~ /^[0-9]+$/ {
+    known = 0; hidden = 0
+    for (i = 6; i <= 11; i++) if ($i == "(S)") hidden++; else known += $i
+    fill = hidden ? (100 - known) / hidden / 100 : 0
+    factor = share($6) * 0.722 / 0.669 + share($7) * 0.220 / 0.137 \
+        + share($8) * 0.010 / 0.033 + share($9) * 0.008 / 0.007 \
+        + share($10) * 0.015 / 0.015 + share($11) * 0.025 / 0.139
+    name = substr($1, 1, 1) tolower(substr($1, 2))
+    if (NR - 1 <= keep) printf "%s %d\n", name, $3 * factor + 0.5 > here "/data/surnames.txt"
+    else {
+        rare += $3 * factor
+        if (NR - 1 <= 2 * keep) print name > here "/data/rare_surnames.txt"
     }
 } END {
-    rare = (covered / coverage - kept) / n
-    for (i = 1; i <= n; i++) printf "%s %d\n", name[i], count[i] + rare + 0.5
-}' "$raw/surnames.csv" > "$here/data/surnames.txt"
+    printf "* %d\n", rare + 0.5 > here "/data/surnames.txt"
+}' "$raw/surnames.csv"
 
 awk -F, 'NR > 1 {
     gsub(/"/, "")
@@ -41,4 +46,4 @@ awk -F, 'NR > 1 {
     for (key in covered) printf "%s * %d\n", key, (years[key] - covered[key]) * 1000000 + 0.5
 }' "$raw/baby-names.csv" | sort -k1,1n -k2,2 -k4,4nr > "$here/data/first_names.txt"
 
-wc -l "$here/data/surnames.txt" "$here/data/first_names.txt"
+wc -l "$here/data/surnames.txt" "$here/data/rare_surnames.txt" "$here/data/first_names.txt"

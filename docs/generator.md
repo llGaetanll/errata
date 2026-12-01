@@ -128,7 +128,11 @@ Surnames come from the Census 2000 top 20000, each weighted by its count
 times its per-race shares reweighted from the US surname mix (white 67%,
 black 14%, Hispanic 14%, Asian 3%) to NC voters (72%, 22%, 2.5%, 1%), so
 Smith, Williams, and Jones are more common and Garcia or Nguyen rarer than
-nationally.
+nationally. The reweighted mass of the rest of the Census list (16% of
+people) goes to rare surnames, drawn uniformly from ranks 20001 to 40000.
+People outside the published list (under 100 bearers each, about 10%
+nationally) are left out: most are compounds, which marriage builds, or
+Hispanic and Asian names, which are rare among NC voters.
 
 Addresses come from `cities.txt`, a hand-written table of about 1150 US
 cities and towns with rough populations and 3-digit zip prefixes: about 300

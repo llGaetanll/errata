@@ -16,6 +16,7 @@ pub(crate) struct Names {
     first: BTreeMap<(Sex, u32), Weighted<&'static str>>,
     rare: BTreeMap<Sex, Vec<&'static str>>,
     last: Weighted<&'static str>,
+    rare_last: Vec<&'static str>,
     middle: BTreeMap<Sex, Weighted<&'static str>>,
     nicknames: HashMap<&'static str, Vec<&'static str>>,
 }
@@ -88,6 +89,7 @@ impl Names {
                 .map(|(sex, names)| (sex, names.into_iter().collect()))
                 .collect(),
             last: Weighted::new(surnames, counts),
+            rare_last: lines(include_str!("../data/rare_surnames.txt")),
             middle: middle
                 .into_iter()
                 .map(|(sex, (names, weights))| (sex, Weighted::new(names, weights)))
@@ -120,7 +122,10 @@ impl Names {
     }
 
     pub(crate) fn last(&self, rng: &mut impl Rng) -> &'static str {
-        self.last.sample(rng)
+        match *self.last.sample(rng) {
+            RARE => self.rare_last[rng.random_range(0..self.rare_last.len())],
+            name => name,
+        }
     }
 
     pub(crate) fn nicknames(&self, name: &str) -> &[&'static str] {

@@ -940,3 +940,27 @@ are already too many (8064 vs 7556 real): too few voters move between
 snapshots, and the close gain alone is too small to show. Next
 candidates: more moves between 2016 and today (street exact 40% vs 38%
 real); surname spelling corrections; surname concentration.
+
+## 2026-12-01: rare surnames are rare
+
+concentration/last_name was the worst statistic (0.065): surnames ranked
+past 1000 in the sample held 27234 of 50000 generated records vs 23965
+real, yet generated had 11835 distinct surnames vs 16284 real. The 25% of
+people outside the Census top 20000 was spread evenly over those 20000
+names, flattening the list (top 1000 share 42% of weight). Now the top
+20000 keep their reweighted counts and a `*` row draws uniformly from
+ranks 20001-40000 (new rare_surnames.txt) with the reweighted weight of
+ranks 20001+ of the published list (16.5%). build-names.sh now also
+applies the race reweighting, which it lacked. Dev realism seeds 7/8/9:
+baseline 0.9812/0.9811/0.9815 (mean 0.9813); `*` also carrying the 10%
+nationally outside the published list (25% total)
+0.9802/0.9804/0.9805 (rest 28133, records not in the top 20000 12394 vs
+7880 real); published list only 0.9822/0.9816/0.9819 (mean 0.9819).
+Kept the latter: people outside the list are mostly compounds, which
+marriage already builds, or Hispanic and Asian names, rare among NC
+voters. Seeds 10/11/12 0.9825/0.9818/0.9820 vs 0.9812/0.9809/0.9809. On
+seed 7 rest 27234 -> 26165, top 1 473 -> 540 (579 real), distinct 12877.
+Generated still has few singletons (5366 vs 11335 real): rare names
+repeat within households and across both snapshots, and real has more
+one-off spellings. Next candidates: birth_decade (1990s), surname
+spelling corrections between snapshots, sex ratio.
