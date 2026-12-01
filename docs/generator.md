@@ -23,6 +23,12 @@ A source's `middle_initial` rate is also drawn once per person and source:
 those people have only their middle initial on file in that source. The
 registry uses 10%, since many voters write just an initial on the form.
 
+A snapshot source's `removed` rate is drawn once per person and source:
+those people's last-snapshot record is a removed registration, with street
+`REMOVED` and no phone, email, city, state, or zip. The registry uses 8%,
+and has no other missing address fields, as NC voter files redact the
+address of voters removed from the rolls and never leave it blank otherwise.
+
 Middle names are drawn from the first name table, except that a
 `filler_middle_rate` share (30%) come from `middle_names.txt`, the short
 names Americans favor as middle names (Ann, Marie, Lynn, Lee, Wayne, Ray)

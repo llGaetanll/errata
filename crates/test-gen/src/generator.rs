@@ -279,9 +279,17 @@ impl Generator {
         };
         let noise = &source.noise;
         let address = household.addresses.at(year);
+        let removed =
+            year == to && year > from && persists(person, source_index, REMOVED, source.removed);
 
         let mut fields = BTreeMap::new();
         for &field in &source.fields {
+            if removed && field.is_contact() {
+                if field == Field::Street {
+                    fields.insert(field.name().to_string(), REMOVED_STREET.to_string());
+                }
+                continue;
+            }
             if self.rng.random_bool(source.missing_rate(field))
                 || withholds(person, source_index, field, source.withheld_rate(field))
             {
@@ -372,6 +380,8 @@ impl Generator {
 }
 
 const MIDDLE_INITIAL: u64 = 1 << 48;
+const REMOVED: u64 = 1 << 49;
+const REMOVED_STREET: &str = "REMOVED";
 
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {
     persists(person, source, field as u64, rate)

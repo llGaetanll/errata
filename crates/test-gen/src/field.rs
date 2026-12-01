@@ -46,6 +46,13 @@ impl Field {
         !matches!(self, Self::Sex | Self::State | Self::Suffix)
     }
 
+    pub(crate) fn is_contact(self) -> bool {
+        matches!(
+            self,
+            Self::Phone | Self::Email | Self::Street | Self::City | Self::State | Self::Zip
+        )
+    }
+
     pub(crate) fn has_digits(self) -> bool {
         matches!(self, Self::Dob | Self::Phone | Self::Zip | Self::Street)
     }

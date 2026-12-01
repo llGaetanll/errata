@@ -114,3 +114,19 @@ realism seed 7 0.9334 -> 0.9347, seed 8 0.9327 -> 0.9344, seed 9 0.9334 ->
 0.9349; length/middle_name 0.074 -> off the top list (rate 0.4 slightly
 worse). Next candidates: unrelated co-residents (then retry mortality),
 richer gazetteer then in-state moves, first name concentration (0.11).
+
+## 2026-12-01: removed voters
+
+9.3% of real 2025 NC records are voters removed from the rolls: street
+REMOVED and no phone, city, state, or zip. Real records never miss an
+address otherwise. That is the 10% "one missing" on real city, state, and
+zip pairs; generated addresses instead went missing at random 2% per record.
+Added a source `removed` rate drawn once per person and source, applied to
+the last snapshot; registry uses 0.08 (0.09 and 0.10 slightly worse) with
+address missing rates set to 0. Zeroing address missingness alone: 0.9314.
+Dev realism seed 7 0.9347 -> 0.9359, seed 8 0.9344 -> 0.9372, seed 9 0.9349
+-> 0.9365; agreement/zip 0.096 -> 0.092, street 0.194 -> 0.162. Real removals
+skew old (deaths) and young (moved away); removal here is age-blind and
+could later be tied to mortality and out-of-state moves. Next candidates:
+unrelated co-residents (then retry mortality), richer gazetteer then
+in-state moves, first name concentration.

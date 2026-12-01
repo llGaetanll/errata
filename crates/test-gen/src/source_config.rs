@@ -33,6 +33,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub middle_initial: f64,
     #[serde(default)]
+    pub removed: f64,
+    #[serde(default)]
     pub noise: NoiseConfig,
 }
 
