@@ -10,3 +10,6 @@ api-common.workspace = true
 serde.workspace = true
 strsim.workspace = true
 toml.workspace = true
+
+[dev-dependencies]
+util-csv.workspace = true
