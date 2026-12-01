@@ -970,7 +970,7 @@ spelling corrections between snapshots, sex ratio.
 Real dev 2016 records have a one-letter middle name 14.9% of the time vs
 4.3% for current records, and pairs switch between initial and full
 middle 5.8% of the time vs 2.6% generated, almost always initial in 2016
-and full today (5310 of 6605). Movers keep a 2016 initial 21% of the time,
+and full today (5755 of 6605). Movers keep a 2016 initial 21% of the time,
 stayers 64%. Generated draws the initial once per person and source, so
 both snapshots agree. Tried a source `middle_completed` rate, drawn per
 person, that replaces the initial by the full middle at snapshots after
