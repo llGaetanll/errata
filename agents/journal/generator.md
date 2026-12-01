@@ -1679,3 +1679,27 @@ thinned tail. On seed 7 concentration/first_name 0.038 -> 0.020 (rest
 vs 746). The remaining long-name gap is immigrant names (MUKESHKUMAR,
 XIAODONG) and two-word first names, which no birth list holds. Next
 candidates: surname concentration (0.038-0.047), middle name lengths.
+
+## 2026-12-01: young voters write the full middle name (discarded)
+
+Real dev one-letter middles fall to a floor of 1.5-1.8% for voters born
+after 1980 in both snapshots (current 1980s 2.1%, 1990s 1.8%, 2000s
+1.5%), while generated stays near 5.5% (1980s 7.0%, 1990s 5.2%, 2000s
+5.9%) because the flat per-person `middle_initial` 0.04 and the 2% noise
+initial apply at every age. Tried moving that flat rate into the
+age-shaped legacy curve (LEGACY_SHAPE raised by the same mass up to 1975
+births, 1985 0.08 -> 0.12). Dev realism seeds 7-12 baseline
+0.98769/0.98784/0.98756/0.98752/0.98774/0.98786 (mean 0.98770);
+middle_initial 0 with the full offset 0.98753/0.98741/0.98794/0.98698/
+0.98736/0.98807 (0.98755); the same with initial_completed 0.35 -> 0.28
+mean 0.98743; middle_initial 0.02 with half the offset
+0.98716/0.98763/0.98745/0.98797/0.98738/0.98784 (0.98757). On seed 7 the
+young initial rate matched (1990s 1.9%, 2000s 1.9%) and one-letter
+middles fell 6123 -> 5676 (5370 real), but length/middle_name barely moved
+(its gap is mostly 4-6 vs 7-9 letters: 7-9 is 11056 vs 11762 real, men
+21% vs 24.5%) and agreement/middle_name doubled (close 1400 -> 1590):
+legacy initials get completed in the last snapshot, the flat ones do not,
+so moving mass between them adds initial/full switches. Next candidates:
+longer male middles (real MICHAEL, WILLIAM, ANTHONY, FRANKLIN, DOUGLAS,
+LAWRENCE) and missing short fillers (JAY, RAE, JOY, LEA, LYN), surname
+concentration.
