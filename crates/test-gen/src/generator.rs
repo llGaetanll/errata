@@ -476,7 +476,12 @@ impl Generator {
                     let surname = person.surnames.at(year);
                     if surname != birth_surname
                         && !surname.split(['-', ' ']).any(|part| part == birth_surname)
-                        && self.rng.random_bool(source.maiden_middle)
+                        && persists(
+                            person,
+                            source_index,
+                            MAIDEN_MIDDLE ^ registered.map_or(0, u64::from),
+                            source.maiden_middle,
+                        )
                     {
                         match &person.middle_name {
                             Some(middle)
@@ -638,6 +643,7 @@ const UNDATED: u64 = 1 << 57;
 const LEGACY_INITIAL: u64 = 1 << 58;
 const INITIAL_COMPLETED: u64 = 1 << 59;
 const FIRST_INITIAL: u64 = 1 << 60;
+const MAIDEN_MIDDLE: u64 = 1 << 61;
 const FIRST_INITIAL_PIVOT: u32 = 1945;
 const FIRST_INITIAL_HALVING: f64 = 10.0;
 const LEGACY_SHAPE: [(u32, f64); 9] = [

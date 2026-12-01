@@ -86,10 +86,12 @@ gives those people the full first name in the last snapshot. The registry
 uses 0.3%, matching NC records (0.8% of pairs for 1920s births, 0.17% for
 the 1940s, 0.01% for the 1980s).
 
-A source's `maiden_middle` rate is drawn per record: a person whose surname
-changed at marriage has their birth surname as middle name in that record.
-The registry uses 80%, as NC women often register their maiden name as a
-middle name, and not always the same way in both snapshots.
+A source's `maiden_middle` rate is drawn per person and registration: a
+person whose surname changed at marriage has their birth surname as middle
+name in that record. In a snapshot source the draw is kept until the
+registration is updated (a move or a re-registration), so the middle name
+on file only changes with a new registration form. The registry uses 80%,
+as NC women often register their maiden name as a middle name.
 
 A source's `maiden_appended` rate is drawn once per person and source: when
 such a person writes their birth surname as middle name, they keep their

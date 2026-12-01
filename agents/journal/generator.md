@@ -1364,3 +1364,25 @@ the maiden middle as a per-person choice that a registry update rarely
 adds (this blocks any surname change between snapshots); households that
 grow (couples having children after the start year) before children can
 leave; then children of both sexes leaving home, with daughters marrying.
+
+## 2026-12-01: the maiden middle name changes only with a new registration
+
+Generated pairs with the same last name in both snapshots had a different
+full middle name 3.7% of the time for women and 4.1% for men (real 4.6%
+and 1.5%): `maiden_middle` was drawn per record, so anyone married before
+2016 flipped between the given middle and the birth surname (DANIEL PRICE
+LITTLEJOHN / ALLEN), which real men almost never do. Real women do flip
+(CORBETT LYNCH / ELIZABETH), since the middle name comes from whichever
+registration form is on file. The draw is now kept per person and
+registration (the same registration year that sets the phone). A pure
+per-person draw scored 0.98508/0.98455/0.98511/0.98494/0.98488/0.98519
+(mean 0.98496): women's stable-surname flips fell to 1.4% (real 4.6%).
+Dev realism seeds 7-12 baseline 0.98511/0.98525/0.98492/0.98550/0.98510/
+0.98522 (mean 0.98518); per registration 0.98574/0.98551/0.98511/0.98552/
+0.98523/0.98534 (0.98541, above baseline on every seed); with
+maiden_middle 0.7 mean 0.98504, 0.9 mean 0.98539. Kept 0.8. On seed 7
+stable-surname flips are now women 3.1%, men 3.6%: the remaining male
+flips are husbands who took the wife's surname, the known sex problem.
+Next candidates: the registry dropping one part of a compound surname;
+divorce with reversion to the maiden name; birth_decade 1990s; long
+first names (10+ letters 594 vs 746 real).
