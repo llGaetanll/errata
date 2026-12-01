@@ -6,6 +6,7 @@ root=$(dirname "$common")
 full="$root/.harness/land"
 export CARGO_TARGET_DIR="$root/.harness/land-target"
 
+git checkout --quiet -- Cargo.lock
 git diff --quiet && git diff --cached --quiet || {
     echo "land: commit or discard your changes first" >&2
     exit 1

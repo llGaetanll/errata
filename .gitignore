@@ -3,3 +3,4 @@
 /results
 /data
 /.agents
+.claude/settings.local.json
