@@ -1462,3 +1462,28 @@ are. Next candidates: compounds people carry from birth and keep (real
 men hold 16% of compound records, generated none), then retry; longer
 rural street names with apostrophes the 2016 extract drops; directional
 prefixes dropped between snapshots.
+
+## 2026-12-01: divorced single mothers revert to the maiden name (discarded)
+
+Real dev pairs by sex, surname change from the 2016 record to the current
+one: women 3.2% marry with the old surname now the middle, 0.7% revert
+(the new surname was the 2016 middle, CAROL ACTON DIXON -> CAROL DIXON),
+1.1% compound, 8.2% other; men 0.6% in all. Generated single heads never
+carry a married surname, so no one reverts. Tried population rates
+`formerly_married_rate` (an unpartnered female head has a birth surname
+and took the household surname 20 to 35 years after birth) and
+`reversion_rate` (yearly hazard after that marriage of returning to the
+birth surname), set in every profile. Dev realism seeds 7-12 baseline mean
+0.98560 (0.0/0.0, with the extra draws only, 0.98546); 0.5/0.02 0.98486;
+0.5/0.0 0.98520; 0.2/0.02 0.98532; 0.1/0.03 0.98538; 0.3/0.01 0.98554;
+0.2/0.0 0.98536. At 0.5/0.02 on seed 7 agreement/last_name 0.033 -> 0.020
+(different 861 -> 1121 vs 1511 real), but agreement/middle_name 0.010 ->
+0.020 (different 982 -> 1246 vs 1005): the new married women draw a maiden
+middle per registration and flip between it and the given middle, and
+surnames_at_shared_address all different rose 8026 -> 8289 (7047 real).
+Even with no reversion, the formerly married women alone cost realism, so
+the middle-name flips, not reversion, drive the loss. Next candidates: the
+sex problem first (generated men change surname 4.6% of pairs vs 0.6%
+real, with a maiden middle 374 times vs 9 real per 114000), then retry;
+compounds carried from birth; directional prefixes dropped between
+snapshots.
