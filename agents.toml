@@ -1,5 +1,5 @@
 resolver = "er"
-generator_enabled = false
+generator_enabled = true
 
 [duty]
 quality_size = 100000
