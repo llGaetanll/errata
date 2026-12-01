@@ -34,3 +34,15 @@ pairs shared a year. Alternating: dev realism 0.9127 -> 0.9219; street
 surnames_at_shared_address 0.122 -> 0.187, state 0.100 -> 0.172 (moves
 across states; real has none, only one-missing). Next candidates: moves
 should stay in state, phone agreement, birth decades before 1945.
+
+## 2026-12-01: moves stay in state (discarded)
+
+About 15% of US moves cross a state line (CPS); the generator sent 40% of
+moves to a random national city, so 17% of registry pairs disagreed on
+state while real NC pairs never do. Tried: of the 40% that leave the city,
+62.5% pick a city in the same state. Dev realism 0.9219 -> 0.9216. State
+gap 0.172 -> 0.074, but city 0.219 -> 0.263 and zip 0.105 -> 0.149: the
+gazetteer has 43 cities and most states have one or two, so staying in
+state mostly means staying in the same city and zip prefix. Real pairs
+differ on city 34% of the time. Next: a richer gazetteer (many towns per
+state, with distinct zip prefixes) first, then retry in-state moves.
