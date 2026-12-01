@@ -49,6 +49,12 @@ drawn as Jr 64%, III 14%, Sr 12%, II 8%, IV 2%, the shares in NC voter
 files, whether or not his father is in the data. A junior child in the
 household still copies the head's names and takes Jr.
 
+First names come from the SSA top 1000 per sex and birth decade. Those
+lists miss 4% to 30% of births, the most for girls born since 1970; a `*`
+row in `first_names.txt` carries that uncovered share, and a draw that
+lands on it takes a name uniformly from every first name of that sex in
+any decade, so rare names spread thin as in real records.
+
 Middle names are drawn from the first name table, except that a
 `filler_middle_rate` share (30%) come from `middle_names.txt`, the short
 names Americans favor as middle names (Ann, Marie, Lynn, Lee, Wayne, Ray)

@@ -31,8 +31,14 @@ awk -F, 'NR > 1 {
     if (decade < 1920) next
     sex = $4 == "girl" ? "F" : "M"
     weight[decade " " sex " " $2] += $3
+    covered[decade " " sex] += $3
+    if (!((decade " " sex " " $1) in seen)) {
+        seen[decade " " sex " " $1] = 1
+        years[decade " " sex] += 1
+    }
 } END {
     for (key in weight) printf "%s %d\n", key, weight[key] * 1000000 + 0.5
+    for (key in covered) printf "%s * %d\n", key, (years[key] - covered[key]) * 1000000 + 0.5
 }' "$raw/baby-names.csv" | sort -k1,1n -k2,2 -k4,4nr > "$here/data/first_names.txt"
 
 wc -l "$here/data/surnames.txt" "$here/data/first_names.txt"

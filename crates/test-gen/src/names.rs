@@ -1,4 +1,5 @@
 use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 use std::collections::HashMap;
 
 use rand::Rng;
@@ -7,10 +8,13 @@ use crate::sex::Sex;
 use crate::weighted::Weighted;
 use crate::weighted::lines;
 
+const RARE: &str = "*";
+
 type Table = (Vec<&'static str>, Vec<f64>);
 
 pub(crate) struct Names {
     first: BTreeMap<(Sex, u32), Weighted<&'static str>>,
+    rare: BTreeMap<Sex, Vec<&'static str>>,
     last: Weighted<&'static str>,
     middle: BTreeMap<Sex, Weighted<&'static str>>,
     nicknames: HashMap<&'static str, Vec<&'static str>>,
@@ -34,6 +38,13 @@ impl Names {
             let (names, weights) = first.entry((sex, decade)).or_default();
             names.push(name);
             weights.push(weight);
+        }
+
+        let mut rare: BTreeMap<Sex, BTreeSet<&'static str>> = BTreeMap::new();
+        for ((sex, _), (names, _)) in &first {
+            rare.entry(*sex)
+                .or_default()
+                .extend(names.iter().filter(|name| **name != RARE));
         }
 
         let (surnames, counts) = lines(include_str!("../data/surnames.txt"))
@@ -72,6 +83,10 @@ impl Names {
                 .into_iter()
                 .map(|(key, (names, weights))| (key, Weighted::new(names, weights)))
                 .collect(),
+            rare: rare
+                .into_iter()
+                .map(|(sex, names)| (sex, names.into_iter().collect()))
+                .collect(),
             last: Weighted::new(surnames, counts),
             middle: middle
                 .into_iter()
@@ -91,7 +106,13 @@ impl Names {
             .map(|(_, table)| table)
             .expect("first name tables cover both sexes");
 
-        table.sample(rng)
+        match *table.sample(rng) {
+            RARE => {
+                let pool = &self.rare[&sex];
+                pool[rng.random_range(0..pool.len())]
+            }
+            name => name,
+        }
     }
 
     pub(crate) fn middle(&self, sex: Sex, rng: &mut impl Rng) -> &'static str {

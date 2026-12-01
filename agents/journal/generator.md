@@ -243,3 +243,18 @@ kept 0.028/0.017, seed 8 0.9544 -> 0.9572, seed 9 0.9544 -> 0.9572. Not
 modeled: the year and age dependence of U. Next candidates: real voters
 are 53% female among known sex vs 50%, suffix missing rate, first name
 concentration.
+
+## 2026-12-01: rare first names
+
+Real dev first names fall outside the 1000 commonest 20% of the time
+(generated 10%), and 3.5% of real records carry a name seen once. Half of
+that real tail is in the SSA lists, half not (foreign names, inventive
+spellings). The SSA top 1000 per year leaves out 4% to 30% of births, most
+for girls born since 1970, and the generator dropped that mass. The build
+script now writes it as a `*` row per decade and sex, and a draw landing
+there takes a name uniformly from every first name of that sex. No new
+knob. concentration/first_name 0.104 -> 0.032 (rest 0.10 -> 0.18 vs 0.20).
+Dev realism seed 7 0.9565 -> 0.9591, seed 8 0.9572 -> 0.9591, seed 9
+0.9572 -> 0.9595. Next candidates: surname concentration (0.052, too few
+top-100 surnames: NC is heavier in Smith, Johnson, Williams), 53% female
+among known sex, suffix missing rate.
