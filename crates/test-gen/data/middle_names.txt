@@ -23,6 +23,13 @@ F Diane 1
 F Elaine 1
 F Carol 1
 F Lou 0.5
+F Rae 0.8
+F Joy 0.4
+F Lea 0.4
+F Lyn 0.4
+F May 0.3
+F Fay 0.2
+F Dee 0.15
 M Lee 8
 M Wayne 4
 M Ray 3.5

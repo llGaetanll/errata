@@ -2257,3 +2257,23 @@ couples who marry after moving in sharing an address under two surnames
 (the surnames_at_shared_address loss of earlier tries), short female
 fillers (RAE, JOY, LYN, MAE: 2-3 letter middles 9.2% of real women vs
 6.8%).
+
+## 2026-12-01: women's short Southern filler middles
+
+Real dev women carry a 2-3 letter middle name 9.2% of the time vs 6.8%
+generated. The gap is the three-letter fillers missing from the
+hand-written table: per 1000 real women RAE 2.8, JOY 1.9, LEA 1.4, LYN
+1.3, MAY 1.0, FAY 0.7, DEE 0.5 vs 0-0.6 generated (only via the first
+name table). Added them to `middle_names.txt` at weights matching those
+rates within the 30% filler share (Rae 0.8, Joy/Lea/Lyn 0.4, May 0.3,
+Fay 0.2, Dee 0.15), taking share from the longer fillers. Dev realism
+seeds 7-12 baseline 0.98929/0.98949/0.98935/0.98934/0.98944/0.98932
+(mean 0.98937); new 0.98915/0.98943/0.98949/0.98925/0.98984/0.98920
+(0.98939). Six-seed length/middle_name 0.0254 -> 0.0216,
+agreement/middle_name 0.0090 -> 0.0087, birth_decade 0.0590 -> 0.0575,
+agreement/phone 0.0238 -> 0.0259 (rng stream shift). Women's ANN (29.8
+vs 38.5 per 1000) and LEE (9.0 vs 12.9) remain short, and one-letter
+middles are still too common (13.5% vs 11.7%). Next candidates: Ann and
+Lee weight for women born before 1970; surname concentration (real NC
+regional names such as STRICKLAND, SINGLETARY, FUNDERBURK run 3x the
+national rate, which needs a regional source, not the dev records).

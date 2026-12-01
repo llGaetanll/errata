@@ -192,7 +192,8 @@ real given names and stay.
 Middle names are drawn from the first name table, except that a
 `filler_middle_rate` share (30%) come from `middle_names.txt`, the short
 names Americans favor as middle names (Ann, Marie, Lynn, Lee, Wayne, Ray)
-and rarely give as first names. Some people get two middle names (Ann
+and rarely give as first names, including the three-letter Southern
+fillers for women (Rae, Joy, Lyn, Fay, Dee). Some people get two middle names (Ann
 Marie, Robert Lawrence): `double_middle_rate` (1%) for women, a fifth of
 it for men, plus one percentage point for every 15 years of birth after
 1965, so about 3% of people born in the 1990s have two.
