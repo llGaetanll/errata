@@ -27,3 +27,17 @@ kind = "category"
 m = [0.95, 0.05]
 u = [0.015, 0.985]
 levels = { exact = "exact", close = "exact", same_year = "exact", different = "different" }
+
+[[datasets]]
+name = "wdc-products"
+domain = "products"
+split = "dev"
+dir = "data/real/dev/wdc-products"
+config = "configs/resolve/products.toml"
+
+[[datasets]]
+name = "wdc-products"
+domain = "products"
+split = "holdout"
+dir = "data/real/test/wdc-products"
+config = "configs/resolve/products.toml"
