@@ -2011,3 +2011,29 @@ are children who move with their parents' household, so any steep curve
 gets the overall move share wrong. Only mild curves stay at baseline.
 Next candidates: grown children leave to form their own households
 (fixes the 1990s excess and their mobility), then retry this.
+
+## 2026-12-01: first names follow North Carolina births (discarded)
+
+Real dev first names lean Southern: per 10000 records JAMES 174 vs 147
+generated, WILLIAM 132 vs 108, BOBBY 16 vs 7, JERRY 24 vs 15, WANDA 16
+vs 8, BRENDA 32 vs 22, while MICHAEL 140 vs 156, JOSEPH 63 vs 73,
+DANIEL 48 vs 59, PATRICK, NICHOLAS, KATHLEEN run high. ssa.gov blocks
+the SSA state files, but the Wayback Machine serves namesbystate.zip
+(web.archive.org/web/2019id_/https://www.ssa.gov/oact/babynames/state/
+namesbystate.zip, NC 1910-2018, names with 5+ births a year). Tried
+build-names.sh redistributing each decade and sex's national top-1000
+mass among the same names by NC birth counts, mixed with the national
+weights at a native share (the `*` row and rare pool unchanged). Dev
+realism seeds 7-12 baseline 0.9883/0.9885/0.9881/0.9882/0.9886/0.9883
+(mean 0.98833); native 0.6 0.9879/0.9880/0.9882/0.9877/0.9877/0.9881
+(0.98793); 0.3 0.9886/0.9890/0.9879/0.9877/0.9884/0.9887 (0.98838,
+noise). At 0.6 on seed 7 BOBBY and JAMES rose as intended, but
+length/first_name 0.017 -> 0.021 (7-9 letters 16405 -> 16296, 10+ 620
+-> 581, real 17133/746) and concentration/first_name 0.012 -> 0.019
+(top 1 819 -> 913, real 854): NC-born names are shorter and more
+concentrated, while the real length gap is long names. The voters'
+regional mix is real but the scored statistics do not reward it, and
+the long-name gap must come from elsewhere (inventive spellings,
+CHRISTOPHER 79 vs 71, ELIZABETH, MARGARET, JONATHAN). Next candidates:
+regional surnames from the same archive route (Census surnames have no
+state split; none found yet), the 1900s birth decade (37 vs 141 real).
