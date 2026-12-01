@@ -126,7 +126,19 @@ impl Generator {
             let mut partner = self.person(sex, year, birth_surname);
             if birth_surname != surname && self.rng.random_bool(population.shared_surname_rate) {
                 let married = self.rng.random_range((year + 20).min(end)..=end);
-                partner.surnames.change(married, surname);
+                let married_surname = if sex == Sex::Female
+                    && self.rng.random_bool(population.compound_surname_rate)
+                {
+                    let separator = if self.rng.random_bool(0.55) { '-' } else { ' ' };
+                    if self.rng.random_bool(0.65) {
+                        format!("{birth_surname}{separator}{surname}")
+                    } else {
+                        format!("{surname}{separator}{birth_surname}")
+                    }
+                } else {
+                    surname.to_string()
+                };
+                partner.surnames.change(married, married_surname);
             }
             members.push(partner);
         } else if self.rng.random_bool(population.roommate_rate) {
@@ -247,7 +259,7 @@ impl Generator {
             sex,
             dob: Date { year, month, day },
             death,
-            surnames: History::new(surname),
+            surnames: History::new(surname.to_string()),
             phones,
             email,
             uses_landline: self.rng.random_bool(population.landline_rate),
@@ -377,8 +389,10 @@ impl Generator {
                     }
                 }
                 Field::MiddleName => {
-                    let birth_surname = *person.surnames.first();
-                    if *person.surnames.at(year) != birth_surname
+                    let birth_surname = person.surnames.first();
+                    let surname = person.surnames.at(year);
+                    if surname != birth_surname
+                        && !surname.split(['-', ' ']).any(|part| part == birth_surname)
                         && self.rng.random_bool(source.maiden_middle)
                     {
                         match &person.middle_name {

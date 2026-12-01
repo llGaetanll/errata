@@ -682,3 +682,26 @@ NEARBY, SAME_STATE), and real in-state moves are more common, so retry
 after raising in-state moves (age-dependent move rate once grown children
 leave home). Next candidates: registry nicknames and middle-name-as-first,
 birth year missing (215 generated vs 5 real).
+
+## 2026-12-01: married women combine surnames
+
+Real dev records carry a compound surname (hyphen or space) 1.9% of the
+time, generated never; length/last_name 10+ was 5.1% real vs 3.0%. In
+real pairs 80% of compound holders are women, and 7.7% of women whose
+surname changed moved to a compound of the old and new name (birth
+surname first 2:1, hyphen 55%); of those only 1 in 575 also wrote the
+maiden name as middle, against 26% of plain changes. Added population
+`compound_surname_rate`: a female partner taking the head's surname
+combines it with her birth surname, and maiden_middle skips her. Applied
+to all partners first, half the compounds went to men (husbands of female
+heads take the wife's name) and 0.1 gave seeds 7-12 mean 0.9784, 0.15
+0.9782. Women only: 0.08 mean 0.9783, 0.2 0.9785, 0.12
+0.9783/0.9783/0.9788/0.9792/0.9791/0.9785 (mean 0.9787, baseline 0.9784).
+On seed 7 at 0.12 compounds are 0.75% of records (95% women),
+length/last_name 0.021 -> 0.012, agreement/middle_name 0.034 -> 0.025,
+but concentration/last_name 0.059 -> 0.067: generated surnames already
+put too many records in the rest bucket (26923 vs 23965 real), and
+compounds land there. Next candidates: surname concentration (too few
+records on top-1000 surnames), Hispanic double surnames from birth (the
+male compounds, about 16% of real), registry nicknames and
+middle-name-as-first.

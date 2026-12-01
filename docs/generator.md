@@ -71,6 +71,13 @@ age, with their own surname, who moves with the household. These stand for
 roommates and unmarried couples, who make a third of real shared addresses
 carry all different surnames.
 
+A female partner who takes the head's surname at marriage combines it
+with her birth surname 12% of the time (`compound_surname_rate`): birth
+surname first two times in three, joined by a hyphen 55% of the time and
+a space otherwise (FOGLEMAN-DIXON, BRUNER RIMMER). Such a woman never
+writes her birth surname as middle name, since it is already in her
+surname.
+
 Each child carries the surname of another parent 10% of the time
 (`other_parent_rate`): stepchildren, children of a single parent who
 carry the absent parent's name, and grandchildren. Such children in one
