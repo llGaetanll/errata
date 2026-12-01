@@ -58,16 +58,16 @@ impl Kind {
                         forms.extend(nicknames.forms(&variant));
                     }
                 }
-                let sounded = sounded(&name);
-                if sounded != name && !forms.iter().any(|form| *form == sounded) {
-                    forms.extend(nicknames.forms(&sounded));
+                let alike = sounded(&name);
+                if alike != name && !forms.iter().any(|form| *form == alike) {
+                    forms.extend(nicknames.forms(&alike));
                 }
                 Some(Value::Name {
                     forms,
-                    name: sounded.into(),
+                    name: sounded(&read).into(),
                 })
             }
-            Self::FamilyName => name(raw).map(|name| text(sounded(&name))),
+            Self::FamilyName => name(raw).map(|name| text(sounded(&name.replace("rn", "m")))),
             Self::MiddleName => name(raw).map(text),
             Self::Date => {
                 let readings = Date::readings(raw);

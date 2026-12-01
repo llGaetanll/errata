@@ -119,3 +119,16 @@ and clean 0.996 unchanged; precision unchanged; mean about 0.9623 to
 on the same machine 1822ms to 1920ms (lookalike pairs 7.40M to 7.64M).
 Landed. Untried next: OCR "rn"/"m" in family names (542 true pairs),
 transposed three-letter given names.
+
+## 2026-12-01: OCR "rn" as "m" in family names
+
+Hypothesis: the "rn"/"m" OCR misread that helped given names also hits
+family names ("bames"/"barnes", "hom"/"horn"), so family names are stored
+with "rn" read as "m" before the sound-alike spelling, and the given name's
+text for term frequency and swaps uses the same reading. F1 at 100000
+(gen-v103): noisy 0.920 to 0.921 (recall 0.855 to 0.856), lookalike 0.964
+unchanged (recall 0.948 to 0.949), mixed 0.971 and clean 0.996 unchanged;
+precision unchanged. At 1M lookalike 0.958 to 0.959. Worst 1M time on the
+same machine 1922ms to 1934-1959ms. Landed. Untried next: name-only pairs
+with exact first and last names sit at p 0.788 under the 0.8 threshold
+(1045 true, 113 false in noisy); transposed three-letter given names.
