@@ -916,3 +916,27 @@ who bring children born 1975-2005. The 1990s excess comes from children
 alone cannot fix it. Next candidates: fewer children per household or
 children born 22-38 after the head, with grown children leaving; surname
 spelling corrections between snapshots; surname concentration.
+
+## 2026-12-01: moves down the same street (discarded)
+
+Real dev pairs change street to a close value 444 times per 20000 vs 161
+generated. Most are moves to a nearby house on the same road (519 -> 533
+ROSS ST, 2579 -> 2615 FRESHWATER RD, 1.3% of real pairs vs 0.8%
+generated, all coincidental common names) and moves within one apartment
+complex (J1 -> A6, 0.1% vs 0.01%). Tried a SAME_STREET share of moves
+that keep street, city, and zip with a number 2-60 away, or another unit
+at the same number. Dev realism seeds 7/8/9: baseline 0.9812/0.9811/0.9815
+(mean 0.9813). Taken before the city choice: 0.02 0.9811/0.9810/0.9810;
+0.04 0.9807/0.9814/0.9810; 0.08 0.9802/0.9806/0.9804 (city exact 11241 ->
+11716 vs 11113 real, zip exact 9707 -> 10402 vs 9898). Inside the
+same-city branch: 0.1 0.9811/0.9812/0.9810; 0.15 0.9803/0.9808/0.9813;
+0.2 0.9801/0.9807/0.9810 (zip exact 10110). Same, with the zip-keep rate
+of other same-city moves lowered so 40% of them still keep the zip: 0.1
+0.9812/0.9816/0.9817; 0.15 0.9813/0.9812/0.9811; 0.25
+0.9807/0.9805/0.9808. Seeds 10/11/12 at 0.1 0.9807/0.9805/0.9812 vs
+baseline 0.9812/0.9809/0.9809: noise. At 0.1 on seed 7 street close
+161 -> 393 but agreement/street 0.021 -> 0.025, since exact street pairs
+are already too many (8064 vs 7556 real): too few voters move between
+snapshots, and the close gain alone is too small to show. Next
+candidates: more moves between 2016 and today (street exact 40% vs 38%
+real); surname spelling corrections; surname concentration.
