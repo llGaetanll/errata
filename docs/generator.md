@@ -231,7 +231,7 @@ the current file with `#`.
 
 A household not in a unit also moves each year at `street_move_rate` to
 another house on its own road: same street, city, and zip, a house number
-1 to 600 away on a log scale, and a new landline. Real registry pairs
+1 to 600 away on a log scale, keeping its landline. Real registry pairs
 change only the house number 1.2% of the time, mostly by under 50.
 
 A street in a city carries a directional at the population
@@ -244,4 +244,6 @@ registry uses 0.045, the share of real same-address pairs whose
 directional differs.
 
 People who use the household landline report its number, which changes
-whenever the household moves.
+only when the household moves to another city: local number portability
+keeps a landline number within its area. Real registry movers with a
+phone in both snapshots keep it about 39% of the time at every age.

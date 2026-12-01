@@ -2212,3 +2212,24 @@ too few people living alone, and typos were hiding it. Next candidates:
 more one-person households (real singles at an address, widowed and
 never-married adults) without typos, then retry this; surname
 concentration; agreement/last_name (different 890 vs 1511 real).
+
+## 2026-12-01: landlines keep their number on a move within the city
+
+Real dev pairs at a different street with a phone in both snapshots keep
+the same number 36-40% of the time in every birth decade (1930s through
+1990s); generated kept it 30-35%, since a household landline (15% of
+people) got a new number on every move, even down the same street. Local
+number portability keeps a landline number within its area, so a
+household's landline now changes only when it moves to another city (the
+phone draw is still made, so the rng stream is unchanged). Dev realism
+seeds 7-12 baseline 0.98929/0.98939/0.98901/0.98961/0.98930/0.98940
+(mean 0.98933); new 0.98929/0.98949/0.98935/0.98934/0.98944/0.98932
+(0.98937), within noise. On seed 7 movers keep 35-40% by decade (real
+36-40%) and agreement/phone exact 3156 -> 3266 (3477 real), but
+different fell 2155 -> 2043 (2392 real), so the six-seed agreement/phone
+distance stayed 0.0235 -> 0.0238: the remaining phone gap is presence
+(both present 26% of generated pairs vs 29.3% real; both missing 9307 vs
+8902), not change. Next candidates: phone presence (tried once as
+persistence across re-registrations); surname change by sex (generated
+men change 3-10% of pairs, real under 1%; tried three times, losses in
+surnames_at_shared_address and middle names); birth_decade 1990s excess.

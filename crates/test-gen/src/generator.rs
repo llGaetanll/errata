@@ -223,8 +223,11 @@ impl Generator {
                     population.directional_rate,
                     &mut self.rng,
                 );
+                let phone = self.phone();
+                if address.city != addresses.latest().city {
+                    landlines.change(year, phone);
+                }
                 addresses.change(year, address);
-                landlines.change(year, self.phone());
             } else if addresses.latest().unit.is_none()
                 && self.rng.random_bool(population.street_move_rate)
             {
@@ -232,7 +235,7 @@ impl Generator {
                     .gazetteer
                     .down_the_street(addresses.latest(), &mut self.rng);
                 addresses.change(year, address);
-                landlines.change(year, self.phone());
+                self.phone();
             }
         }
 
