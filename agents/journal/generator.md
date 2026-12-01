@@ -569,3 +569,26 @@ already match only because current records are overrepresented. Real
 candidates: registration lag for young adults in the first snapshot with
 the 2016 age cutoff, then retry departures without duplicates and the
 head age, registry nicknames and middle-name-as-first.
+
+## 2026-12-01: young adults register late for the first snapshot (discarded)
+
+Real dev 2016 records thin out for young adults. Relative to the 1980s
+level (about 4400 a year), the 2016 counts by derived birth year are 0.83
+for 1991, 0.76 for 1994, 0.59 for 1995, 0.49 for 1996, 0.25 for 1997,
+and zero after. Current records stay flat through 2003 and only fall to
+0.58 by 2008, which matches near-complete registration since automatic
+DMV registration. Generated 2016 records stay flat through 1999. Tried a
+snapshot source `registration_lag`: a geometric delay in years after
+min_age, drawn once per person and source, so a person is in the first
+snapshot only once registered (the current snapshot was unchanged). Dev
+realism seed 7/8/9: baseline 0.9787/0.9776/0.9775 (mean 0.9779); 0.5
+0.9772/0.9781/0.9777 (0.9777); 0.6 0.9768/0.9769/0.9780; 0.7
+0.9772/0.9778/0.9774 (0.9775); 0.8 0.9778/0.9770/0.9779 (0.9776). At
+0.7 on seed 7, birth_decade went 0.060 -> 0.052 (1990s 16.0% -> 15.0% vs
+11.5% real). The agreement stats got worse: street 0.046 -> 0.057 (exact
+42.4% -> 43.5% vs 37.8%), city 0.034 -> 0.046, and phone 0.036 -> 0.041.
+Taking young movers out of pairs leaves pairs of older people, who rarely
+move. Generated moves do not depend on age (street different 56.8% vs 60%
+real), so retry the lag after making moves age-dependent (young adults
+move most). Next candidates: age-dependent move rate, then registration
+lag, then registry nicknames and middle-name-as-first.
