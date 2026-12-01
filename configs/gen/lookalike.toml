@@ -11,6 +11,7 @@ roommate_rate = 0.4
 children_mean = 2.5
 twin_rate = 0.15
 junior_rate = 0.3
+suffix_rate = 0.12
 landline_rate = 0.6
 move_rate = 0.05
 phone_change_rate = 0.03

@@ -212,3 +212,17 @@ birth_decade 0.193 -> 0.113. surnames_at_shared_address returned at 0.085
 2000s 10% vs 5.7%, nothing before 1920 vs 2% real. Next candidates: first
 name concentration (0.104), age-linked removal (real removals skew old and
 young), too many 5+ resident addresses.
+
+## 2026-12-01: generational suffixes
+
+Real dev records carry a suffix 5.3% of the time (generated 0.5%), almost
+all men: about 11% of male records, JR 64%, III 14%, SR 13%, II 7%, IV 2%,
+fairly flat across birth decades. Only in-household juniors and half their
+fathers got one. Added a population `suffix_rate`: any man gets a suffix
+from that table. Dev realism by rate, seeds 7/8 (baseline 0.9519/0.9507):
+0.10 0.9537/0.9540, 0.13 0.9542/0.9542, 0.16 0.9535/0.9539; kept 0.12
+(11% of records after registry loss), 0.9537/0.9544, seed 9 0.9515 ->
+0.9544. agreement/suffix 0.055 -> 0.019, missing/suffix 0.048 -> 0.007.
+Pairs with a suffix have one missing 45% vs 18% real: the registry's 0.3
+suffix missing rate implies about 0.1. Next candidates: that rate, sex "U"
+(4.4% of real records, never generated), first name concentration.

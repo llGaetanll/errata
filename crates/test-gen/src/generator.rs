@@ -34,6 +34,14 @@ const EMAIL_DOMAINS: [(&str, f64); 6] = [
     ("aol.com", 5.0),
 ];
 
+const SUFFIXES: [(&str, f64); 5] = [
+    ("Jr", 64.0),
+    ("III", 14.0),
+    ("Sr", 12.0),
+    ("II", 8.0),
+    ("IV", 2.0),
+];
+
 pub struct Generator {
     config: GenConfig,
     rng: ChaCha8Rng,
@@ -41,6 +49,7 @@ pub struct Generator {
     gazetteer: Gazetteer,
     sources: WeightedIndex<f64>,
     domains: WeightedIndex<f64>,
+    suffixes: WeightedIndex<f64>,
 }
 
 impl Generator {
@@ -56,6 +65,8 @@ impl Generator {
             sources,
             domains: WeightedIndex::new(EMAIL_DOMAINS.map(|(_, weight)| weight))
                 .expect("domain weights are positive"),
+            suffixes: WeightedIndex::new(SUFFIXES.map(|(_, weight)| weight))
+                .expect("suffix weights are positive"),
         }
     }
 
@@ -204,10 +215,13 @@ impl Generator {
             self.rng.random_bool(hazard.min(1.0))
         });
 
+        let suffix = (sex == Sex::Male && self.rng.random_bool(population.suffix_rate))
+            .then(|| SUFFIXES[self.suffixes.sample(&mut self.rng)].0);
+
         Person {
             first_name,
             middle_name,
-            suffix: None,
+            suffix,
             sex,
             dob: Date { year, month, day },
             death,

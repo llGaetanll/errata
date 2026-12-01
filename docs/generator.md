@@ -40,6 +40,11 @@ age, with their own surname, who moves with the household. These stand for
 roommates and unmarried couples, who make a third of real shared addresses
 carry all different surnames.
 
+Any man carries a generational suffix 12% of the time (`suffix_rate`),
+drawn as Jr 64%, III 14%, Sr 12%, II 8%, IV 2%, the shares in NC voter
+files, whether or not his father is in the data. A junior child in the
+household still copies the head's names and takes Jr.
+
 Middle names are drawn from the first name table, except that a
 `filler_middle_rate` share (30%) come from `middle_names.txt`, the short
 names Americans favor as middle names (Ann, Marie, Lynn, Lee, Wayne, Ray)
