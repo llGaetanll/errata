@@ -15,74 +15,55 @@ pub struct Comparison {
 
 impl Comparison {
     pub fn new(a: &NormalizedRecord, b: &NormalizedRecord) -> Self {
-        let mut levels = [None; FIELD_COUNT];
-        let mut set = |field: Field, level: Option<u8>| levels[field.index()] = level;
-
-        let mut first = first_name(a, b);
-        let mut last = both(&a.last_name, &b.last_name, |x, y| fuzzy(x, y, 0, 1, 2));
-        if first != Some(0) && last != Some(0) && swapped(a, b) {
-            first = Some(0);
-            last = Some(0);
+        Self {
+            levels: Field::ALL.map(|field| level(field, a, b)),
         }
-        set(Field::FirstName, first);
-        set(Field::LastName, last);
-        set(
-            Field::MiddleName,
-            both(&a.middle_name, &b.middle_name, |x, y| {
-                if x == y {
-                    0
-                } else if (x.len() == 1 || y.len() == 1) && x[..1] == y[..1] {
-                    1
-                } else {
-                    2
-                }
-            }),
-        );
-        set(
-            Field::Suffix,
-            both(&a.suffix, &b.suffix, |x, y| u8::from(x != y)),
-        );
-        set(Field::Sex, both(&a.sex, &b.sex, |x, y| u8::from(x != y)));
-        set(Field::Dob, dob(&a.dob, &b.dob));
-        set(
-            Field::Phone,
-            both(&a.phone, &b.phone, |x, y| match osa_distance(x, y) {
-                0 => 0,
-                1 => 1,
-                _ => 2,
-            }),
-        );
-        set(
-            Field::Email,
-            both(&a.email, &b.email, |x, y| {
-                if x == y {
-                    0
-                } else if x.split('@').next() == y.split('@').next() {
-                    1
-                } else {
-                    2
-                }
-            }),
-        );
-        set(
-            Field::Street,
-            both(&a.street, &b.street, |x, y| fuzzy(x, y, 0, 1, 2)),
-        );
-        set(Field::City, both(&a.city, &b.city, |x, y| u8::from(x != y)));
-        set(
-            Field::Zip,
-            both(&a.zip, &b.zip, |x, y| {
-                if x == y {
-                    0
-                } else if x.len() >= 3 && y.len() >= 3 && x[..3] == y[..3] {
-                    1
-                } else {
-                    2
-                }
-            }),
-        );
+    }
+}
 
-        Self { levels }
+pub fn level(field: Field, a: &NormalizedRecord, b: &NormalizedRecord) -> Option<u8> {
+    match field {
+        Field::FirstName if swapped(a, b) => Some(0),
+        Field::FirstName => first_name(a, b),
+        Field::LastName if swapped(a, b) => Some(0),
+        Field::LastName => both(&a.last_name, &b.last_name, |x, y| fuzzy(x, y, 0, 1, 2)),
+        Field::MiddleName => both(&a.middle_name, &b.middle_name, |x, y| {
+            if x == y {
+                0
+            } else if (x.len() == 1 || y.len() == 1) && x[..1] == y[..1] {
+                1
+            } else {
+                2
+            }
+        }),
+        Field::Suffix => both(&a.suffix, &b.suffix, |x, y| u8::from(x != y)),
+        Field::Sex => both(&a.sex, &b.sex, |x, y| u8::from(x != y)),
+        Field::Dob => dob(&a.dob, &b.dob),
+        Field::Phone => both(&a.phone, &b.phone, |x, y| match osa_distance(x, y) {
+            0 => 0,
+            1 => 1,
+            _ => 2,
+        }),
+        Field::Email => both(&a.email, &b.email, |x, y| {
+            if x == y {
+                0
+            } else if x.split('@').next() == y.split('@').next() {
+                1
+            } else {
+                2
+            }
+        }),
+        Field::Street => both(&a.street, &b.street, |x, y| fuzzy(x, y, 0, 1, 2)),
+        Field::City => both(&a.city, &b.city, |x, y| u8::from(x != y)),
+        Field::Zip => both(&a.zip, &b.zip, |x, y| {
+            if x == y {
+                0
+            } else if x.len() >= 3 && y.len() >= 3 && x[..3] == y[..3] {
+                1
+            } else {
+                2
+            }
+        }),
     }
 }
 
@@ -121,7 +102,8 @@ fn first_name(a: &NormalizedRecord, b: &NormalizedRecord) -> Option<u8> {
 }
 
 fn swapped(a: &NormalizedRecord, b: &NormalizedRecord) -> bool {
-    a.first_name.is_some()
+    a.first_name != a.last_name
+        && a.first_name.is_some()
         && a.last_name.is_some()
         && a.first_name == b.last_name
         && a.last_name == b.first_name

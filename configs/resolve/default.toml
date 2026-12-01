@@ -2,6 +2,15 @@ threshold = 0.8
 matches_per_record = 1.0
 max_block_size = 100
 
+[estimate]
+u_samples = 200000
+iterations = 0
+initial_prior = 0.3
+
+[identity]
+agree = { first_name = "initial", dob = "close", email = "exact" }
+conflict = { first_name = "initial", dob = "close" }
+
 [fields]
 first_name = { m = [0.80, 0.08, 0.06, 0.06], u = [0.02, 0.01, 0.05, 0.92] }
 middle_name = { m = [0.80, 0.15, 0.05], u = [0.02, 0.06, 0.92] }

@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use anyhow::Result;
 use api_common::EntityId;
 use api_common::Partition;
@@ -7,36 +9,56 @@ use api_common::Resolver;
 
 use crate::Comparison;
 use crate::ErConfig;
+use crate::IdentityRule;
+use crate::Model;
+use crate::NormalizedRecord;
 use crate::Normalizer;
-use crate::Scorer;
 use crate::blocking::candidate_pairs;
-use crate::union_find::UnionFind;
+use crate::clusters::Clusters;
+use crate::estimation::estimate_m;
+use crate::estimation::estimate_u;
 
 pub struct Er {
     config: ErConfig,
     normalizer: Normalizer,
-    scorer: Scorer,
+    identity: IdentityRule,
 }
 
 impl Er {
-    pub fn new(config: ErConfig) -> Self {
-        Self {
-            scorer: Scorer::new(&config),
+    pub fn new(config: ErConfig) -> Result<Self> {
+        Ok(Self {
             normalizer: Normalizer::new(),
+            identity: IdentityRule::new(&config.identity)?,
             config,
-        }
+        })
     }
 
     pub fn from_toml(text: &str) -> Result<Self> {
-        Ok(Self::new(ErConfig::parse(text)?))
+        Self::new(ErConfig::parse(text)?)
     }
 
-    fn cutoff(&self, records: usize) -> f64 {
-        let prior =
-            (self.config.matches_per_record / records.saturating_sub(1).max(1) as f64).min(0.5);
-        let threshold = self.config.threshold;
+    pub fn normalize(&self, records: &[Record]) -> Vec<NormalizedRecord> {
+        records
+            .iter()
+            .map(|record| self.normalizer.normalize(record))
+            .collect()
+    }
 
-        (threshold / (1.0 - threshold)).log2() - (prior / (1.0 - prior)).log2()
+    pub fn candidate_pairs(&self, records: &[NormalizedRecord]) -> Vec<(u32, u32)> {
+        candidate_pairs(records, self.config.max_block_size)
+    }
+
+    pub fn model(&self, records: &[NormalizedRecord], patterns: &[(Comparison, u64)]) -> Model {
+        let mut model = Model::from_config(&self.config, records.len());
+        if let Some(estimate) = &self.config.estimate {
+            model.u = estimate_u(records, estimate.u_samples);
+            if estimate.iterations > 0 {
+                model.prior = estimate.initial_prior;
+                estimate_m(&mut model, patterns, estimate.iterations);
+            }
+        }
+
+        model
     }
 }
 
@@ -46,27 +68,52 @@ impl Resolver for Er {
     }
 
     fn resolve(&self, records: &[Record]) -> Resolution {
-        let normalized: Vec<_> = records
-            .iter()
-            .map(|record| self.normalizer.normalize(record))
-            .collect();
+        let normalized = self.normalize(records);
         let pairs = candidate_pairs(&normalized, self.config.max_block_size);
-        let cutoff = self.cutoff(records.len());
 
-        let mut clusters = UnionFind::new(normalized.len());
-        for &(a, b) in &pairs {
-            let (a, b) = (a as usize, b as usize);
-            let comparison = Comparison::new(&normalized[a], &normalized[b]);
-            if self.scorer.score(&comparison) >= cutoff {
-                clusters.union(a, b);
-            }
+        let mut ids: HashMap<Comparison, u32> = HashMap::new();
+        let mut patterns: Vec<(Comparison, u64)> = Vec::new();
+        let pair_patterns: Vec<u32> = pairs
+            .iter()
+            .map(|&(a, b)| {
+                let comparison = Comparison::new(&normalized[a as usize], &normalized[b as usize]);
+                let id = *ids.entry(comparison).or_insert_with(|| {
+                    patterns.push((comparison, 0));
+                    (patterns.len() - 1) as u32
+                });
+                patterns[id as usize].1 += 1;
+                id
+            })
+            .collect();
+
+        let model = self.model(&normalized, &patterns);
+        let probabilities: Vec<Option<f64>> = patterns
+            .iter()
+            .map(|(comparison, _)| {
+                let probability = model.probability(comparison);
+                (probability >= self.config.threshold && self.identity.agrees(comparison))
+                    .then_some(probability)
+            })
+            .collect();
+        let mut matches: Vec<(f64, u32, u32)> = pairs
+            .iter()
+            .zip(&pair_patterns)
+            .filter_map(|(&(a, b), &pattern)| Some((probabilities[pattern as usize]?, a, b)))
+            .collect();
+        matches.sort_by(|x, y| y.0.total_cmp(&x.0));
+
+        let mut clusters = Clusters::new(normalized.len());
+        for (_, a, b) in matches {
+            clusters.merge_unless_conflict(a, b, &normalized, &self.identity);
         }
 
         Resolution {
             partition: records
                 .iter()
                 .enumerate()
-                .map(|(index, record)| (record.id, EntityId(clusters.find(index) as u64)))
+                .map(|(index, record)| {
+                    (record.id, EntityId(u64::from(clusters.find(index as u32))))
+                })
                 .collect::<Partition>(),
             candidate_pairs: Some(pairs.len() as u64),
         }

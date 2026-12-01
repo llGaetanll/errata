@@ -5,8 +5,10 @@ use anyhow::Result;
 use anyhow::ensure;
 use serde::Deserialize;
 
+use crate::EstimateConfig;
 use crate::Field;
 use crate::FieldConfig;
+use crate::IdentityConfig;
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -14,6 +16,8 @@ pub struct ErConfig {
     pub threshold: f64,
     pub matches_per_record: f64,
     pub max_block_size: usize,
+    pub estimate: Option<EstimateConfig>,
+    pub identity: IdentityConfig,
     pub fields: BTreeMap<Field, FieldConfig>,
 }
 
@@ -38,6 +42,12 @@ impl ErConfig {
             self.max_block_size >= 2,
             "max_block_size must be at least 2"
         );
+        if let Some(estimate) = &self.estimate {
+            ensure!(
+                0.0 < estimate.initial_prior && estimate.initial_prior < 1.0,
+                "estimate.initial_prior must be within 0..1"
+            );
+        }
         for field in Field::ALL {
             let config = self
                 .fields
