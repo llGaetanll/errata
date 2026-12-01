@@ -145,3 +145,20 @@ removed records rose to 20%. Dev realism seed 7 0.9359 -> 0.9120 (removed
 gazetteer with many towns per state and mostly in-state moves first; then
 retry. Pairs with both records in 2025 also give 2% "both missing" when
 both are removed, which real snapshot pairs never show.
+
+## 2026-12-01: local moves over a richer gazetteer
+
+Real NC pairs change city 34% of the time and never change state; zip
+prefixes agree but zips differ 17%. Generated pairs changed city only 18%
+and state 17%: the 43-city table had one to four cities per state, and 40%
+of moves went to a random city nationwide. Replaced it with about 300
+cities and towns, 5 to 60 per state, with populations and zip prefixes.
+A move stays in the city 40%, else goes to another town (excluding the
+current one) sharing the zip prefix 50%, else in the same state 80%, else
+anywhere. Without excluding the current city, city changes fell to 14%
+(0.9376). Dev realism seed 7 0.9359 -> 0.9446, seed 8 0.9372 -> 0.9441,
+seed 9 0.9365 -> 0.9444; agreement/state off the top list, agreement/zip
+off it, agreement/city 0.207 -> 0.125 (different 26% vs 34% real). Staying
+in the city 30%: 0.9440/0.9449/0.9450, mixed, kept 0.4. Interstate moves
+are now 6% of moves and give 3.4% "close" state pairs; retry removing
+out-of-state movers from the registry next.

@@ -1,43 +1,314 @@
-Houston,TX,770
-Los Angeles,CA,900
-Chicago,IL,606
-Phoenix,AZ,850
-Philadelphia,PA,191
-San Antonio,TX,782
-San Diego,CA,921
-Dallas,TX,752
-Austin,TX,787
-Jacksonville,FL,322
-Columbus,OH,432
-Charlotte,NC,282
-Indianapolis,IN,462
-Seattle,WA,981
-Denver,CO,802
-Nashville,TN,372
-Portland,OR,972
-Las Vegas,NV,891
-Memphis,TN,381
-Louisville,KY,402
-Baltimore,MD,212
-Milwaukee,WI,532
-Albuquerque,NM,871
-Tucson,AZ,857
-Fresno,CA,937
-Sacramento,CA,958
-Atlanta,GA,303
-Omaha,NE,681
-Raleigh,NC,276
-Miami,FL,331
-Tulsa,OK,741
-Cleveland,OH,441
-Wichita,KS,672
-Tampa,FL,336
-Pittsburgh,PA,152
-Cincinnati,OH,452
-Boise,ID,837
-Madison,WI,537
-Spokane,WA,992
-Springfield,IL,627
-Springfield,MO,658
-Columbia,SC,292
-Columbia,MO,652
+Charlotte,NC,282,880
+Matthews,NC,281,30
+Mint Hill,NC,282,26
+Huntersville,NC,280,60
+Cornelius,NC,280,32
+Concord,NC,280,105
+Kannapolis,NC,280,53
+Gastonia,NC,280,80
+Monroe,NC,281,35
+Indian Trail,NC,280,40
+Mooresville,NC,281,50
+Salisbury,NC,281,35
+Shelby,NC,281,20
+Raleigh,NC,276,470
+Cary,NC,275,175
+Apex,NC,275,60
+Wake Forest,NC,275,47
+Garner,NC,275,32
+Holly Springs,NC,275,41
+Fuquay Varina,NC,275,34
+Knightdale,NC,275,19
+Clayton,NC,275,26
+Smithfield,NC,275,11
+Chapel Hill,NC,275,61
+Durham,NC,277,280
+Hillsborough,NC,272,9
+Greensboro,NC,274,300
+High Point,NC,272,115
+Burlington,NC,272,57
+Graham,NC,272,17
+Mebane,NC,273,17
+Asheboro,NC,272,27
+Reidsville,NC,273,14
+Winston Salem,NC,271,250
+Kernersville,NC,272,26
+Clemmons,NC,270,21
+Lexington,NC,272,19
+Thomasville,NC,273,27
+Mount Airy,NC,270,10
+Fayetteville,NC,283,210
+Spring Lake,NC,283,12
+Hope Mills,NC,283,17
+Lumberton,NC,283,19
+Sanford,NC,273,30
+Wilmington,NC,284,120
+Leland,NC,284,24
+Jacksonville,NC,285,72
+New Bern,NC,285,31
+Kinston,NC,285,19
+Goldsboro,NC,275,33
+Greenville,NC,278,90
+Rocky Mount,NC,278,54
+Wilson,NC,278,47
+Elizabeth City,NC,279,18
+Asheville,NC,288,95
+Hendersonville,NC,287,15
+Waynesville,NC,287,10
+Hickory,NC,286,43
+Morganton,NC,286,17
+Lenoir,NC,286,18
+Boone,NC,286,19
+Statesville,NC,286,28
+Houston,TX,770,2300
+Pasadena,TX,775,150
+Katy,TX,774,22
+Sugar Land,TX,774,110
+Pearland,TX,775,125
+Conroe,TX,773,95
+League City,TX,775,115
+Dallas,TX,752,1300
+Plano,TX,750,285
+Irving,TX,750,255
+Garland,TX,750,245
+Mesquite,TX,751,150
+Fort Worth,TX,761,950
+Arlington,TX,760,395
+Denton,TX,762,150
+San Antonio,TX,782,1450
+New Braunfels,TX,781,100
+Austin,TX,787,960
+Round Rock,TX,786,125
+Georgetown,TX,786,80
+El Paso,TX,799,680
+Corpus Christi,TX,784,320
+Lubbock,TX,794,260
+Los Angeles,CA,900,3850
+Long Beach,CA,908,460
+Glendale,CA,912,195
+Pasadena,CA,911,135
+Torrance,CA,905,145
+Santa Ana,CA,927,310
+Anaheim,CA,928,345
+Irvine,CA,926,310
+Riverside,CA,925,315
+San Bernardino,CA,924,220
+San Diego,CA,921,1380
+Chula Vista,CA,919,275
+Oceanside,CA,920,175
+San Jose,CA,951,970
+Oakland,CA,946,435
+Fremont,CA,945,230
+Sacramento,CA,958,525
+Elk Grove,CA,957,175
+Fresno,CA,937,545
+Bakersfield,CA,933,405
+Jacksonville,FL,322,950
+Orange Park,FL,320,10
+Miami,FL,331,450
+Hialeah,FL,330,225
+Fort Lauderdale,FL,333,180
+Hollywood,FL,330,155
+Pembroke Pines,FL,330,170
+West Palm Beach,FL,334,120
+Boca Raton,FL,334,100
+Tampa,FL,336,400
+St Petersburg,FL,337,260
+Clearwater,FL,337,115
+Brandon,FL,335,115
+Orlando,FL,328,310
+Kissimmee,FL,347,80
+Sanford,FL,327,62
+Tallahassee,FL,323,200
+Gainesville,FL,326,145
+New York,NY,100,1600
+Brooklyn,NY,112,2600
+Bronx,NY,104,1450
+Staten Island,NY,103,495
+Yonkers,NY,107,210
+New Rochelle,NY,108,80
+Hempstead,NY,115,55
+Buffalo,NY,142,275
+Rochester,NY,146,210
+Syracuse,NY,132,145
+Albany,NY,122,100
+Schenectady,NY,123,68
+Philadelphia,PA,191,1580
+Norristown,PA,194,35
+Chester,PA,190,33
+Pittsburgh,PA,152,300
+McKeesport,PA,151,18
+Allentown,PA,181,125
+Bethlehem,PA,180,77
+Reading,PA,196,95
+Lancaster,PA,176,58
+Harrisburg,PA,171,50
+Erie,PA,165,95
+Scranton,PA,185,76
+Columbus,OH,432,905
+Westerville,OH,430,39
+Dublin,OH,430,49
+Cleveland,OH,441,370
+Parma,OH,441,80
+Lakewood,OH,441,50
+Cincinnati,OH,452,310
+Hamilton,OH,450,63
+Toledo,OH,436,270
+Akron,OH,443,190
+Dayton,OH,454,137
+Atlanta,GA,303,500
+Marietta,GA,300,62
+Roswell,GA,300,92
+Sandy Springs,GA,303,108
+Decatur,GA,300,25
+Lawrenceville,GA,300,30
+Savannah,GA,314,147
+Augusta,GA,309,200
+Columbus,GA,319,205
+Macon,GA,312,155
+Athens,GA,306,127
+Chicago,IL,606,2700
+Evanston,IL,602,75
+Naperville,IL,605,150
+Aurora,IL,605,180
+Joliet,IL,604,150
+Elgin,IL,601,115
+Schaumburg,IL,601,78
+Rockford,IL,611,148
+Peoria,IL,616,113
+Springfield,IL,627,114
+Champaign,IL,618,88
+Virginia Beach,VA,234,455
+Norfolk,VA,235,238
+Chesapeake,VA,233,250
+Newport News,VA,236,186
+Hampton,VA,236,137
+Richmond,VA,232,226
+Henrico,VA,232,30
+Arlington,VA,222,235
+Alexandria,VA,223,155
+Fairfax,VA,220,24
+Roanoke,VA,240,100
+Lynchburg,VA,245,80
+Nashville,TN,372,690
+Franklin,TN,370,83
+Murfreesboro,TN,371,153
+Memphis,TN,381,630
+Germantown,TN,381,41
+Knoxville,TN,379,190
+Chattanooga,TN,374,180
+Clarksville,TN,370,165
+Columbia,SC,292,136
+Lexington,SC,290,23
+Charleston,SC,294,150
+North Charleston,SC,294,115
+Summerville,SC,294,50
+Greenville,SC,296,70
+Spartanburg,SC,293,38
+Rock Hill,SC,297,75
+Myrtle Beach,SC,295,35
+Seattle,WA,981,740
+Bellevue,WA,980,150
+Kent,WA,980,135
+Renton,WA,980,105
+Everett,WA,982,110
+Tacoma,WA,984,220
+Vancouver,WA,986,190
+Spokane,WA,992,230
+Phoenix,AZ,850,1600
+Mesa,AZ,852,505
+Chandler,AZ,852,275
+Scottsdale,AZ,852,240
+Glendale,AZ,853,250
+Tempe,AZ,852,185
+Gilbert,AZ,852,265
+Tucson,AZ,857,545
+Detroit,MI,482,640
+Dearborn,MI,481,110
+Livonia,MI,481,95
+Warren,MI,480,140
+Sterling Heights,MI,483,135
+Ann Arbor,MI,481,123
+Grand Rapids,MI,495,198
+Lansing,MI,489,112
+Flint,MI,485,82
+Kalamazoo,MI,490,74
+Denver,CO,802,715
+Aurora,CO,800,385
+Lakewood,CO,802,155
+Westminster,CO,800,115
+Colorado Springs,CO,809,480
+Fort Collins,CO,805,170
+Indianapolis,IN,462,880
+Carmel,IN,460,100
+Fishers,IN,460,98
+Fort Wayne,IN,468,265
+Evansville,IN,477,117
+South Bend,IN,466,103
+Baltimore,MD,212,585
+Towson,MD,212,56
+Columbia,MD,210,105
+Silver Spring,MD,209,80
+Rockville,MD,208,68
+Frederick,MD,217,78
+Boston,MA,021,675
+Cambridge,MA,021,118
+Quincy,MA,021,100
+Worcester,MA,016,205
+Springfield,MA,011,155
+Lowell,MA,018,115
+Milwaukee,WI,532,575
+Waukesha,WI,531,71
+Madison,WI,537,270
+Green Bay,WI,543,107
+Minneapolis,MN,554,430
+St Paul,MN,551,310
+Bloomington,MN,554,90
+Rochester,MN,559,121
+Louisville,KY,402,620
+Lexington,KY,405,320
+Bowling Green,KY,421,72
+Las Vegas,NV,891,640
+Henderson,NV,890,320
+Reno,NV,895,265
+Portland,OR,972,650
+Beaverton,OR,970,98
+Salem,OR,973,175
+Eugene,OR,974,175
+Kansas City,MO,641,510
+Independence,MO,640,123
+St Louis,MO,631,300
+Springfield,MO,658,170
+Columbia,MO,652,127
+Oklahoma City,OK,731,680
+Norman,OK,730,128
+Tulsa,OK,741,410
+New Orleans,LA,701,385
+Metairie,LA,700,140
+Baton Rouge,LA,708,225
+Shreveport,LA,711,185
+Birmingham,AL,352,200
+Hoover,AL,352,92
+Huntsville,AL,358,215
+Mobile,AL,366,187
+Montgomery,AL,361,200
+Albuquerque,NM,871,565
+Rio Rancho,NM,871,105
+Las Cruces,NM,880,112
+Omaha,NE,681,485
+Lincoln,NE,685,290
+Wichita,KS,672,395
+Overland Park,KS,662,195
+Salt Lake City,UT,841,200
+West Valley City,UT,841,140
+Provo,UT,846,115
+Boise,ID,837,235
+Nampa,ID,836,100
+Newark,NJ,071,305
+Jersey City,NJ,073,290
+Paterson,NJ,075,155
+Elizabeth,NJ,072,135
+Trenton,NJ,086,90
+Hartford,CT,061,120
+New Haven,CT,065,135
+Bridgeport,CT,066,148
