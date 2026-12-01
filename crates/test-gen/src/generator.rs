@@ -576,7 +576,12 @@ impl Generator {
                     email.clone()
                 }
                 Field::Street => {
-                    address.street_line(self.rng.random_bool(source.abbreviate_street))
+                    let abbreviate = self.rng.random_bool(source.abbreviate_street);
+                    let bare_unit = source.snapshots
+                        && year < to
+                        && source.bare_unit > 0.0
+                        && self.rng.random_bool(source.bare_unit);
+                    address.street_line(abbreviate, bare_unit)
                 }
                 Field::City => address.city.name.to_string(),
                 Field::State => address.city.state.to_string(),

@@ -25,6 +25,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub abbreviate_street: f64,
     #[serde(default)]
+    pub bare_unit: f64,
+    #[serde(default)]
     pub missing_rate: f64,
     #[serde(default)]
     pub missing: BTreeMap<Field, f64>,

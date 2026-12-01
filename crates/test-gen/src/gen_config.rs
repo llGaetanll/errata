@@ -47,6 +47,7 @@ impl GenConfig {
                 "{name}: years must lie within start_year..=end_year"
             );
             rate("abbreviate_street", source.abbreviate_street)?;
+            rate("bare_unit", source.bare_unit)?;
             rate("middle_initial", source.middle_initial)?;
             rate("legacy_initial", source.legacy_initial)?;
             rate("initial_completed", source.initial_completed)?;

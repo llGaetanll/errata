@@ -1414,3 +1414,27 @@ Next candidates: rare first names drawn by length or spelling variants of
 common names; the registry dropping one part of a compound surname (real
 women 220 compound -> part vs 653 part -> compound between snapshots,
 generated never); divorce with reversion to the maiden name.
+
+## 2026-12-01: the 2016 snapshot writes units without a designator
+
+Real dev pairs differ in street by a close value 2.2% of the time, by
+category per 10000 pairs: house number 120, unit format 75, apostrophe or
+spacing 15, directional 15, spelling 10, street type 8. Generated: house
+number 32, typo spelling 64, unit format never. NC's 2016 extract writes a
+unit bare (323 W TROLLINGER AVE C3: 388 of 310000 2016 records have APT,
+36 a #) and the current file with # (11.8% of records), so a voter in the
+same apartment shows a different street string. Added a source rate
+`bare_unit`: snapshot records before the last write the unit with no
+designator; the registry uses 1.0 (no RNG draw, so other draws are
+unchanged). Dev realism seeds 7-12 baseline 0.98574/0.98551/0.98511/
+0.98552/0.98523/0.98534 (mean 0.98541); new 0.98594/0.98574/0.98525/
+0.98574/0.98541/0.98553 (mean 0.98560), above baseline on every seed. On
+seed 7 agreement/street 0.0184 -> 0.0129 (exact 7925 -> 7802 vs 7556
+real), but close stayed 186 (444 real): generated street names are short
+(4660 OAK ST), so the added word "unit" is more than a fifth of the
+string and counts as different, while real NC road names are long. Next
+candidates: longer, rural street names (MOORE'S CHAPEL CEMETARY RD) with
+apostrophes the 2016 extract drops; directional prefixes dropped between
+snapshots; the registry dropping one part of a compound surname (real men
+with a compound current surname had a single part in 2016 27% of the
+time, generated men never carry compounds).

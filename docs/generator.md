@@ -196,7 +196,10 @@ street.
 An address is an apartment unit at the population `unit_rate`. Households
 in a unit are mostly renters and move each year at `unit_move_rate`
 instead of `move_rate`, so few voters keep the same apartment between
-snapshots.
+snapshots. A snapshot source's `bare_unit` rate, drawn per record, writes
+the unit without a designator (`12 MAPLE ST 4`, not `#4`) in every snapshot
+but the last. The registry uses 1.0: NC's 2016 extract writes units bare,
+the current file with `#`.
 
 People who use the household landline report its number, which changes
 whenever the household moves.

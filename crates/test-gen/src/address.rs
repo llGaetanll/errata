@@ -23,10 +23,11 @@ pub(crate) struct Address {
 }
 
 impl Address {
-    pub(crate) fn street_line(&self, abbreviate: bool) -> String {
+    pub(crate) fn street_line(&self, abbreviate: bool, bare_unit: bool) -> String {
         let (full, short) = STREET_KINDS[self.kind];
         let kind = if abbreviate { short } else { full };
         let unit = match self.unit {
+            Some(unit) if bare_unit => format!(" {unit}"),
             Some(unit) if abbreviate => format!(" #{unit}"),
             Some(unit) => format!(" Apt {unit}"),
             None => String::new(),
