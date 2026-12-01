@@ -13,21 +13,17 @@ fn main() {
         Er::from_toml(&std::fs::read_to_string("configs/resolve/default.toml").unwrap()).unwrap();
     let normalized = er.normalize(&records);
     let pairs = er.candidate_pairs(&normalized);
-    let mut counts: HashMap<Comparison, u64> = HashMap::new();
     let mut true_matches = 0;
     for &(a, b) in &pairs {
-        *counts
-            .entry(Comparison::new(
-                &normalized[a as usize],
-                &normalized[b as usize],
-            ))
-            .or_default() += 1;
         if truth.entity_of(records[a as usize].id) == truth.entity_of(records[b as usize].id) {
             true_matches += 1;
         }
     }
-    let patterns: Vec<_> = counts.into_iter().collect();
-    let model = er.model(&normalized, &patterns);
+    let comparisons: Vec<Comparison> = pairs
+        .iter()
+        .map(|&(a, b)| Comparison::new(&normalized[a as usize], &normalized[b as usize]))
+        .collect();
+    let model = er.model(&normalized, &comparisons);
     let mut false_edges: HashMap<Comparison, (u64, u64)> = HashMap::new();
     for &(a, b) in &pairs {
         let c = Comparison::new(&normalized[a as usize], &normalized[b as usize]);

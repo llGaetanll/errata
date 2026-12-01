@@ -7,9 +7,11 @@ publish.workspace = true
 [dependencies]
 anyhow.workspace = true
 api-common.workspace = true
+rayon.workspace = true
 serde.workspace = true
 strsim.workspace = true
 toml.workspace = true
 
 [dev-dependencies]
+api-common.workspace = true
 util-csv.workspace = true

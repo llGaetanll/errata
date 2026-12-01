@@ -1,3 +1,7 @@
+use std::collections::HashMap;
+
+use rayon::prelude::*;
+
 use crate::Comparison;
 use crate::FIELD_COUNT;
 use crate::Field;
@@ -7,44 +11,65 @@ use crate::NormalizedRecord;
 const SMOOTHING: f64 = 0.5;
 const FLOOR: f64 = 1e-6;
 
-pub(crate) fn estimate_u(records: &[NormalizedRecord], samples: usize) -> [Vec<f64>; FIELD_COUNT] {
-    let mut counts = Field::ALL.map(|field| vec![0.0; field.levels().len()]);
-    if records.len() >= 2 {
+type Counts = [Vec<f64>; FIELD_COUNT];
+
+pub(crate) fn estimate_u(records: &[NormalizedRecord], samples: usize) -> Counts {
+    let samples = if records.len() >= 2 {
         let mut state = 0x9e37_79b9_7f4a_7c15_u64;
         let mut next = |bound: usize| (splitmix(&mut state) % bound as u64) as usize;
-        for _ in 0..samples {
-            let a = next(records.len());
-            let b = next(records.len());
-            if a == b {
-                continue;
-            }
+        (0..samples)
+            .map(|_| (next(records.len()), next(records.len())))
+            .filter(|(a, b)| a != b)
+            .collect()
+    } else {
+        Vec::new()
+    };
+    let counts = samples
+        .par_iter()
+        .fold(zero, |mut counts, &(a, b)| {
             add(&mut counts, &Comparison::new(&records[a], &records[b]), 1.0);
-        }
-    }
+            counts
+        })
+        .reduce(zero, |mut left, right| {
+            for (left, right) in left.iter_mut().zip(right) {
+                for (left, right) in left.iter_mut().zip(right) {
+                    *left += right;
+                }
+            }
+            left
+        });
 
     counts.map(|counts| normalize(&counts))
 }
 
-pub(crate) fn estimate_m(model: &mut Model, patterns: &[(Comparison, u64)], iterations: usize) {
+pub(crate) fn estimate_m(model: &mut Model, comparisons: &[Comparison], iterations: usize) {
+    let mut patterns: HashMap<Comparison, u64> = HashMap::new();
+    for comparison in comparisons {
+        *patterns.entry(*comparison).or_default() += 1;
+    }
+    let total = comparisons.len() as f64;
+    if total == 0.0 {
+        return;
+    }
+
     for _ in 0..iterations {
-        let mut counts = Field::ALL.map(|field| vec![0.0; field.levels().len()]);
+        let mut counts = zero();
         let mut matches = 0.0;
-        let mut total = 0.0;
-        for (comparison, count) in patterns {
+        for (comparison, count) in &patterns {
             let weight = model.probability(comparison) * *count as f64;
             add(&mut counts, comparison, weight);
             matches += weight;
-            total += *count as f64;
-        }
-        if total == 0.0 {
-            return;
         }
         model.m = counts.map(|counts| normalize(&counts));
         model.prior = (matches / total).clamp(FLOOR, 1.0 - FLOOR);
     }
 }
 
-fn add(counts: &mut [Vec<f64>; FIELD_COUNT], comparison: &Comparison, weight: f64) {
+fn zero() -> Counts {
+    Field::ALL.map(|field| vec![0.0; field.levels().len()])
+}
+
+fn add(counts: &mut Counts, comparison: &Comparison, weight: f64) {
     for (field, level) in comparison.levels.iter().enumerate() {
         if let Some(level) = level {
             counts[field][usize::from(*level)] += weight;

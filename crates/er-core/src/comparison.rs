@@ -117,10 +117,8 @@ fn dob(a: &[Date], b: &[Date]) -> Option<u8> {
     if pairs().any(|(x, y)| x == y) {
         return Some(0);
     }
-    let compact = |date: &Date| format!("{:04}{:02}{:02}", date.year, date.month, date.day);
     let close = pairs().any(|(x, y)| {
-        (x.year == y.year && x.month == y.day && x.day == y.month)
-            || osa_distance(&compact(x), &compact(y)) == 1
+        (x.year == y.year && x.month == y.day && x.day == y.month) || one_digit_edit(x, y)
     });
     if close {
         return Some(1);
@@ -131,4 +129,27 @@ fn dob(a: &[Date], b: &[Date]) -> Option<u8> {
     } else {
         3
     })
+}
+
+fn one_digit_edit(a: &Date, b: &Date) -> bool {
+    let (a, b) = (date_digits(a), date_digits(b));
+    let differing: Vec<usize> = (0..a.len()).filter(|&index| a[index] != b[index]).collect();
+
+    match differing.as_slice() {
+        [_] => true,
+        [first, second] => {
+            *second == first + 1 && a[*first] == b[*second] && a[*second] == b[*first]
+        }
+        _ => false,
+    }
+}
+
+fn date_digits(date: &Date) -> [u32; 8] {
+    let mut digits = [0; 8];
+    let value = date.year * 10_000 + date.month * 100 + date.day;
+    for (index, digit) in digits.iter_mut().rev().enumerate() {
+        *digit = value / 10_u32.pow(index as u32) % 10;
+    }
+
+    digits
 }

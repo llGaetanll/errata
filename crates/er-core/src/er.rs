@@ -1,11 +1,10 @@
-use std::collections::HashMap;
-
 use anyhow::Result;
 use api_common::EntityId;
 use api_common::Partition;
 use api_common::Record;
 use api_common::Resolution;
 use api_common::Resolver;
+use rayon::prelude::*;
 
 use crate::Comparison;
 use crate::ErConfig;
@@ -39,7 +38,7 @@ impl Er {
 
     pub fn normalize(&self, records: &[Record]) -> Vec<NormalizedRecord> {
         records
-            .iter()
+            .par_iter()
             .map(|record| self.normalizer.normalize(record))
             .collect()
     }
@@ -48,13 +47,13 @@ impl Er {
         candidate_pairs(records, self.config.max_block_size)
     }
 
-    pub fn model(&self, records: &[NormalizedRecord], patterns: &[(Comparison, u64)]) -> Model {
+    pub fn model(&self, records: &[NormalizedRecord], comparisons: &[Comparison]) -> Model {
         let mut model = Model::from_config(&self.config, records.len());
         if let Some(estimate) = &self.config.estimate {
             model.u = estimate_u(records, estimate.u_samples);
             if estimate.iterations > 0 {
                 model.prior = estimate.initial_prior;
-                estimate_m(&mut model, patterns, estimate.iterations);
+                estimate_m(&mut model, comparisons, estimate.iterations);
             }
         }
 
@@ -70,37 +69,22 @@ impl Resolver for Er {
     fn resolve(&self, records: &[Record]) -> Resolution {
         let normalized = self.normalize(records);
         let pairs = candidate_pairs(&normalized, self.config.max_block_size);
-
-        let mut ids: HashMap<Comparison, u32> = HashMap::new();
-        let mut patterns: Vec<(Comparison, u64)> = Vec::new();
-        let pair_patterns: Vec<u32> = pairs
-            .iter()
-            .map(|&(a, b)| {
-                let comparison = Comparison::new(&normalized[a as usize], &normalized[b as usize]);
-                let id = *ids.entry(comparison).or_insert_with(|| {
-                    patterns.push((comparison, 0));
-                    (patterns.len() - 1) as u32
-                });
-                patterns[id as usize].1 += 1;
-                id
-            })
+        let comparisons: Vec<Comparison> = pairs
+            .par_iter()
+            .map(|&(a, b)| Comparison::new(&normalized[a as usize], &normalized[b as usize]))
             .collect();
+        let model = self.model(&normalized, &comparisons);
 
-        let model = self.model(&normalized, &patterns);
-        let probabilities: Vec<Option<f64>> = patterns
-            .iter()
-            .map(|(comparison, _)| {
+        let mut matches: Vec<(f64, u32, u32)> = pairs
+            .par_iter()
+            .zip(&comparisons)
+            .filter_map(|(&(a, b), comparison)| {
                 let probability = model.probability(comparison);
                 (probability >= self.config.threshold && self.identity.agrees(comparison))
-                    .then_some(probability)
+                    .then_some((probability, a, b))
             })
             .collect();
-        let mut matches: Vec<(f64, u32, u32)> = pairs
-            .iter()
-            .zip(&pair_patterns)
-            .filter_map(|(&(a, b), &pattern)| Some((probabilities[pattern as usize]?, a, b)))
-            .collect();
-        matches.sort_by(|x, y| y.0.total_cmp(&x.0));
+        matches.par_sort_by(|x, y| y.0.total_cmp(&x.0).then((x.1, x.2).cmp(&(y.1, y.2))));
 
         let mut clusters = Clusters::new(normalized.len());
         for (_, a, b) in matches {
