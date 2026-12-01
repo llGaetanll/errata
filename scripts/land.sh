@@ -48,6 +48,10 @@ if ! git -C "$full" diff --quiet -- Cargo.lock; then
     git commit --quiet --amend --no-edit --no-verify
     checkout_full HEAD
 fi
+(cd "$full" && cargo metadata --locked --format-version 1 >/dev/null) || {
+    echo "land: Cargo.lock in the commit is stale after the repair" >&2
+    exit 1
+}
 
 (
     cd "$full"
