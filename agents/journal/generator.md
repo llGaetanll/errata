@@ -2472,3 +2472,28 @@ seeds 7-12 baseline 0.98917/0.99027/0.99028/0.99048/0.99020/0.99012
 7-digit format alone moves under 0.3% of pairs. Next candidates: 2016-only
 voters giving a phone less often, surname concentration, birth_decade
 1990s excess.
+
+## 2026-12-01: phones given more often on forms after 2016 (discarded)
+
+Real dev pairs at the same normalized street with a phone in only one
+snapshot gained it far more often than they lost it: current has it and
+2016 not 4111 times, the reverse 906 (of 51378 same-street pairs). The
+generated per-registration phone draw (missing 0.4) is symmetric. Tried
+`recent_missing` for phone: the per-registration draw (keyed on the last
+move or yearly `reregister` update) uses that rate for registrations
+after the first snapshot year. A phone draw changes the main rng stream
+(a missing phone skips the per-record typo draw), so every variant
+reshuffles the dataset; compared on six-seed means. Dev realism seeds
+7-12 baseline mean 0.99021; missing/recent/withheld 0.4/0.3/0.29 0.98973,
+0.45/0.3/0.29 0.98956, 0.5/0.3/0.29 0.98911, 0.42/0.32/0.29 about
+0.98984, 0.45/0.25/0.29 0.98970, 0.4/0.3/0.33 0.98996, 0.4/0.3/0.36
+0.98848, 0.4/0.35/0.31 0.98968, 0.4/0.35/0.29 0.99016 (noise),
+0.43/0.33/0.29 0.98976. At 0.4/0.3 agreement/phone fell 0.0248 -> 0.0057
+but missing/phone rose 0.0020 -> 0.0310 (seed 7 records missing 59.3% ->
+56.1%, real 59.1%): generated single records are nearly all current-only
+and take the recent rate, while real singles are 39% 2016-only voters who
+miss phone 67%. Raising the pre-2016 rate or the withheld rate to restore
+the overall rate gives back the pair agreement. Blocked by the same
+single/pair snapshot mix as the purged-voter entries. Next candidates:
+current-only voters as late registrants with snapshot presence not set by
+record_count, then retry this; surname concentration.
