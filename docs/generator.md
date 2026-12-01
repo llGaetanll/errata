@@ -40,6 +40,10 @@ changed at marriage has their birth surname as middle name in that record.
 The registry uses 80%, as NC women often register their maiden name as a
 middle name, and not always the same way in both snapshots.
 
+A source's `maiden_appended` rate is drawn once per person and source: when
+such a person writes their birth surname as middle name, they keep their
+given middle name before it (NICOLE HATCH). The registry uses 10%.
+
 A snapshot source's `removed` rate is drawn once per person and source:
 those people's last-snapshot record is a removed registration, with street
 `REMOVED` and no phone, email, city, state, or zip. The registry uses 8%,

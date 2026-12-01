@@ -522,3 +522,25 @@ given middle plus their maiden name (NICOLE HATCH after HATCH -> COZORT,
 338 real pairs), where `maiden_middle` only replaces the middle. Next
 candidates: maiden name appended to the given middle, registry nicknames
 and middle-name-as-first, birth_decade (0.060).
+
+## 2026-12-01: given middle kept before the maiden name
+
+Real dev married women sometimes write their given middle followed by
+their birth surname (NICOLE -> NICOLE HATCH after HATCH -> COZORT).
+Among female pairs, the middle becomes given + old surname on a surname
+change 0.25% of the time (146, vs 1659 that switch to the bare surname),
+and a stable given + surname middle shows in both snapshots for 0.57%;
+generated had neither, as `maiden_middle` only replaces the middle. Added
+a source `maiden_appended` rate, drawn once per person and source: when
+the maiden middle applies and the person has a given middle, it is kept
+before the surname. Dev realism seed 7/8/9: baseline 0.9785/0.9774/0.9771
+(mean 0.9777); 0.05 0.9786/0.9775/0.9772; 0.1 0.9787/0.9776/0.9775
+(0.9779); 0.15 0.9787/0.9776/0.9775; 0.2 0.9787/0.9775/0.9774; 0.3
+0.9780/0.9768/0.9776. Kept 0.1 (on change 0.34% vs 0.25% real).
+length/middle_name 0.036 -> 0.031, agreement/middle_name 0.033 -> 0.032
+on seed 7. Stable given + surname is 0.25% vs 0.57% real: few generated
+women changed surname before 2016. Real women whose surname changed keep
+the same middle 57% of the time vs 17% generated, so `maiden_middle` per
+record may be too high for recent marriages. Next candidates: marriage
+for more women (female heads and daughters), registry nicknames and
+middle-name-as-first, birth_decade (0.060).

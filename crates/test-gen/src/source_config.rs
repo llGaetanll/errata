@@ -37,6 +37,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub maiden_middle: f64,
     #[serde(default)]
+    pub maiden_appended: f64,
+    #[serde(default)]
     pub removed: f64,
     #[serde(default)]
     pub duplicate: f64,

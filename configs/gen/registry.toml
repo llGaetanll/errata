@@ -35,6 +35,7 @@ withheld = { phone = 0.43, sex = 0.017 }
 unknown = { sex = "U" }
 middle_initial = 0.10
 maiden_middle = 0.8
+maiden_appended = 0.1
 removed = 0.08
 duplicate = 0.25
 lingering = 0.3

@@ -381,7 +381,19 @@ impl Generator {
                     if *person.surnames.at(year) != birth_surname
                         && self.rng.random_bool(source.maiden_middle)
                     {
-                        birth_surname.to_string()
+                        match &person.middle_name {
+                            Some(middle)
+                                if persists(
+                                    person,
+                                    source_index,
+                                    MAIDEN_APPENDED,
+                                    source.maiden_appended,
+                                ) =>
+                            {
+                                format!("{middle} {birth_surname}")
+                            }
+                            _ => birth_surname.to_string(),
+                        }
                     } else {
                         let Some(middle) = &person.middle_name else {
                             continue;
@@ -482,6 +494,7 @@ const MIDDLE_INITIAL: u64 = 1 << 48;
 const REMOVED: u64 = 1 << 49;
 const LINGERING: u64 = 1 << 50;
 const TYPO: u64 = 1 << 51;
+const MAIDEN_APPENDED: u64 = 1 << 52;
 const REMOVED_STREET: &str = "REMOVED";
 
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {
