@@ -258,3 +258,17 @@ Dev realism seed 7 0.9565 -> 0.9591, seed 8 0.9572 -> 0.9591, seed 9
 0.9572 -> 0.9595. Next candidates: surname concentration (0.052, too few
 top-100 surnames: NC is heavier in Smith, Johnson, Williams), 53% female
 among known sex, suffix missing rate.
+
+## 2026-12-01: men register less (discarded)
+
+Real dev voters are 53.5% female among known sex at every birth decade
+(1940s 53.5%, 1970s 54%, 1990s 53%), so it is registration, not mortality;
+generated 50%. Tried a registry `unregistered_men` rate drawn once per
+person: such men get no registry record. Dev realism seed 7 (baseline
+0.9591) by rate: 0.10 0.9579, 0.13 0.9589, 0.16 0.9587; seed 8 at 0.13
+0.9591 -> 0.9581. sex 0.031 left the top list, but dropping men leaves
+more single-voter addresses: surnames_at_shared_address 0.078 -> 0.090,
+residents_per_address rose to 0.055. Household structure already matches
+real voter-visible addresses, so the female surplus would need balancing
+there first. Next candidates: surname concentration (0.052), suffix
+missing rate, agreement/street (0.160).
