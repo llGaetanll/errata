@@ -1944,3 +1944,25 @@ those who died after 2000: 0.98829/0.98845/0.98805/0.98824/0.98861/
 0.025. The 1990s excess (7579 vs 5727) remains; it needs grown
 children to leave households. Next candidates: surname concentration
 (0.046), one-missing zip pairs.
+
+## 2026-12-01: men die younger than women (discarded)
+
+Real dev records grow more female with age: F share of known sex by
+birth decade 0.605 (1910s), 0.568 (1920s), 0.543 (1930s), 0.535
+(1940s), then 0.53-0.54. Generated is flat at 0.51-0.54, since the
+Gompertz hazard ignores sex. Tried a sex gap on the log hazard (shared
+code): base -10.2 minus the gap for women, plus for men. Dev realism
+seeds 7-12 baseline 0.98829/0.98845/0.98805/0.98824/0.98861/0.98829
+(mean 0.98832); gap 0.2 0.98832/0.98821/0.98774/0.98767/0.98827/0.98824
+(0.98807); 0.15 0.98787/0.98812/0.98801/0.98816/0.98865/0.98791
+(0.98812); 0.1 0.98847/0.98811/0.98856/0.98839/0.98794/0.98864
+(0.98835, noise). At 0.2 the 1920s share reached 0.628 and 1930s 0.587,
+overshooting, as real rolls keep dead voters. At 0.1 on seed 7 sex
+0.012 -> 0.0002 (F 25373, M 22399 vs 25380/22403 real), but
+birth_decade 0.060 -> 0.062 (more deaths: 1930s-1960s fall, 1990s 7579
+-> 7793) and surnames_at_shared_address 0.013 -> 0.015 (widows living
+alone). The sex fix is right but costs as much in ages. Other gap seen:
+sex U rises with youth in real records (5.6% 1980s, 10.1% 1990s, 12.3%
+2000s, 1-1.4% before 1950) vs flat 4-5% generated. Next candidates:
+retry the sex gap together with fewer deaths overall (a lower base),
+sex U by birth cohort.
