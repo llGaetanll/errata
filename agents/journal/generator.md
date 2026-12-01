@@ -371,8 +371,8 @@ later purged. Added a source `placeholder_dob` rate: a first-snapshot
 record of a voter with no last-snapshot record (in the generator, one who
 died) gets 1899-01-01. Dev realism seed 7/8/9: baseline 0.9745/0.9754/
 0.9744 (mean 0.9748), 0.02 0.9757/0.9747/0.9747 (0.9750), 0.1 (1899 on
-0.47% of records, the real share) 0.9757/0.9741/0.9742 (0.9744, seed 7
-0.9749). birth_decade barely moved (0.093 -> 0.089 at 0.1): its gap is
+0.47% of records, the real share) 0.9749/0.9741/0.9742 (0.9744).
+birth_decade barely moved (0.093 -> 0.089 at 0.1): its gap is
 the age shape, not the 1890s bin, with 1990s 17.4% vs 11.5% real and
 1910s to 1950s short. agreement/birth_year worsened 0.009 -> 0.014, as
 generated snapshot-only voters (only the dead) often have duplicate
