@@ -1438,3 +1438,27 @@ apostrophes the 2016 extract drops; directional prefixes dropped between
 snapshots; the registry dropping one part of a compound surname (real men
 with a compound current surname had a single part in 2016 27% of the
 time, generated men never carry compounds).
+
+## 2026-12-01: the registry writes one part of a compound surname (discarded)
+
+Real dev pairs switch between a compound surname and one of its parts 56
+times per 10000 pairs (generated 29) and keep the same compound 80 times
+(generated 60). Old compound, new part: women 63 kept the first part, 70
+the second, men 22; old part, new compound: women 249 first (a marriage
+after 2016), 135 second (an already married woman adding her birth
+surname), men 60. So a registration form often carries only one part,
+either one. Tried a registry rate `compound_part`, drawn per person and
+registration (as maiden_middle), writing the first or second part at even
+odds. Dev realism seeds 7-12 baseline 0.98594/0.98574/0.98525/0.98574/
+0.98541/0.98553 (mean 0.98560); 0.12 mean 0.98561; 0.25 0.98598/0.98570/
+0.98521/0.98575/0.98538/0.98557 (0.98560); 0.4 0.98555. At 0.25 on seed 7
+compound/part switches 29 -> 46 (real 56), agreement/last_name 0.0325 ->
+0.0307, but same compound 60 -> 32 (real 80), compound share of records
+0.80% -> 0.60% (real 1.92%) and length/last_name 0.0135 -> 0.0155. With
+compound_surname_rate 0.2 to make up the share: without dropping 0.98527,
+with 0.25 0.98544, both below baseline. Generated compounds are too few
+and all married women, so dropping parts mostly spends the ones there
+are. Next candidates: compounds people carry from birth and keep (real
+men hold 16% of compound records, generated none), then retry; longer
+rural street names with apostrophes the 2016 extract drops; directional
+prefixes dropped between snapshots.
