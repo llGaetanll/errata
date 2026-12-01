@@ -1146,3 +1146,24 @@ old deadwood lingering (1900s 48 vs 141 real), the registry dropping one
 part of a compound surname (last name different 876 vs 1511 real),
 birth_decade 1990s (7606 vs 5727 real), residents_per_address 5+ (1382 vs
 668 real).
+
+## 2026-12-01: husbands do not take the wife's surname (discarded)
+
+Real dev pairs change last name for 11.0% of women and 0.58% of men (men
+mostly punctuation, O'BRIEN/OBRIEN, or a dropped compound part); women's
+rate rises from 0.6% (1920s births) to 29% (1990s). Generated: women 4.7%,
+men 5.5%. A partner takes the head's surname and a partnered head's sex is
+random, so half of opposite-sex couples have the husband take the wife's
+name (BRIAN CARR -> MELVIN with CARR as middle). Tried: an opposite-sex
+partnered head is always the man (same-sex couples unchanged). Seed 7 men
+0.7%, women 8.6%, but agreement/last_name different 876 -> 799 (1511 real),
+surnames_at_shared_address 0.008 -> 0.026 (all different 7578 -> 7948 vs
+7047 real), middle name and street agreement worse. Dev realism seeds 7-12
+baseline 0.9844/0.9845/0.9840/0.9849/0.9841/0.9841 (mean 0.98433); new
+0.9840/0.9850/0.9841/0.9839/0.9843/0.9831 (0.98407); with
+shared_surname_rate 0.7 -> 0.85 0.9838/0.9837/0.9835/0.9838/0.9838/0.9832
+(0.98363). The sex split is right but the other statistics were tuned
+around the wrong one. Next candidates: find why shared-address surnames
+diverge when women hold the married name (children, roommates), then
+retry; the registry dropping one part of a compound surname; birth_decade
+1990s (7605 vs 5727 real); residents_per_address 5+ (1382 vs 668 real).
