@@ -20,8 +20,13 @@ extract carries some voters twice, today's never does.
 A snapshot source's name typos are drawn once per person and source: a
 misspelled first or last name stays misspelled in every snapshot, as both
 extracts come from the same registration record. The birth date is
-carried the same way, and its typo replaces one digit while keeping a valid
-date, as the registry stores a date, not free text. Other fields are typed
+carried the same way, and its typo replaces a month or day digit while
+keeping a valid date, as the registry stores a date, not free text. A
+source's `year_misread` share of those typos instead misreads the year:
+three in four by 2 years plus a run of halves up to 9, the rest by a
+decade slip of 10 to 50. The registry uses 0.25: real NC pairs that
+differ by 2+ years mostly differ by 2 or 3, or by whole decades, and never
+in the century. Other fields are typed
 anew per record, since addresses and phones are rekeyed on each update.
 A source's `rekeyed` rate, drawn once per person and source, re-enters
 the name and birth date in the last snapshot with fresh typos, so a 2016
@@ -37,7 +42,13 @@ birth date of January 1, 1900 in the earlier snapshots of a voter who is
 gone from the last one, the placeholder for a legacy registration with no
 birth date. The registry uses 0.1: 1.8% of real NC voters seen only in
 2016 are aged 116 (birth year 1899), against 0.06% of those still
-registered.
+registered. Its `undated_living` rate, per person and source and times
+the square of the legacy gradient (doubling every five years born before
+1945), places the same placeholder in the earlier snapshots of a voter
+still registered at the end, and `undated_kept` keeps it in the last
+snapshot too. The registry uses 0.004 and 0.4, with `undated` lowered to
+0.08: real NC pairs carry it in 2016 0.056% of the time, two in five
+still undated today, the rest since filled in.
 A source's `year_only` rate, drawn once per person and source and doubled
 for every ten years born before 1945, records a birth date of January 1 of
 the right year, as a registration keyed from a record holding only the

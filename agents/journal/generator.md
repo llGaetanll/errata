@@ -2371,3 +2371,25 @@ to month and day digits, 25% to a small year gap), which lowered
 different and needed this placeholder to avoid overshooting. Next
 candidates: that combined retry; surname concentration; birth_decade
 1990s excess.
+
+## 2026-12-01: registry birth years misread, and placeholders for living voters
+
+Combined retry of the two previous discarded entries. Registry birth date
+typos now replace only month or day digits, and `year_misread` 0.25 of
+them misread the year instead (75% a gap of 2 plus a run of halves capped
+at 9, 25% a decade slip of 10-50), on the per-person typo rng.
+`undated_living` 0.004 times `legacy_gradient` squared places 1900-01-01
+in the 2016 snapshot of voters alive at the end, `undated_kept` 0.4 keeps
+it in the last one. The living placeholders add to the 1890s birth
+decade, so `undated` (purged voters) drops from 0.1 to 0.08 (0.06 0.98940,
+0.07 0.98941, 0.08 0.98942, 0.09 0.98941). Baseline with `undated` 0.08
+alone scores 0.98941, so the retune is not the gain on its own. Dev
+realism seeds 7-12 baseline 0.98941, new
+0.98918/0.98941/0.98954/0.98930/0.98986/0.98921 (0.98942); seeds 13-18
+baseline 0.98950, new 0.98951. Seed 7/8 birth-year agreement per 20000
+pairs different 39/45 -> 26/38, close 75/91 -> 78/97 (real 28 and 75);
+agreement/birth_year mean 0.00075 -> 0.00078 (7-12), 0.00067 -> 0.00061
+(13-18). The gain is small and within noise per seed but positive on both
+sets. Next candidates: fewer sons named after their fathers on the
+per-person suffix rng (rate 0.14); surname concentration; birth_decade
+1990s excess.

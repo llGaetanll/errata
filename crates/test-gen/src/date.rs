@@ -27,7 +27,10 @@ impl Date {
         }
     }
 
-    pub(crate) fn mistyped(self, rng: &mut impl Rng) -> Self {
+    pub(crate) fn mistyped(self, year_misread: f64, rng: &mut impl Rng) -> Self {
+        if rng.random_bool(year_misread) {
+            return self.misread_year(rng);
+        }
         for _ in 0..16 {
             let mut digits = [
                 self.year / 1000,
@@ -39,7 +42,7 @@ impl Date {
                 self.day / 10,
                 self.day % 10,
             ];
-            digits[rng.random_range(0..digits.len())] = rng.random_range(0..10);
+            digits[rng.random_range(4..digits.len())] = rng.random_range(0..10);
             let [y1, y2, y3, y4, m1, m2, d1, d2] = digits;
             let candidate = Self {
                 year: y1 * 1000 + y2 * 100 + y3 * 10 + y4,
@@ -55,6 +58,28 @@ impl Date {
         }
 
         self
+    }
+
+    fn misread_year(self, rng: &mut impl Rng) -> Self {
+        let gap = if rng.random_bool(0.75) {
+            let mut gap = 2;
+            while gap < 9 && rng.random_bool(0.5) {
+                gap += 1;
+            }
+            gap
+        } else {
+            10 * rng.random_range(1..=5)
+        };
+        let year = if rng.random_bool(0.5) && self.year >= 1880 + gap {
+            self.year - gap
+        } else {
+            self.year + gap
+        };
+        Self {
+            year,
+            day: self.day.min(days_in_month(year, self.month)),
+            ..self
+        }
     }
 
     pub(crate) fn day_month_swapped(self) -> Self {

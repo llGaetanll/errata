@@ -56,6 +56,9 @@ moved_away = 1.0
 reregister = 0.08
 rekeyed = 0.2
 aged_snapshots = true
-undated = 0.1
+undated = 0.08
+undated_living = 0.004
+undated_kept = 0.4
+year_misread = 0.25
 year_only = 0.0035
 noise = { typo = 0.01, initial = 0.02, first_initial = 0.0001, nickname = 0.015 }

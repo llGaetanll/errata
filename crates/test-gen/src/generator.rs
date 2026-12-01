@@ -585,14 +585,26 @@ impl Generator {
                         person.dob
                     };
                     let dob = if source.snapshots && rng.random_bool(noise.typo) {
-                        dob.mistyped(&mut rng)
+                        dob.mistyped(source.year_misread, &mut rng)
                     } else {
                         dob
                     };
-                    let dob = if year < to
-                        && alive_until < to
-                        && !deceased
-                        && persists(person, source_index, UNDATED, source.undated)
+                    let undated_living = source.snapshots
+                        && alive_until == to
+                        && (year < to
+                            || persists(person, source_index, UNDATED_KEPT, source.undated_kept))
+                        && persists(
+                            person,
+                            source_index,
+                            UNDATED_LIVING,
+                            (source.undated_living * legacy_gradient(person.dob.year).powi(2))
+                                .min(1.0),
+                        );
+                    let dob = if undated_living
+                        || year < to
+                            && alive_until < to
+                            && !deceased
+                            && persists(person, source_index, UNDATED, source.undated)
                     {
                         UNDATED_DOB
                     } else {
@@ -704,6 +716,8 @@ const FIRST_INITIAL: u64 = 1 << 60;
 const MAIDEN_MIDDLE: u64 = 1 << 61;
 const MOVED_AWAY: u64 = 1 << 62;
 const YEAR_ONLY: u64 = 1 << 63;
+const UNDATED_LIVING: u64 = 1 << 47;
+const UNDATED_KEPT: u64 = 1 << 46;
 const LEGACY_PIVOT: u32 = 1945;
 const LEGACY_HALVING: f64 = 10.0;
 const LEGACY_SHAPE: [(u32, f64); 9] = [
