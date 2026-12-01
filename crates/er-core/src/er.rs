@@ -1,19 +1,43 @@
-use std::collections::HashMap;
-use std::collections::hash_map::Entry;
-
+use anyhow::Result;
 use api_common::EntityId;
 use api_common::Partition;
 use api_common::Record;
 use api_common::Resolution;
 use api_common::Resolver;
 
-use crate::Date;
+use crate::Comparison;
+use crate::ErConfig;
 use crate::Normalizer;
+use crate::Scorer;
+use crate::blocking::candidate_pairs;
 use crate::union_find::UnionFind;
 
-#[derive(Default)]
 pub struct Er {
+    config: ErConfig,
     normalizer: Normalizer,
+    scorer: Scorer,
+}
+
+impl Er {
+    pub fn new(config: ErConfig) -> Self {
+        Self {
+            scorer: Scorer::new(&config),
+            normalizer: Normalizer::new(),
+            config,
+        }
+    }
+
+    pub fn from_toml(text: &str) -> Result<Self> {
+        Ok(Self::new(ErConfig::parse(text)?))
+    }
+
+    fn cutoff(&self, records: usize) -> f64 {
+        let prior =
+            (self.config.matches_per_record / records.saturating_sub(1).max(1) as f64).min(0.5);
+        let threshold = self.config.threshold;
+
+        (threshold / (1.0 - threshold)).log2() - (prior / (1.0 - prior)).log2()
+    }
 }
 
 impl Resolver for Er {
@@ -26,29 +50,25 @@ impl Resolver for Er {
             .iter()
             .map(|record| self.normalizer.normalize(record))
             .collect();
+        let pairs = candidate_pairs(&normalized, self.config.max_block_size);
+        let cutoff = self.cutoff(records.len());
+
         let mut clusters = UnionFind::new(normalized.len());
-        let mut owners: HashMap<(&str, &str, Date), usize> = HashMap::new();
-        for (index, record) in normalized.iter().enumerate() {
-            let Some(last) = &record.last_name else {
-                continue;
-            };
-            for first in &record.first_name_forms {
-                for date in &record.dob {
-                    match owners.entry((first, last, *date)) {
-                        Entry::Occupied(owner) => clusters.union(index, *owner.get()),
-                        Entry::Vacant(slot) => {
-                            slot.insert(index);
-                        }
-                    }
-                }
+        for &(a, b) in &pairs {
+            let (a, b) = (a as usize, b as usize);
+            let comparison = Comparison::new(&normalized[a], &normalized[b]);
+            if self.scorer.score(&comparison) >= cutoff {
+                clusters.union(a, b);
             }
         }
 
-        records
-            .iter()
-            .enumerate()
-            .map(|(index, record)| (record.id, EntityId(clusters.find(index) as u64)))
-            .collect::<Partition>()
-            .into()
+        Resolution {
+            partition: records
+                .iter()
+                .enumerate()
+                .map(|(index, record)| (record.id, EntityId(clusters.find(index) as u64)))
+                .collect::<Partition>(),
+            candidate_pairs: Some(pairs.len() as u64),
+        }
     }
 }

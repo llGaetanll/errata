@@ -32,7 +32,7 @@ pub fn run_suite(sha: &str, out: Option<&Path>) -> Result<()> {
         .iter()
         .map(|name| Ok((name.as_str(), load_profile(name)?)))
         .collect::<Result<Vec<_>>>()?;
-    let resolvers = resolvers();
+    let resolvers = resolvers()?;
     let budget = Duration::from_secs(suite.budget_secs);
     let started = Instant::now();
     let mut tiers: Vec<(usize, Duration)> = Vec::new();
@@ -96,16 +96,18 @@ pub fn run_suite(sha: &str, out: Option<&Path>) -> Result<()> {
     Ok(())
 }
 
-fn resolvers() -> Vec<Box<dyn Resolver>> {
-    vec![
-        Box::new(Er::default()),
+fn resolvers() -> Result<Vec<Box<dyn Resolver>>> {
+    let config = fs::read_to_string("configs/resolve/default.toml")?;
+
+    Ok(vec![
+        Box::new(Er::from_toml(&config)?),
         Box::new(Singletons),
         Box::new(OneEntity),
         Box::new(ExactFields::new(
             "exact-name-dob",
             &["first_name", "last_name", "dob"],
         )),
-    ]
+    ])
 }
 
 fn predict(tiers: &[(usize, Duration)], size: usize) -> Option<Duration> {

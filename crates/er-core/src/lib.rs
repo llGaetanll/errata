@@ -1,11 +1,24 @@
+mod blocking;
+mod comparison;
 mod date;
 mod er;
+mod er_config;
+mod field;
+mod field_config;
 mod normalized_record;
 mod normalizer;
+mod phonetic;
+mod scorer;
 mod text;
 mod union_find;
 
+pub use comparison::Comparison;
 pub use date::Date;
 pub use er::Er;
+pub use er_config::ErConfig;
+pub use field::FIELD_COUNT;
+pub use field::Field;
+pub use field_config::FieldConfig;
 pub use normalized_record::NormalizedRecord;
 pub use normalizer::Normalizer;
+pub use scorer::Scorer;
