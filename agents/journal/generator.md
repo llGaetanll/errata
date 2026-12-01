@@ -360,3 +360,23 @@ close vs different (15% vs 19% real close): moves to a nearby town share
 the prefix less often than real. Next candidates: more small towns, nearby
 moves within the zip prefix, birth_decade (0.093), surname concentration
 (0.070).
+
+## 2026-12-01: placeholder birth year 1899 (discarded)
+
+The real dev 2016 snapshot has birth year 1899 on 0.9% of records (2833,
+0.53% of all records), never in the current file, and almost only for
+voters absent from it: 1.7% of their snapshot records vs 0.04% for voters
+who persist. These read as legacy registrations without a birth date,
+later purged. Added a source `placeholder_dob` rate: a first-snapshot
+record of a voter with no last-snapshot record (in the generator, one who
+died) gets 1899-01-01. Dev realism seed 7/8/9: baseline 0.9745/0.9754/
+0.9744 (mean 0.9748), 0.02 0.9757/0.9747/0.9747 (0.9750), 0.1 (1899 on
+0.47% of records, the real share) 0.9757/0.9741/0.9742 (0.9744, seed 7
+0.9749). birth_decade barely moved (0.093 -> 0.089 at 0.1): its gap is
+the age shape, not the 1890s bin, with 1990s 17.4% vs 11.5% real and
+1910s to 1950s short. agreement/birth_year worsened 0.009 -> 0.014, as
+generated snapshot-only voters (only the dead) often have duplicate
+snapshot records that then disagree on year, while real ones are mostly
+removed singletons. Next candidates: the age shape (uniform head ages
+22 to 105 make too many voters born in the 1990s and too few before
+1950), surnames_at_shared_address (0.065), surname concentration (0.070).
