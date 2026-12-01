@@ -1777,3 +1777,24 @@ all-different groups often span 30+ years (grown children with married
 surnames, boarders). Next candidates: wider housemate age gaps, surname
 concentration (national list overweights Midwestern names: SCHMIDT,
 HANSEN, OLSON 3x real; NC names LOCKLEAR, STRICKLAND, ALSTON 10x short).
+
+## 2026-12-01: housemates of any age (discarded)
+
+Real dev addresses with exactly two residents of different surnames have
+an age span of 0-4 years 40.9%, 5-9 17.7%, 10-19 16.1%, 20-29 13.1%, 30+
+12.2% (three-resident all-different groups: 30+ 28.2%). Generated seed 7
+had 52.1/28.3/2.8/7.0/9.8: housemates sit within eight years of the head,
+and the 20+ spans come from children with another surname. Tried a
+population `unrelated_age_roommate_rate`: a housemate's birth year is
+drawn without regard to the head. Dev realism seeds 7-12 with the rate at
+0 0.98833/0.98835/0.98840/0.98816/0.98776/0.98820 (mean 0.98820); any
+adult age 0.3 mean 0.98769, 0.5 0.98819; within 25 years of the head 0.3
+0.98792, 0.5 0.98850/0.98837/0.98842/0.98762/0.98777/0.98837 (0.98818).
+At 25 years 0.5 seed 7 the two-resident spans become 46.9/26.5/7.7/9.5/
+9.4, closer, but six-seed surnames_at_shared_address 0.0162 -> 0.0168,
+agreement/zip 0.0104 -> 0.0129, birth_decade 0.0644 -> 0.0629: the
+span is not scored directly and the scored statistics only move by
+noise. Any-age housemates also die off before the snapshots and thin out
+shared addresses. Next candidates: surname concentration (NC regional
+names: LOCKLEAR, STRICKLAND, ALSTON short; SCHMIDT, HANSEN, OLSON long),
+longer male middles.
