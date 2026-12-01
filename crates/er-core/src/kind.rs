@@ -141,8 +141,30 @@ fn given_name(x: &[String], y: &[String]) -> u8 {
     if close { 1 } else { 3 }
 }
 
-fn similar(x: &str, y: &str) -> bool {
-    jaro_winkler(x, y) >= FUZZY || x.len().min(y.len()) >= 4 && osa_distance(x, y) <= 1
+pub(crate) fn similar(x: &str, y: &str) -> bool {
+    shares_enough_letters(x, y)
+        && (jaro_winkler(x, y) >= FUZZY || x.len().min(y.len()) >= 4 && osa_distance(x, y) <= 1)
+}
+
+fn shares_enough_letters(x: &str, y: &str) -> bool {
+    if !x.is_ascii() || !y.is_ascii() {
+        return true;
+    }
+    let mut counts = [0u16; 128];
+    for byte in x.bytes() {
+        counts[usize::from(byte)] += 1;
+    }
+    let mut common = 0;
+    for byte in y.bytes() {
+        let count = &mut counts[usize::from(byte)];
+        if *count > 0 {
+            *count -= 1;
+            common += 1;
+        }
+    }
+    let shared = common as f64 / x.len() as f64 + common as f64 / y.len() as f64;
+
+    shared >= 1.5 - 1e-9 || common + 1 >= x.len().max(y.len())
 }
 
 fn dates(a: &[Date], b: &[Date]) -> u8 {

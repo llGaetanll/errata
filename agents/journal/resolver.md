@@ -19,3 +19,14 @@ and phone should not fail identity. Noisy inspect: failing identity 7233 to
 first names). F1 at 100000: noisy 0.875 to 0.888, mixed 0.955 to 0.959,
 lookalike 0.950 to 0.950 (precision 0.985 to 0.977), clean 0.995 to 0.996;
 mean 0.9438 to 0.9483. Worst 1M time about 4009ms to 4317ms. Landed.
+
+## 2026-12-01: swapped names with a typo
+
+Hypothesis: first and last names entered in the wrong fields often also
+carry a typo ("Zchoonover Linda" / "Linda Schoonover"), so a swap should
+count when both crosswise pairs are exact or fuzzy, not only exact. To pay
+for the extra comparisons, `similar` first checks an exact necessary
+condition on shared letters before Jaro-Winkler. F1 at 100000: noisy 0.888
+to 0.894, mixed 0.959 to 0.963, lookalike 0.950 to 0.953, clean 0.996
+unchanged; mean 0.9481 to 0.9515. Worst 1M time on the same machine 4804ms
+on master to 3447ms (5719ms without the prefilter). Landed.

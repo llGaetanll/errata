@@ -7,6 +7,7 @@ use crate::FieldConfig;
 use crate::Kind;
 use crate::MAX_FIELDS;
 use crate::NormalizedRecord;
+use crate::kind::similar;
 
 pub struct Schema {
     names: Vec<String>,
@@ -82,21 +83,44 @@ impl Schema {
 
     pub fn level(&self, field: usize, a: &NormalizedRecord, b: &NormalizedRecord) -> Option<u8> {
         let (x, y) = (a.value(field)?, b.value(field)?);
-        if self.swapped(field, a, b) {
-            return Some(0);
-        }
+        let level = self.kinds[field].compare(x, y);
 
-        Some(self.kinds[field].compare(x, y))
+        Some(
+            self.swapped(field, a, b)
+                .map_or(level, |swapped| swapped.min(level)),
+        )
     }
 
-    fn swapped(&self, field: usize, a: &NormalizedRecord, b: &NormalizedRecord) -> bool {
-        self.swaps.iter().any(|&(p, q)| {
-            (field == p || field == q)
-                && a.text(p).is_some()
-                && a.text(q).is_some()
-                && a.text(p) != a.text(q)
-                && a.text(p) == b.text(q)
-                && a.text(q) == b.text(p)
-        })
+    fn swapped(&self, field: usize, a: &NormalizedRecord, b: &NormalizedRecord) -> Option<u8> {
+        self.swaps
+            .iter()
+            .filter_map(|&(p, q)| {
+                let other = if field == p {
+                    q
+                } else if field == q {
+                    p
+                } else {
+                    return None;
+                };
+                let (own, theirs) = (a.text(field)?, a.text(other)?);
+                if own == theirs {
+                    return None;
+                }
+                let level = crosswise(own, b.text(other)?)?;
+                crosswise(theirs, b.text(field)?)?;
+
+                Some(level)
+            })
+            .min()
+    }
+}
+
+fn crosswise(x: &str, y: &str) -> Option<u8> {
+    if x == y {
+        Some(0)
+    } else if similar(x, y) {
+        Some(1)
+    } else {
+        None
     }
 }

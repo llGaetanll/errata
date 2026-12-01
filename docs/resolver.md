@@ -23,7 +23,8 @@ to the pipeline.
    either side is missing. Given and family names are fuzzy at Jaro-Winkler
    0.9 or within one edit when both have at least four letters, since
    Jaro-Winkler punishes errors in the first letters. `swaps` lets two fields match crosswise, such
-   as first and last name.
+   as first and last name, when both crosswise pairs are exact or fuzzy; a
+   field then takes the better of its straight and crosswise level.
 4. Score (`model.rs`, `estimation.rs`): Fellegi-Sunter. m comes from the
    config. u is estimated from random record pairs and blended with the
    config by evidence. Fields with `term_frequency` weigh exact agreement

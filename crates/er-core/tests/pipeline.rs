@@ -60,6 +60,18 @@ fn swapped_names_compare_as_exact() {
 }
 
 #[test]
+fn swapped_names_with_a_typo_compare_as_fuzzy() {
+    let a = [("first_name", "Zchoonover"), ("last_name", "Linda")];
+    let b = [("first_name", "LINDA"), ("last_name", "SCHOONOVER")];
+
+    assert_eq!(level("first_name", &a, &b), Some("fuzzy"));
+    assert_eq!(level("last_name", &a, &b), Some("exact"));
+
+    let c = [("first_name", "Maria"), ("last_name", "Smith")];
+    assert_eq!(level("first_name", &a, &c), Some("different"));
+}
+
+#[test]
 fn near_dates_compare_as_close() {
     let dob = |value| [("dob", value)];
 
