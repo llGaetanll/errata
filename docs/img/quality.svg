@@ -20,7 +20,7 @@ svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ari
 </style>
 <rect width="960" height="420" fill="#ffffff"/>
 <text class="title" x="56" y="24">Match quality by dataset profile</text>
-<text class="sub" x="56" y="42">Pairwise F1 on 1,000,000 synthetic records, commit df8d27a</text>
+<text class="sub" x="56" y="42">Pairwise F1 on 1,000,000 synthetic records, commit 3e87bd1</text>
 <rect class="f-base" x="805" y="15" width="10" height="10" rx="2"/>
 <text class="tick" x="819" y="24">exact name + DOB</text>
 <rect class="f-rust" x="736" y="15" width="10" height="10" rx="2"/>

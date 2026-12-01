@@ -13,6 +13,8 @@ use crate::real_results::RealResults;
 use crate::scorecard::Scorecard;
 use crate::split::Split;
 
+const DOMAIN: &str = "people";
+
 pub fn history(
     paths: &Paths,
     start: &str,
@@ -32,7 +34,7 @@ pub fn history(
         ],
     )?;
     let mut steps = Vec::new();
-    let mut previous: Option<(String, f64, f64)> = None;
+    let mut previous: Option<(String, f64, RealResults)> = None;
     let mut drift = 0.0;
     for line in log.lines().rev() {
         let mut parts = line.split('\x1f');
@@ -43,18 +45,20 @@ pub fn history(
         let card = Scorecard::load(paths, sha, resolver).ok();
         let generator = card.as_ref().map(|card| card.results.generator_label());
         let synthetic = card.as_ref().and_then(|card| card.mean_f1(size));
-        let dev = RealResults::load(paths, sha, Split::Dev)?.and_then(|real| real.mean_f1());
-        let holdout =
-            RealResults::load(paths, sha, Split::Holdout)?.and_then(|real| real.mean_f1());
+        let dev = RealResults::load(paths, sha, Split::Dev)?.and_then(|real| real.mean_f1(DOMAIN));
+        let held_out = RealResults::load(paths, sha, Split::Holdout)?;
+        let holdout = held_out.as_ref().and_then(|real| real.mean_f1(DOMAIN));
 
-        if let (Some(generator), Some(synthetic), Some(holdout)) = (&generator, synthetic, holdout)
+        if let (Some(generator), Some(synthetic), Some(held_out)) =
+            (&generator, synthetic, held_out)
         {
-            if let Some((last_generator, last_synthetic, last_holdout)) = &previous
+            if let Some((last_generator, last_synthetic, last_held_out)) = &previous
                 && last_generator == generator
+                && let Some(change) = held_out.mean_change(last_held_out, DOMAIN)
             {
-                drift += (synthetic - last_synthetic) - (holdout - last_holdout);
+                drift += (synthetic - last_synthetic) - change;
             }
-            previous = Some((generator.clone(), synthetic, holdout));
+            previous = Some((generator.clone(), synthetic, held_out));
         }
         steps.push(DriftStep {
             short: short.to_string(),
@@ -103,7 +107,7 @@ pub fn show(n: usize) -> Result<()> {
     writeln!(
         out,
         "{:<8} {:<10} {:>9} {:>9} {:>9} {:>8}  subject",
-        "commit", "generator", "synthetic", "real dev", "holdout", "drift"
+        "commit", "generator", "synthetic", "people", "people", "drift"
     )?;
     writeln!(
         out,
@@ -111,8 +115,8 @@ pub fn show(n: usize) -> Result<()> {
         "",
         "",
         format!("f1@{}", config.duty.quality_size / 1000) + "k",
-        "f1",
-        "f1",
+        "dev f1",
+        "held f1",
         ""
     )?;
     for step in &steps {

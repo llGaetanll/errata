@@ -48,10 +48,26 @@ impl RealResults {
         Ok(())
     }
 
-    pub fn mean_f1(&self) -> Option<f64> {
-        let scores: Vec<f64> = self.runs.iter().map(|run| run.counts.f1()).collect();
+    pub fn mean_f1(&self, domain: &str) -> Option<f64> {
+        let scores: Vec<f64> = self
+            .runs
+            .iter()
+            .filter(|run| run.domain == domain)
+            .map(|run| run.counts.f1())
+            .collect();
 
         (!scores.is_empty()).then(|| scores.iter().sum::<f64>() / scores.len() as f64)
+    }
+
+    pub fn mean_change(&self, earlier: &Self, domain: &str) -> Option<f64> {
+        let changes: Vec<f64> = self
+            .runs
+            .iter()
+            .filter(|run| run.domain == domain)
+            .filter_map(|run| Some(run.counts.f1() - earlier.get(&run.dataset)?.counts.f1()))
+            .collect();
+
+        (!changes.is_empty()).then(|| changes.iter().sum::<f64>() / changes.len() as f64)
     }
 
     pub fn get(&self, dataset: &str) -> Option<&RealResult> {
