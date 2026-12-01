@@ -116,6 +116,14 @@ impl Generator {
                 partner.surnames.change(married, surname);
             }
             members.push(partner);
+        } else if self.rng.random_bool(population.roommate_rate) {
+            let sex = self.sex();
+            let year = self
+                .rng
+                .random_range(head_year - 8..=head_year + 8)
+                .min(end - 18);
+            let surname = self.names.last(&mut self.rng);
+            members.push(self.person(sex, year, surname));
         }
 
         let children = self.geometric(population.children_mean);

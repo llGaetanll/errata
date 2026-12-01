@@ -179,3 +179,19 @@ real pairs are exactly one 2016 and one 2025 record. Next candidates:
 unrelated co-residents (surnames_at_shared_address 0.187, then retry
 mortality), first name concentration (0.110), each person's records
 spanning both snapshots.
+
+## 2026-12-01: unrelated housemates
+
+Real NC shared addresses carry all different surnames 33% of the time
+(generated 21%), and 46% of real addresses have one voter vs 49%. Sampled
+real cases are mostly unmarried couples and young roommates near the same
+age, 30% same-sex. Households only held a head, a partner, and children
+with the head's surname. Added a population `roommate_rate`: a household
+without a partner gets an unrelated adult of either sex within 8 years of
+the head, with their own surname. Dev realism by rate, seeds 7/8 (baseline
+0.9446/0.9441): 0.2 0.9478/-, 0.3 0.9488/0.9491, 0.4 0.9495/0.9492, 0.5
+0.9488/0.9487 (overshoots 2-resident addresses 0.44 vs 0.37); kept 0.4,
+seed 9 0.9444 -> 0.9501. surnames_at_shared_address 0.187 -> off the top
+list; residents_per_address 0.07 remains (too few 3-resident addresses).
+Next candidates: retry mortality (birth_decade 0.193) now that shared
+addresses have unrelated co-residents, first name concentration (0.109).

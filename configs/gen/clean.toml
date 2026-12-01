@@ -7,6 +7,7 @@ middle_name_rate = 0.94
 filler_middle_rate = 0.3
 partner_rate = 0.55
 shared_surname_rate = 0.7
+roommate_rate = 0.4
 children_mean = 1.0
 twin_rate = 0.02
 junior_rate = 0.05

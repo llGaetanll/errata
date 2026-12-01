@@ -29,6 +29,12 @@ those people's last-snapshot record is a removed registration, with street
 and has no other missing address fields, as NC voter files redact the
 address of voters removed from the rolls and never leave it blank otherwise.
 
+A household without a partner has an unrelated housemate 40% of the time
+(`roommate_rate`): an adult of either sex within eight years of the head's
+age, with their own surname, who moves with the household. These stand for
+roommates and unmarried couples, who make a third of real shared addresses
+carry all different surnames.
+
 Middle names are drawn from the first name table, except that a
 `filler_middle_rate` share (30%) come from `middle_names.txt`, the short
 names Americans favor as middle names (Ann, Marie, Lynn, Lee, Wayne, Ray)
