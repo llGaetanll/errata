@@ -130,3 +130,18 @@ skew old (deaths) and young (moved away); removal here is age-blind and
 could later be tied to mortality and out-of-state moves. Next candidates:
 unrelated co-residents (then retry mortality), richer gazetteer then
 in-state moves, first name concentration.
+
+## 2026-12-01: out-of-state movers removed (discarded)
+
+Real NC pairs never change state (exact 90%, one missing 10%); generated
+pairs differ in state 17% of the time because 40% of moves go to a random
+city in a 43-city national table. Tried: a source `single_state` flag that
+marks a registry voter removed in the last snapshot when their state
+differs from the first snapshot, with the residual `removed` rate lowered.
+agreement/state close went to 0, but nearly all city changes are
+interstate, so city "different" fell 0.18 -> 0.01 against 0.34 real, and
+removed records rose to 20%. Dev realism seed 7 0.9359 -> 0.9120 (removed
+0.03), 0.9097 (0.05), 0.9065 (0.08); seeds 8 and 9 alike. Needs a richer
+gazetteer with many towns per state and mostly in-state moves first; then
+retry. Pairs with both records in 2025 also give 2% "both missing" when
+both are removed, which real snapshot pairs never show.
