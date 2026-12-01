@@ -75,3 +75,15 @@ inspect: failing identity 1821 to 1531, false matches 1339 to 1341. F1 at
 0.958 to 0.960, clean 0.996 unchanged; mean about 0.9565 to 0.9588. Worst
 1M time about 1686ms to 1748-1838ms. Landed. Untried next: nickname gaps
 mary/molly/polly/mae, gary/gaz, amanda/mandy, ray/raymond.
+
+## 2026-12-01: common nicknames missing from the list
+
+Hypothesis: the largest group of true pairs with differing given names
+that no rule links are everyday nicknames the list lacked: mary/molly/
+polly/mae, amanda/mandy, kevin/kev, frank/frankie, raymond/ray, gary/gaz,
+jerry/jer, rachel/rach, brenda/bren, carolyn/carol/lyn. About 750 noisy
+true pairs. F1 at 100000 (gen-v103): noisy 0.912 to 0.914 (recall 0.845),
+mixed 0.967 to 0.969, lookalike 0.960 to 0.962, clean 0.996 unchanged;
+precision unchanged; mean about 0.9588 to 0.9603. Worst 1M time 1774ms.
+Landed. Untried next: clipped forms (a given name of three or more letters
+that prefixes the other), and OCR "m"/"rn" in family names.

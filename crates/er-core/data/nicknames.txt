@@ -5,6 +5,7 @@ alexander alex al sandy xander lex
 alexandra alex sandra sandy lexi
 alfred al alf fred freddie
 allison ali allie
+amanda mandy
 andrew andy drew
 angela angie
 anthony tony ant
@@ -14,7 +15,10 @@ benjamin ben benny benji
 bernard bernie
 beverly bev
 bradley brad
+brenda bren
 calvin cal
+caroline carol
+carolyn carol lyn
 catherine cathy cat kate katie
 charles charlie chuck chas chaz
 christina chris tina chrissy
@@ -34,10 +38,11 @@ edward ed eddie ted ned
 elizabeth liz lizzie beth betty betsy eliza libby
 eugene gene
 frances fran frannie
-francis frank fran
-franklin frank
+francis frank fran frankie
+franklin frank frankie
 frederick fred freddie
-gerald gerry jerry
+gary gaz
+gerald gerry jerry jer
 gregory greg
 harold hal harry
 henry hank harry
@@ -46,7 +51,7 @@ james jim jimmy jamie
 janet jan
 jeffrey jeff
 jennifer jen jenny jenn
-jerome jerry
+jerome jerry jer
 jessica jess jessie
 john jack johnny jon
 jonathan jon jonny nathan
@@ -56,11 +61,13 @@ judith judy
 katherine kate kathy katie kat
 kathleen kathy kate
 kenneth ken kenny
+kevin kev
 kimberly kim
 lawrence larry
 leonard leo len lenny
 louis lou
 margaret maggie meg peggy marge
+mary molly polly mae mamie
 matthew matt matty
 melissa mel missy
 michael mike mikey mick
@@ -72,6 +79,8 @@ patricia pat patty trish tricia
 patrick pat paddy
 peter pete
 philip phil
+rachel rach
+raymond ray
 rebecca becky becca
 richard rick dick rich richie
 robert bob rob bobby robbie bert
