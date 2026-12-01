@@ -226,3 +226,20 @@ from that table. Dev realism by rate, seeds 7/8 (baseline 0.9519/0.9507):
 Pairs with a suffix have one missing 45% vs 18% real: the registry's 0.3
 suffix missing rate implies about 0.1. Next candidates: that rate, sex "U"
 (4.4% of real records, never generated), first name concentration.
+
+## 2026-12-01: unknown sex recorded as U
+
+Real dev records carry sex U 4.4% of the time (generated never; sex was
+blank at the 2% default missing rate), and 4.9% of pairs have one U against
+a known sex. U is far commoner in 2025 records (8.8%) than 2016 (1.1%) and
+rises with youth (2025: 3% for 1940s births, 14% for 1990s), and pairs are
+U in both records 0.65% of the time, so it is partly a lasting choice.
+Added a source `unknown` map giving the code written for a missing field;
+the registry writes sex U, with a per-record missing rate m and a withheld
+rate w. Seed 7 by m/w (baseline 0.9537): 0.035/0.007 0.9560 (close pairs
+1349 vs 983 real), 0.025/0.015 0.9564, 0.02/0.02 0.9562, 0.015/0.025
+0.9559, 0.03/0.015 0.9564, 0.028/0.017 0.9565 (U 2174 vs 2217, close 1057);
+kept 0.028/0.017, seed 8 0.9544 -> 0.9572, seed 9 0.9544 -> 0.9572. Not
+modeled: the year and age dependence of U. Next candidates: real voters
+are 53% female among known sex vs 50%, suffix missing rate, first name
+concentration.

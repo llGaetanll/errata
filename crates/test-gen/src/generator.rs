@@ -327,6 +327,9 @@ impl Generator {
             if self.rng.random_bool(source.missing_rate(field))
                 || withholds(person, source_index, field, source.withheld_rate(field))
             {
+                if let Some(code) = source.unknown.get(&field) {
+                    fields.insert(field.name().to_string(), code.clone());
+                }
                 continue;
             }
             let value = match field {
