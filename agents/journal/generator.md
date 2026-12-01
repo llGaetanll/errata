@@ -964,3 +964,30 @@ Generated still has few singletons (5366 vs 11335 real): rare names
 repeat within households and across both snapshots, and real has more
 one-off spellings. Next candidates: birth_decade (1990s), surname
 spelling corrections between snapshots, sex ratio.
+
+## 2026-12-01: middle initials completed by the last snapshot (discarded)
+
+Real dev 2016 records have a one-letter middle name 14.9% of the time vs
+4.3% for current records, and pairs switch between initial and full
+middle 5.8% of the time vs 2.6% generated, almost always initial in 2016
+and full today (5310 of 6605). Movers keep a 2016 initial 21% of the time,
+stayers 64%. Generated draws the initial once per person and source, so
+both snapshots agree. Tried a source `middle_completed` rate, drawn per
+person, that replaces the initial by the full middle at snapshots after
+the first. Dev realism seeds 7/8/9: baseline initial 0.10
+0.9822/0.9816/0.9819 (mean 0.9819); initial/completed 0.14/0.6
+0.9809/0.9811/0.9815; 0.14/0.5 0.9815/0.9814/0.9812; 0.16/0.65
+0.9806/0.9805/0.9810; 0.12/0.5 0.9813/0.9813/0.9815; 0.12/0.25
+0.9824/0.9817/0.9819; 0.14/0.3 0.9820/0.9818/0.9826 (0.9821); 0.14/0.2
+0.9820/0.9819/0.9819; 0.15/0.3 0.9819/0.9820/0.9824; 0.13/0.3
+0.9820/0.9817/0.9823. Seeds 10/11/12 at 0.14/0.3 0.9828/0.9817/0.9822 vs
+baseline 0.9825/0.9818/0.9820: noise. Completing only when the
+registration was updated after 2016 (move or reregister): 0.14/0.5
+0.9817/0.9816/0.9820, 0.14/0.8 0.9803/0.9804/0.9809. At 0.14/0.6 on seed 7
+middle close 797 -> 1644 (1400 real) while one-letter records fell
+4861 -> 4226 (5370 real): pair stats want fewer completions and record
+stats want more 2016 initials, because the generated sample is mostly
+current records (real is 2016-heavy), so a 2016-only trait barely reaches
+the record statistics. This needs the snapshot mix fixed first. Next
+candidates: snapshot presence (2016-only vs current-only voters), surname
+spelling corrections between snapshots, sex ratio.
