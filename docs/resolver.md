@@ -20,7 +20,9 @@ to the pipeline.
    `unordered` keys ignore part order. Blocks over `max_block_size` are
    skipped.
 3. Compare (`schema.rs`): each field of a pair gets a level, or none when
-   either side is missing. `swaps` lets two fields match crosswise, such
+   either side is missing. Given and family names are fuzzy at Jaro-Winkler
+   0.9 or within one edit when both have at least four letters, since
+   Jaro-Winkler punishes errors in the first letters. `swaps` lets two fields match crosswise, such
    as first and last name.
 4. Score (`model.rs`, `estimation.rs`): Fellegi-Sunter. m comes from the
    config. u is estimated from random record pairs and blended with the

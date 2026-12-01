@@ -84,7 +84,8 @@ impl Kind {
             Self::FamilyName | Self::Address => {
                 if x == y {
                     0
-                } else if jaro_winkler(x, y) >= FUZZY {
+                } else if similar(x, y) && (self == Self::FamilyName || jaro_winkler(x, y) >= FUZZY)
+                {
                     1
                 } else {
                     2
@@ -135,11 +136,13 @@ fn given_name(x: &[String], y: &[String]) -> u8 {
     if a.len() == 1 || b.len() == 1 {
         return if a[..1] == b[..1] { 2 } else { 3 };
     }
-    let close = x
-        .iter()
-        .any(|p| y.iter().any(|q| jaro_winkler(p, q) >= FUZZY));
+    let close = x.iter().any(|p| y.iter().any(|q| similar(p, q)));
 
     if close { 1 } else { 3 }
+}
+
+fn similar(x: &str, y: &str) -> bool {
+    jaro_winkler(x, y) >= FUZZY || x.len().min(y.len()) >= 4 && osa_distance(x, y) <= 1
 }
 
 fn dates(a: &[Date], b: &[Date]) -> u8 {
