@@ -111,6 +111,9 @@ fn resolvers() -> Result<Vec<Box<dyn Resolver>>> {
 }
 
 fn predict(tiers: &[(usize, Duration)], size: usize) -> Option<Duration> {
+    if tiers.len() < 2 {
+        return None;
+    }
     let &(last_size, last_time) = tiers.last()?;
     let exponent = match tiers.len().checked_sub(2).map(|index| tiers[index]) {
         Some((previous_size, previous_time)) if previous_time > Duration::ZERO => {
