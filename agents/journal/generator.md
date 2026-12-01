@@ -617,3 +617,29 @@ leaving-home entry). Next candidates: cap a child's stay in the parental
 household (household heads young enough that children are minors), then
 retry age-dependent moves and the registration lag; registry nicknames
 and middle-name-as-first.
+
+## 2026-12-01: wives take the husband's surname (discarded)
+
+Real dev pairs change surname by birth decade for women 0.8% (1920s),
+4.3% (1950s), 10.0% (1960s), 16.6% (1970s), 26.6% (1980s), 30.1% (1990s),
+and for men 0.2% to 1.4%. Generated men changed as often as women (1.9%
+in the 1940s, 10.8% in the 1990s): a partner always took the head's
+surname, and heads are half women, so husbands of female heads took the
+wife's name. Tried: a female head with a male partner takes his surname
+at marriage and the children take it too. Generated men then changed
+0.0% to 0.7%, women 2.1% to 18.5%. Dev realism seed 7/8/9: baseline
+0.9787/0.9776/0.9775 (mean 0.9779), new 0.9777/0.9775/0.9774 (0.9775);
+with shared_surname_rate 0.8 (in both profiles' population)
+0.9753/0.9765/0.9762, 0.9 0.9745/0.9751/0.9743. Total surname changes
+stayed 4.3% of pairs (7.6% real), since the same number of people marry,
+and agreement/street moved 0.046 -> 0.054 on seed 7 (exact 8473 -> 8643
+vs 7556 real) with agreement/middle_name 0.032 -> 0.033. Raising
+shared_surname_rate pushed agreement/middle_name to 0.045: maiden_middle
+0.8 per record makes too many changed women switch middles (real keep
+the same middle 57%, generated 17%). The male fix is right but only pays
+off once more women marry (daughters and single female heads) and
+maiden_middle is lowered. Next candidates: marriage for daughters and
+single female heads with maiden_middle retuned, then retry this; registry
+nicknames and middle-name-as-first (0.12% and 0.18% of real pairs,
+generated 0); registry first initial (real 0.03% of pairs, generated 1%
+from noise.initial / 4).
