@@ -2111,3 +2111,28 @@ seeds 7-12 baseline 0.98894/0.98940/0.98813/0.98833/0.98828/0.98876
 same out-of-state share but the gain sent to nearby towns (0.98857)
 overshot zip close (3869). Next candidates: retry validated registry
 addresses (no city or zip typos) now that city changes are near real.
+
+## 2026-12-01: voters registered after the first snapshot leave the middle name blank (discarded)
+
+Real dev records miss the middle name 7.9% of the time (generated 7.0%),
+but the gap sits in voters seen once: records only in the current
+snapshot miss it 12.9% (by birth decade 1950s 13.1%, 1970s 15.8%, 1990s
+10.9%, 2000s 12.4%) and only in 2016 8.3%, while voters in both
+snapshots miss it about 6% in either snapshot. So newer registrations
+(DMV and online forms after 2016) often leave the middle blank, and an
+in-state move keeps the old registration's middle. Generated misses it
+7% flat whatever the record count. Tried a registry rate
+`late_middle_blank`: a voter who comes of age after the first snapshot
+persistently has no middle name. Dev realism seeds 7-12 baseline
+0.98929/0.98939/0.98901/0.98961/0.98930/0.98940 (mean 0.98933); 0.07
+0.98964/0.98921/0.98946/0.98947/0.98930/0.98939 (0.98941); 0.15
+0.98980/0.98953/0.98954/0.98889/0.98950/0.98901 (0.98938); 0.25
+0.98892. At 0.15 on seed 7 missing/middle_name 0.0089 -> 0.0005 (3905
+missing vs 3928 real), but agreement/middle_name 0.0084 -> 0.0119 (both
+missing 1169 vs 991 real, partly the rng stream shifting) and the gain is
+noise. Generated people who come of age after 2016 are few, and the real
+late registrants are mostly adults who moved into the state, which the
+generator does not model (in-migrants appear on no first snapshot).
+Next candidates: in-migrants who join the registry after the first
+snapshot (current-only voters of every age), then retry this on them;
+retry validated registry addresses.
