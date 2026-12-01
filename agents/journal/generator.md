@@ -1554,3 +1554,26 @@ agreement/street mean 0.0177 -> 0.0065 (seed 7 exact 7574, close 350 vs
 1.2%. Other moves are noise. Remaining close-street gaps: apostrophes in
 road names the 2016 extract drops (MOORE'S -> MOORES, 17 per 10000 real
 pairs), street type changes (DR -> CT), longer rural road names.
+
+## 2026-12-01: voters who die between snapshots were on the first rolls
+
+Real dev voters seen once are almost never removed when old (1920s 0.8%,
+1930s-1950s 2.5%): a dead voter's removed 2025 record comes with a 2016
+record. Generated one-record voters born in the 1920s were removed 29%
+and 1930s 27%, since a single record always lands in the last snapshot,
+so a voter who died between snapshots appeared only as a removed
+registration; removed records were 5.2% vs 3.9% real while removed pairs
+were 1640 vs 2062. Now a voter adult and alive at the first snapshot who
+dies before the last has their first record in the first snapshot, and
+the removed one (at `deceased_removed`) as the second. Dev realism seeds
+7-12 baseline 0.98572/0.98649/0.98592/0.98609/0.98601/0.98546 (mean
+0.98595); deceased_removed 0.5 0.98583; 0.6 0.98630; 0.65 0.98670; 0.7
+0.98709/0.98758/0.98733/0.98681/0.98680/0.98648 (mean 0.98702); 0.75
+0.98601; 0.8 0.98545; 1.0 0.98207; 0.7 without the code change 0.98449.
+Kept 0.7. On seed 7 removed pairs 2070 (2062 real), missing/city 1866
+(1947), and removal of multi-record voters by decade 1920s 66%, 1930s
+47%, 1940s 24%, 1950s 11% (real 70/49/24/12). agreement/zip 0.026 ->
+0.009 and city 0.021 -> 0.014. Removal of young pairs is still low (1990s
+2.4% vs 5.8% real), the out-of-state movers NC removes. Next candidates:
+retry removing voters who leave the state now that removal counts match;
+birth_decade (1990s 7377 vs 5727 real).

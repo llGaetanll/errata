@@ -389,8 +389,12 @@ impl Generator {
             && alive_until < to
             && alive_until >= from.max(adult)
             && persists(person, source_index, DECEASED, source.deceased_removed);
+        let died_between = alive_until < to && alive_until >= from && adult <= from;
         let year = if source.snapshots && adult <= to {
             match index {
+                0 if died_between => from,
+                1 if died_between && deceased => to,
+                1 if died_between => return None,
                 0 if alive_until == to || deceased => to,
                 1 if adult <= from => from,
                 2.. if adult <= from && self.rng.random_bool(source.duplicate) => from,

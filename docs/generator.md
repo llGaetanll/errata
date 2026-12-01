@@ -119,8 +119,11 @@ NC's 2016 extract its share of voters born in the 1900s and 1910s.
 A snapshot source's `deceased_removed` rate is drawn once per person and
 source: those who die between the snapshots, adult and alive at the first,
 keep a removed registration in the last one, as the rolls mark dead voters
-removed rather than delete them. The registry uses 0.5, which with the
-age-blind `removed` rate gives removals their real rise with age.
+removed rather than delete them. The registry uses 0.7, which with the
+age-blind `removed` rate gives removals their real rise with age. A voter
+who dies between the snapshots was on the rolls at the first, so their
+first record is in the first snapshot and the removed one is a second
+record; a removed registration never stands alone.
 
 A household without a partner has a female head 65% of the time
 (`single_head_female_rate`), since single parents are mostly mothers and
