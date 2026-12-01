@@ -502,3 +502,23 @@ real pairs) and going by the middle name (DONALD ELLIS/ELLIS, 190); first
 initials are 29 real vs about 190 generated from the 0.02 initial noise.
 Next candidates: registry nicknames and middle-name-as-first, first
 initial rate, birth_decade (0.058), surname concentration (0.061).
+
+## 2026-12-01: two middle names
+
+Real dev middle names are 10+ letters 2.4% of the time vs 0.9% generated.
+Most of the gap is two-word middles (ANN MARIE, LEIGH MARIE, ROBERT
+LAWRENCE), which generated never had. In real pairs with an unchanged
+surname, the same two-word middle shows in both snapshots for 1.38% of
+women and 0.6% of men. By birth decade that is about 1% of women and 0.2%
+of men up to the 1960s, rising to 3.1% and 2.1% in the 1990s. Added a
+population `double_middle_rate` (0.01): women get it, men a fifth of it,
+plus one point per 15 years of birth after 1965, with the second name
+drawn like the first. Generated two-word middles: 1.39% women, 0.76% men.
+Dev realism seed 7/8/9: baseline 0.9776/0.9765/0.9776 (mean 0.9772), new
+0.9785/0.9774/0.9771 (0.9777). length/middle_name 0.044 -> 0.036 (10+ 438
+-> 794 vs 1206 real); seed 9's dip comes from address stats moving with
+the RNG stream. The rest of the 10+ gap is married women who write their
+given middle plus their maiden name (NICOLE HATCH after HATCH -> COZORT,
+338 real pairs), where `maiden_middle` only replaces the middle. Next
+candidates: maiden name appended to the given middle, registry nicknames
+and middle-name-as-first, birth_decade (0.060).

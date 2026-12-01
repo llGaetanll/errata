@@ -85,7 +85,10 @@ any decade, so rare names spread thin as in real records.
 Middle names are drawn from the first name table, except that a
 `filler_middle_rate` share (30%) come from `middle_names.txt`, the short
 names Americans favor as middle names (Ann, Marie, Lynn, Lee, Wayne, Ray)
-and rarely give as first names.
+and rarely give as first names. Some people get two middle names (Ann
+Marie, Robert Lawrence): `double_middle_rate` (1%) for women, a fifth of
+it for men, plus one percentage point for every 15 years of birth after
+1965, so about 3% of people born in the 1990s have two.
 
 Surnames come from the Census 2000 top 20000, each weighted by its count
 times its per-race shares reweighted from the US surname mix (white 67%,

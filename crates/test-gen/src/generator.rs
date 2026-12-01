@@ -159,7 +159,7 @@ impl Generator {
             let mut child = self.person(sex, year, surname);
             if junior {
                 child.first_name = head.first_name;
-                child.middle_name = head.middle_name;
+                child.middle_name = head.middle_name.clone();
                 child.suffix = Some("Jr");
                 child.email = child.email.map(|_| self.email(head.first_name, surname));
                 if self.rng.random_bool(0.5) {
@@ -201,14 +201,26 @@ impl Generator {
         let middle_name = self
             .rng
             .random_bool(population.middle_name_rate)
-            .then(|| {
-                if self.rng.random_bool(population.filler_middle_rate) {
-                    self.names.middle(sex, &mut self.rng)
-                } else {
-                    self.names.first(sex, year, &mut self.rng)
+            .then(|| self.middle(sex, year))
+            .filter(|middle| *middle != first_name)
+            .map(|middle| {
+                let weight = match sex {
+                    Sex::Female => 1.0,
+                    Sex::Male => 0.2,
+                } + f64::from(year.saturating_sub(DOUBLE_MIDDLE_FROM)) / 15.0;
+                if !self
+                    .rng
+                    .random_bool((population.double_middle_rate * weight).min(1.0))
+                {
+                    return middle.to_string();
                 }
-            })
-            .filter(|middle| *middle != first_name);
+                let second = self.middle(sex, year);
+                if second == middle {
+                    return middle.to_string();
+                }
+
+                format!("{middle} {second}")
+            });
         let month = self.rng.random_range(1..=12);
         let day = self.rng.random_range(1..=days_in_month(year, month));
 
@@ -240,6 +252,17 @@ impl Generator {
             email,
             uses_landline: self.rng.random_bool(population.landline_rate),
             seed: self.rng.random(),
+        }
+    }
+
+    fn middle(&mut self, sex: Sex, year: u32) -> &'static str {
+        if self
+            .rng
+            .random_bool(self.config.population.filler_middle_rate)
+        {
+            self.names.middle(sex, &mut self.rng)
+        } else {
+            self.names.first(sex, year, &mut self.rng)
         }
     }
 
@@ -360,7 +383,7 @@ impl Generator {
                     {
                         birth_surname.to_string()
                     } else {
-                        let Some(middle) = person.middle_name else {
+                        let Some(middle) = &person.middle_name else {
                             continue;
                         };
                         if self.rng.random_bool(noise.initial)
@@ -452,6 +475,7 @@ impl Generator {
 }
 
 const MAX_AGE: u32 = 115;
+const DOUBLE_MIDDLE_FROM: u32 = 1965;
 const GOMPERTZ_BASE: f64 = -10.2;
 const GOMPERTZ_SLOPE: f64 = 0.09;
 const MIDDLE_INITIAL: u64 = 1 << 48;

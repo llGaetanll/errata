@@ -4,7 +4,7 @@ use crate::sex::Sex;
 
 pub(crate) struct Person {
     pub(crate) first_name: &'static str,
-    pub(crate) middle_name: Option<&'static str>,
+    pub(crate) middle_name: Option<String>,
     pub(crate) suffix: Option<&'static str>,
     pub(crate) sex: Sex,
     pub(crate) dob: Date,

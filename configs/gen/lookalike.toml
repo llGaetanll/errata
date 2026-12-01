@@ -5,6 +5,7 @@ end_year = 2025
 [population]
 middle_name_rate = 0.4
 filler_middle_rate = 0.3
+double_middle_rate = 0.01
 partner_rate = 0.85
 shared_surname_rate = 0.9
 roommate_rate = 0.4
