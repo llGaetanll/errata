@@ -661,3 +661,24 @@ candidates: generated pairs change state 3.8% (real 0, since NC drops
 out-of-state movers), registry nicknames and middle-name-as-first (real
 first_name different 0.66% of pairs, generated 0), birth year missing
 215 generated vs 5 real.
+
+## 2026-12-01: the registry removes voters who leave the state (discarded)
+
+Real dev pairs never change state: all 166303 pairs with a state on both
+records say NC, since NC removes out-of-state movers (street REMOVED, no
+state), 3.9% of real records. Generated pairs change state 1511 of 40608
+times on seed 7, and 4.7% of records are removed. Tried: a snapshot
+source marks the last-snapshot record removed when the household's state
+differs from the first snapshot's, with `removed` lowered to compensate.
+Dev realism seeds 7-12: baseline mean 0.9784; removed 0.08 mean 0.9773,
+0.05 0.9777, 0.04 0.9779 (0.9775/0.9777/0.9781/0.9781/0.9785/0.9775),
+0.02 0.9774. At 0.04 on seed 7 state changes went to 0, agreement/state
+0.041 -> 0.026 and agreement/zip 0.061 -> 0.046, but agreement/street
+0.053 -> 0.068, city 0.046 -> 0.058, and phone 0.039 -> 0.044: the
+interstate movers were a large share of the pairs that change street,
+and generated pairs already change street too rarely (exact 42.4% vs
+37.8% real). Interstate moves are only 6% of generated moves (SAME_CITY,
+NEARBY, SAME_STATE), and real in-state moves are more common, so retry
+after raising in-state moves (age-dependent move rate once grown children
+leave home). Next candidates: registry nicknames and middle-name-as-first,
+birth year missing (215 generated vs 5 real).
