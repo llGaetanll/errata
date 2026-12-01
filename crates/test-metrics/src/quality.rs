@@ -1,3 +1,4 @@
+use std::collections::BTreeMap;
 use std::collections::HashMap;
 
 use api_common::EntityId;
@@ -21,7 +22,7 @@ pub struct Quality {
 
 impl Quality {
     pub fn measure(predicted: &Partition, truth: &Partition) -> Result<Self, MetricsError> {
-        let mut cells: HashMap<(EntityId, EntityId), u64> = HashMap::new();
+        let mut cells: BTreeMap<(EntityId, EntityId), u64> = BTreeMap::new();
         let mut predicted_sizes: HashMap<EntityId, u64> = HashMap::new();
         let mut true_sizes: HashMap<EntityId, u64> = HashMap::new();
         for (record, true_entity) in truth.iter() {
