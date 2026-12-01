@@ -380,3 +380,27 @@ snapshot records that then disagree on year, while real ones are mostly
 removed singletons. Next candidates: the age shape (uniform head ages
 22 to 105 make too many voters born in the 1990s and too few before
 1950), surnames_at_shared_address (0.065), surname concentration (0.070).
+
+## 2026-12-01: registry covers one state (discarded)
+
+Real dev pair records are all NC (current state blank only on removed
+registrations), while 4.2% of generated pairs disagree on state: the
+gazetteer is national, so households that move across a state line
+between snapshots stay in the registry. Tried: in a snapshot source, a
+household whose state differs between the first and last snapshot appears
+in only one of them, chosen 50/50 per household (no duplicates). Dev
+realism seed 7/8/9: baseline 0.9745/0.9754/0.9744 (mean 0.9748), new
+0.9745/0.9749/0.9743 (0.9746). agreement/state close 4.2% -> 0 (0.042 ->
+0.029, the rest is one missing 7.4% vs 10.3% real), but dropping those
+pairs made addresses agree more: agreement/city 0.036 -> 0.058 (different
+31.2% vs 34.1% real), street 0.042 -> 0.053, while zip improved 0.057 ->
+0.038. Generated interstate moves are only about 6% of moves. Also found
+while looking at birth_decade: real voters are 41% snapshot-only, 33% in
+both, 26% current-only, vs generated 6%, 42%, 52%; generated current-only
+voters come from a record count of 1 even when they were adult in 2016,
+and real 2016 snapshot-only voters span all ages (moved away, purged),
+while generated ones are only the dead. Real 2016 snapshot also has no
+voter born after 1997 (1997 at a third), generated includes 1998 and 1999
+(3.4% of 2016 records). Next candidates: snapshot presence from the
+timeline (adult and in the registry at each snapshot) with leaving
+registrants, the January 2016 age cutoff, surname concentration (0.070).
