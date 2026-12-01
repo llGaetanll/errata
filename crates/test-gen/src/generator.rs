@@ -158,7 +158,7 @@ impl Generator {
             members.push(self.person(sex, year, surname));
         }
 
-        let children = self.geometric(population.children_mean);
+        let children = self.poisson(population.children_mean);
         let earliest = head_year + 20;
         let latest = (head_year + 45).min(end);
         let other_parent = self.names.last(&mut self.rng);
@@ -333,6 +333,18 @@ impl Generator {
         let another = mean / (1.0 + mean);
         let mut count = 0;
         while self.rng.random_bool(another) {
+            count += 1;
+        }
+
+        count
+    }
+
+    fn poisson(&mut self, mean: f64) -> usize {
+        let limit = (-mean).exp();
+        let mut product = self.rng.random::<f64>();
+        let mut count = 0;
+        while product > limit {
+            product *= self.rng.random::<f64>();
             count += 1;
         }
 

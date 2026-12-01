@@ -136,6 +136,11 @@ a space otherwise (FOGLEMAN-DIXON, BRUNER RIMMER). Such a woman never
 writes her birth surname as middle name, since it is already in her
 surname.
 
+The number of children in a household is Poisson with mean 0.9
+(`children_mean`), born 20 to 45 years after the head. Few households
+hold four or more children, as a geometric count would give, so real
+addresses with five or more voters stay rare.
+
 Each child carries the surname of another parent 10% of the time
 (`other_parent_rate`): stepchildren, children of a single parent who
 carry the absent parent's name, and grandchildren. Such children in one

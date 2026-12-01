@@ -1244,3 +1244,25 @@ of rare long names such as MARGUERITE, CLEMENTINE), the registry
 dropping one part of a compound surname (last name different 859 vs
 1511 real), birth_decade 1990s (7559 vs 5727 real), residents_per_address
 5+ (1358 vs 668 real).
+
+## 2026-12-01: children per household are Poisson
+
+Generated addresses with 5+ residents were 1358 vs 668 real per sample,
+3 residents 3988 vs 4594: the geometric child count (mean 1) puts half of
+households at no children and 6% at four or more, while completed
+families cluster at one to three. The earlier "adult children leave"
+attempts named this as the prerequisite. Children are now Poisson.
+Dev realism seeds 7-12 baseline 0.98452/0.98478/0.98433/0.98489/0.98412/
+0.98438 (mean 0.98450); Poisson mean 1.0 0.98469/0.98424/0.98444/0.98422/
+0.98529/0.98447 (0.98456; 3 overshoots, 5277); 0.9 0.98489/0.98541/
+0.98500/0.98470/0.98495/0.98491 (0.98498, above baseline on every seed);
+0.8 mean 0.98407; 1.1 mean 0.98407. Kept 0.9 in registry and mixed. On
+seed 7 residents_per_address 1/2/3/4/5+ 20557/17218/5000/1469/470 (real
+17813/14277/4594/1568/668). The change reshuffles the RNG, so other
+statistics moved by noise. Next candidates: too many one- and
+two-resident addresses (heads drawn uniformly from 22 to 115), the
+registry dropping one part of a compound surname (last name different
+859 vs 1511 real), birth_decade 1990s (7559 vs 5727 real), real moves
+within the state (street close 444 vs 160 real, mostly renumbering or
+nearby houses on the same road; move_rate 0.11/0.12 alone scored
+0.98341/0.98164 on seeds 7-9, city and zip exact fell too far).
