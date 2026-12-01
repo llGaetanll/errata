@@ -1,23 +1,36 @@
+mod agent_view;
 mod agents_config;
 mod args;
 mod command;
+mod config_rewrite;
 mod dataset;
 mod datasets;
+mod drift;
+mod drift_step;
 mod duty;
 mod exact_fields;
+mod fold_counts;
 mod git;
 mod history;
 mod judge;
 mod memory;
 mod one_entity;
+mod pair_counts;
 mod paths;
 mod perf;
 mod pin;
+mod real;
+mod real_config;
+mod real_dataset;
+mod real_result;
+mod real_results;
 mod realism;
+mod rename;
 mod run;
 mod run_result;
 mod scorecard;
 mod singletons;
+mod split;
 mod suite;
 mod suite_config;
 mod suite_results;
@@ -44,6 +57,8 @@ fn main() -> Result<()> {
             generator_stalls,
         } => duty::duty(&sha, generator_stalls),
         Command::Realism { sha } => realism::show(&sha),
+        Command::Real { sha } => real::run(&sha),
+        Command::Drift { n } => drift::show(n),
         Command::Pin { sha } => pin::pin(&sha),
         Command::Judge {
             before,

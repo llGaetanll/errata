@@ -6,8 +6,10 @@ use anyhow::Result;
 use crate::agents_config::AgentsConfig;
 use crate::git::git;
 use crate::paths::Paths;
+use crate::real_results::RealResults;
 use crate::realism::measure;
 use crate::scorecard::Scorecard;
+use crate::split::Split;
 
 pub fn judge(before: &str, after: &str, role: &str) -> Result<()> {
     let paths = Paths::discover()?;
@@ -27,18 +29,73 @@ pub fn judge(before: &str, after: &str, role: &str) -> Result<()> {
         writeln!(io::stdout().lock(), "{verdict}")?;
         return Ok(());
     }
-    let verdict = match (
-        Scorecard::load(&paths, &resolve(before)?, &config.resolver),
-        Scorecard::load(&paths, &resolve(after)?, &config.resolver),
-    ) {
-        (_, Err(error)) => format!("revert the new commit has no results: {error}"),
-        (Err(_), Ok(_)) => "keep there is no baseline to compare with".to_string(),
-        (Ok(before), Ok(after)) => compare(&config, &before, &after, role),
+    let (before, after) = (resolve(before)?, resolve(after)?);
+    let verdict = match holdout_gate(&paths, &config, &before, &after)? {
+        Some(verdict) => verdict,
+        None => match (
+            Scorecard::load(&paths, &before, &config.resolver),
+            Scorecard::load(&paths, &after, &config.resolver),
+        ) {
+            (_, Err(error)) => format!("revert the new commit has no results: {error}"),
+            (Err(_), Ok(_)) => "keep there is no baseline to compare with".to_string(),
+            (Ok(before), Ok(after)) => compare(&config, &before, &after, role),
+        },
     };
 
     writeln!(io::stdout().lock(), "{verdict}")?;
 
     Ok(())
+}
+
+fn holdout_gate(
+    paths: &Paths,
+    config: &AgentsConfig,
+    before: &str,
+    after: &str,
+) -> Result<Option<String>> {
+    let Some(old) = RealResults::load(paths, before, Split::Holdout)? else {
+        return Ok(None);
+    };
+    let Some(new) = RealResults::load(paths, after, Split::Holdout)? else {
+        return Ok(Some(
+            "revert the new commit has no held-out real results".to_string(),
+        ));
+    };
+    for run in &new.runs {
+        let Some(previous) = old.get(&run.dataset) else {
+            continue;
+        };
+        let delta = run.counts.f1() - previous.counts.f1();
+        let fold_deltas: Vec<f64> = run
+            .folds
+            .iter()
+            .zip(&previous.folds)
+            .map(|(new, old)| new.f1() - old.f1())
+            .collect();
+        let threshold = config
+            .judge
+            .holdout_min_drop
+            .max(config.judge.holdout_z * standard_error(&fold_deltas));
+        if delta < -threshold {
+            return Ok(Some(format!(
+                "revert held-out real data ({}, {}) got worse beyond its noise",
+                run.dataset, run.domain
+            )));
+        }
+    }
+
+    Ok(None)
+}
+
+fn standard_error(values: &[f64]) -> f64 {
+    let n = values.len() as f64;
+    if n < 2.0 {
+        return 0.0;
+    }
+    let mean = values.iter().sum::<f64>() / n;
+    let variance = values.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / (n - 1.0);
+
+    (variance / n).sqrt()
 }
 
 fn compare(config: &AgentsConfig, before: &Scorecard, after: &Scorecard, role: &str) -> String {

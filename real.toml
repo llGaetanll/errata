@@ -1,0 +1,29 @@
+folds = 10
+
+[[datasets]]
+name = "nc-voters"
+domain = "people"
+split = "dev"
+dir = "data/real/dev/pairs"
+config = "configs/resolve/default.toml"
+
+[datasets.rename.dob]
+to = "birth_year"
+kind = "category"
+m = [0.95, 0.05]
+u = [0.015, 0.985]
+levels = { exact = "exact", close = "exact", same_year = "exact", different = "different" }
+
+[[datasets]]
+name = "nc-voters"
+domain = "people"
+split = "holdout"
+dir = "data/real/test/pairs"
+config = "configs/resolve/default.toml"
+
+[datasets.rename.dob]
+to = "birth_year"
+kind = "category"
+m = [0.95, 0.05]
+u = [0.015, 0.985]
+levels = { exact = "exact", close = "exact", same_year = "exact", different = "different" }

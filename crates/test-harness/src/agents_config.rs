@@ -23,6 +23,8 @@ pub struct DutyConfig {
     pub speed_size: usize,
     pub max_ms: f64,
     pub stall_turns: u32,
+    pub max_drift: f64,
+    pub drift_window: usize,
 }
 
 #[derive(Debug, Deserialize)]
@@ -32,6 +34,8 @@ pub struct JudgeConfig {
     pub slowdown_tolerance: f64,
     pub f1_gain_for_slowdown: f64,
     pub stall_gain: f64,
+    pub holdout_min_drop: f64,
+    pub holdout_z: f64,
 }
 
 #[derive(Debug, Deserialize)]

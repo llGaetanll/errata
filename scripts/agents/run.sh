@@ -109,7 +109,7 @@ while [ ! -e "$stop" ]; do
     tree="$root/.agents/$role"
     checkout "$tree" master
     prompt="You are the $role agent. The controller put you on duty because $reason. Read agents/$role.md and do exactly one iteration as it describes, then stop."
-    if (cd "$tree" && timeout "$turn_timeout" "$agent" -p "$prompt" --permission-mode acceptEdits >>"$log" 2>&1); then
+    if (cd "$tree" && ERRATA_AGENT=$role timeout "$turn_timeout" "$agent" -p "$prompt" --permission-mode acceptEdits >>"$log" 2>&1); then
         failures=0
     else
         failures=$((failures + 1))

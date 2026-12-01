@@ -11,6 +11,7 @@ use crate::git::cargo_build;
 use crate::git::checkout;
 use crate::git::git;
 use crate::paths::Paths;
+use crate::real;
 
 pub fn run(sha: Option<&str>) -> Result<()> {
     let paths = Paths::discover()?;
@@ -44,6 +45,10 @@ pub fn run(sha: Option<&str>) -> Result<()> {
         .context("running the suite")?;
     ensure!(status.success(), "the suite failed on {sha}");
     info!(sha, path = %out.display(), "recorded results");
+
+    if git(&paths.root, ["cat-file", "-e", "master:real.toml"]).is_ok() {
+        real::evaluate(&paths, &worktree, &target, &sha)?;
+    }
 
     Ok(())
 }

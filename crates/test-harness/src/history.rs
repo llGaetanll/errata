@@ -6,12 +6,16 @@ use std::io::Write;
 use anyhow::Context;
 use anyhow::Result;
 
+use crate::agent_view::is_agent;
 use crate::git::git;
 use crate::paths::Paths;
+use crate::real_results::RealResults;
+use crate::split::Split;
 use crate::suite_results::SuiteResults;
 use crate::table;
 
 struct Entry {
+    sha: String,
     short: String,
     subject: String,
     log_exists: bool,
@@ -44,6 +48,7 @@ pub fn show(n: usize, resolver: &str, size: Option<usize>) -> Result<()> {
             None
         };
         entries.push(Entry {
+            sha: sha.to_string(),
             short: short.to_string(),
             subject: subject.to_string(),
             log_exists: paths.results.join(format!("{sha}.log")).exists(),
@@ -102,6 +107,7 @@ pub fn show(n: usize, resolver: &str, size: Option<usize>) -> Result<()> {
                         table::write_row(&mut out, run, deltas.get(&run.profile).copied())?;
                     }
                 }
+                write_real(&mut out, &paths, &entry.sha)?;
             }
             None if entry.log_exists => writeln!(
                 out,
@@ -109,6 +115,40 @@ pub fn show(n: usize, resolver: &str, size: Option<usize>) -> Result<()> {
                 entry.short, entry.subject
             )?,
             None => writeln!(out, "{} {}  (not run)", entry.short, entry.subject)?,
+        }
+    }
+
+    Ok(())
+}
+
+fn write_real(out: &mut impl Write, paths: &Paths, sha: &str) -> Result<()> {
+    let mut splits = vec![Split::Dev];
+    if !is_agent() {
+        splits.push(Split::Holdout);
+    }
+    for split in splits {
+        let Some(results) = RealResults::load(paths, sha, split)? else {
+            continue;
+        };
+        for run in &results.runs {
+            let label = match split {
+                Split::Dev => "real",
+                Split::Holdout => "held-out",
+            };
+            writeln!(
+                out,
+                "  {:<16} {:<10} {:>8} {:>6.3} {:>6.3} {:>6.3} {:>7} {:>6} {:>15} {:>9.2}",
+                label,
+                run.dataset,
+                run.records,
+                run.counts.precision(),
+                run.counts.recall(),
+                run.counts.f1(),
+                "",
+                "",
+                run.domain,
+                run.ms
+            )?;
         }
     }
 

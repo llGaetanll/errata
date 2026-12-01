@@ -52,6 +52,18 @@ pub enum Command {
         #[arg(long)]
         role: String,
     },
+    /// Score a commit's resolver on the real labeled datasets in real.toml
+    Real {
+        /// Commit to measure
+        #[arg(long, default_value = "HEAD")]
+        sha: String,
+    },
+    /// Show synthetic, real and held-out F1 per commit and the drift between them
+    Drift {
+        /// Number of commits
+        #[arg(short, default_value_t = 20)]
+        n: usize,
+    },
     /// Print the realism of the generator at a commit, scored on the test reference
     Realism {
         /// Commit whose generator is scored
