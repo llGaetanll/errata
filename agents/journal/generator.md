@@ -59,3 +59,18 @@ per record at 26%. Dev realism 0.9219 -> 0.9297, agreement/phone 0.255 ->
 both are present, real pairs differ 41% of the time vs 22% generated
 (phone_change_rate too low for a 9-year gap). Next candidates: phone change
 rate, richer gazetteer then in-state moves, birth decades before 1945.
+
+## 2026-12-01: mortality (discarded)
+
+Real 2016 snapshot records include many voters born 1915-1940 who are gone
+today (snapshot records outnumber current ones); heads were drawn at most
+80 years old in 2025 and nobody died. Tried: heads born up to 105 years
+before the end year, each person dies by a Gompertz hazard
+exp(-10.2 + 0.09 age), and sources do not observe people after death
+(snapshot pairs lose their current record). birth_decade 0.203 -> 0.124,
+but surnames_at_shared_address 0.186 -> 0.224 and residents_per_address
+rose to 0.072 (more widowed single-resident addresses). Dev realism seed 7
+0.9297 -> 0.9294, seed 8 0.9305 -> 0.9294, seed 9 0.9297 -> 0.9290.
+Shared-address stats need unrelated co-residents (apartments, roommates)
+first; retry mortality after that. Real 1899 birth years (0.5% of records)
+are a placeholder date.
