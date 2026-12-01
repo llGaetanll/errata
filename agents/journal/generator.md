@@ -876,3 +876,23 @@ from households, where a wife with a compound or a not-yet-married head
 now differs from her husband and children. Next candidates: surname
 spelling corrections between snapshots (real close 50 vs 4), surname
 concentration, birth_decade (1990s 7517 vs 5727 real).
+
+## 2026-12-01: grown children who left are not in the household (discarded)
+
+Generated addresses with 5+ residents are 3.2% vs 1.7% real, and 3
+residents 9.8% vs 11.8%: children never leave. The discarded leave_rate
+moved leavers to one-person addresses; this time a child who has left by
+the end year (a yearly hazard from 18) is simply not generated, since
+independent heads already stand for adults living on their own. Dev
+realism seeds 7/8/9: baseline 0.9812/0.9811/0.9815 (mean 0.9813); 0.1
+0.9715/0.9715/0.9709; 0.04 0.9750/0.9745/0.9749; 0.02
+0.9777/0.9773/0.9775. At 0.02 on seed 7 5+ fell 1349 -> 681 (real 668)
+but 3 fell too (4168 -> 3635, real 4594) and 1 rose 19426 -> 23077
+(17813): smaller households need more households to fill the size, and
+heads are drawn uniformly from 22 to 115, so 1990s rose 7517 -> 8277
+(5727 real) and birth_decade 0.059 -> 0.087; surnames_at_shared_address
+0.012 -> 0.052 (all different 9031 vs 7047). Removing members only works
+once head ages follow real householder ages (few heads under 30) and
+families have fewer 0-child and 4+ cases than the geometric. Next
+candidates: head age distribution, then retry leaving; surname spelling
+corrections between snapshots; surname concentration.
