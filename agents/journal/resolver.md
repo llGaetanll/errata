@@ -30,3 +30,12 @@ condition on shared letters before Jaro-Winkler. F1 at 100000: noisy 0.888
 to 0.894, mixed 0.959 to 0.963, lookalike 0.950 to 0.953, clean 0.996
 unchanged; mean 0.9481 to 0.9515. Worst 1M time on the same machine 4804ms
 on master to 3447ms (5719ms without the prefilter). Landed.
+
+## 2026-12-01: block on a name and half a phone
+
+Hypothesis: one-digit phone typos keep true pairs out of every block, since
+the phone key is exact. Blocking on first or last name soundex plus either
+half of the phone recovers them. Noisy inspect: never compared 26816 to
+23783. F1 at 100000 (gen-v13): noisy 0.889 to 0.894, mixed 0.962 unchanged,
+lookalike 0.953 to 0.954, clean 0.995 unchanged; mean 0.9498 to 0.9513.
+Worst 1M time 3447ms to 3718ms. Landed.

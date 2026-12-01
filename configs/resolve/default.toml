@@ -31,6 +31,14 @@ name = "phone"
 parts = [{ field = "phone" }]
 
 [[blocking]]
+name = "phone-name"
+parts = [{ field = "first_name", transform = "soundex" }, { field = "phone", transform = "halves" }]
+
+[[blocking]]
+name = "phone-name"
+parts = [{ field = "last_name", transform = "soundex" }, { field = "phone", transform = "halves" }]
+
+[[blocking]]
 name = "email"
 parts = [{ field = "email" }]
 

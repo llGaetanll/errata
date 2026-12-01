@@ -11,6 +11,7 @@ pub enum Transform {
     Soundex,
     Year,
     LocalPart,
+    Halves,
 }
 
 impl Transform {
@@ -33,6 +34,13 @@ impl Transform {
                 .split_once('@')
                 .map(|(local, _)| vec![local.to_string()])
                 .unwrap_or_default(),
+            (Self::Halves, Value::Text(text)) => {
+                let middle = text.len() / 2;
+                vec![
+                    format!("<{}", &text[..middle]),
+                    format!(">{}", &text[middle..]),
+                ]
+            }
             _ => Vec::new(),
         }
     }

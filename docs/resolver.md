@@ -15,7 +15,9 @@ to the pipeline.
 1. Normalize (`normalizer.rs`): each field's kind turns its column into a
    `Value`.
 2. Block (`blocking.rs`): each `[[blocking]]` key combines transformed
-   field values (exact, soundex, year, local part). Records sharing a key
+   field values (exact, soundex, year, local part, halves). Halves splits a
+   value into its two halves, so a name plus either half of a phone still
+   blocks a pair whose phone has one typo. Records sharing a key
    become candidate pairs. Keys with the same name share a namespace, and
    `unordered` keys ignore part order. Blocks over `max_block_size` are
    skipped.
