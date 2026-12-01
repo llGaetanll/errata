@@ -18,6 +18,8 @@ pub struct ErConfig {
     pub max_block_size: usize,
     pub estimate: Option<EstimateConfig>,
     pub identity: IdentityConfig,
+    #[serde(default)]
+    pub term_frequency: Vec<Field>,
     pub fields: BTreeMap<Field, FieldConfig>,
 }
 

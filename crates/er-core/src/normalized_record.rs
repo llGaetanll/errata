@@ -1,6 +1,7 @@
 use api_common::RecordId;
 
 use crate::Date;
+use crate::Field;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct NormalizedRecord {
@@ -18,4 +19,21 @@ pub struct NormalizedRecord {
     pub city: Option<String>,
     pub state: Option<String>,
     pub zip: Option<String>,
+}
+
+impl NormalizedRecord {
+    pub fn text(&self, field: Field) -> Option<&str> {
+        match field {
+            Field::FirstName => self.first_name.as_deref(),
+            Field::MiddleName => self.middle_name.as_deref(),
+            Field::LastName => self.last_name.as_deref(),
+            Field::Suffix => self.suffix.as_deref(),
+            Field::Phone => self.phone.as_deref(),
+            Field::Email => self.email.as_deref(),
+            Field::Street => self.street.as_deref(),
+            Field::City => self.city.as_deref(),
+            Field::Zip => self.zip.as_deref(),
+            Field::Sex | Field::Dob => None,
+        }
+    }
 }

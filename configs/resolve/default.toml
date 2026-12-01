@@ -1,6 +1,7 @@
 threshold = 0.8
 matches_per_record = 1.0
 max_block_size = 100
+term_frequency = ["first_name", "last_name"]
 
 [estimate]
 u_samples = 200000

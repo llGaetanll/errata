@@ -49,6 +49,7 @@ impl Er {
 
     pub fn model(&self, records: &[NormalizedRecord], comparisons: &[Comparison]) -> Model {
         let mut model = Model::from_config(&self.config, records.len());
+        model.learn_frequencies(&self.config.term_frequency, records);
         if let Some(estimate) = &self.config.estimate {
             model.u = estimate_u(records, estimate.u_samples);
             if estimate.iterations > 0 {
@@ -79,7 +80,11 @@ impl Resolver for Er {
             .par_iter()
             .zip(&comparisons)
             .filter_map(|(&(a, b), comparison)| {
-                let probability = model.probability(comparison);
+                let probability = model.pair_probability(
+                    comparison,
+                    &normalized[a as usize],
+                    &normalized[b as usize],
+                );
                 (probability >= self.config.threshold && self.identity.agrees(comparison))
                     .then_some((probability, a, b))
             })
