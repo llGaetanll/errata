@@ -6,7 +6,7 @@ use crate::run_result::RunResult;
 pub fn write_header(out: &mut impl Write) -> io::Result<()> {
     writeln!(
         out,
-        "  {:<16} {:<8} {:>8} {:>6} {:>6} {:>6} {:>7} {:>6} {:>15} {:>9} {:>11} {:>8}",
+        "  {:<16} {:<10} {:>8} {:>6} {:>6} {:>6} {:>7} {:>6} {:>15} {:>9} {:>11} {:>8}",
         "resolver",
         "profile",
         "size",
@@ -28,7 +28,7 @@ pub fn write_row(out: &mut impl Write, run: &RunResult, delta: Option<f64>) -> i
     let entities = format!("{}/{}", quality.predicted_entities, quality.true_entities);
     writeln!(
         out,
-        "  {:<16} {:<8} {:>8} {:>6.3} {:>6.3} {:>6.3} {:>7} {:>6.3} {:>15} {:>9.2} {:>11.0} {:>8.1}",
+        "  {:<16} {:<10} {:>8} {:>6.3} {:>6.3} {:>6.3} {:>7} {:>6.3} {:>15} {:>9.2} {:>11.0} {:>8.1}",
         run.resolver,
         run.profile,
         run.size,

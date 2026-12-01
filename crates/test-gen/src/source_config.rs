@@ -1,0 +1,38 @@
+use std::collections::BTreeMap;
+
+use serde::Deserialize;
+
+use crate::DateFormat;
+use crate::Field;
+use crate::NoiseConfig;
+use crate::PhoneFormat;
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SourceConfig {
+    pub name: String,
+    pub weight: f64,
+    pub years: [u32; 2],
+    pub fields: Vec<Field>,
+    pub date_format: DateFormat,
+    pub phone_format: PhoneFormat,
+    #[serde(default)]
+    pub uppercase: bool,
+    #[serde(default)]
+    pub abbreviate_street: f64,
+    #[serde(default)]
+    pub missing_rate: f64,
+    #[serde(default)]
+    pub missing: BTreeMap<Field, f64>,
+    #[serde(default)]
+    pub noise: NoiseConfig,
+}
+
+impl SourceConfig {
+    pub(crate) fn missing_rate(&self, field: Field) -> f64 {
+        self.missing
+            .get(&field)
+            .copied()
+            .unwrap_or(self.missing_rate)
+    }
+}

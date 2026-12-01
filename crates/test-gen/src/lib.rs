@@ -1,12 +1,32 @@
+mod address;
+mod city;
 mod dataset;
+mod date;
+mod date_format;
+mod field;
+mod gazetteer;
 mod gen_config;
 mod generator;
-mod name_table;
+mod history;
+mod household;
+mod names;
+mod noise;
+mod noise_config;
 mod person;
-mod typo;
+mod phone_format;
+mod population_config;
+mod ranked;
+mod sex;
+mod source_config;
 
 pub use dataset::Dataset;
+pub use date_format::DateFormat;
+pub use field::Field;
 pub use gen_config::GenConfig;
 pub use generator::Generator;
+pub use noise_config::NoiseConfig;
+pub use phone_format::PhoneFormat;
+pub use population_config::PopulationConfig;
+pub use source_config::SourceConfig;
 
-pub const GENERATOR_VERSION: u32 = 1;
+pub const GENERATOR_VERSION: u32 = 2;

@@ -10,3 +10,6 @@ api-common.workspace = true
 rand.workspace = true
 rand_chacha.workspace = true
 serde.workspace = true
+
+[dev-dependencies]
+toml.workspace = true

@@ -1,0 +1,30 @@
+use serde::Deserialize;
+
+#[derive(Clone, Copy, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PopulationConfig {
+    pub middle_name_rate: f64,
+    pub partner_rate: f64,
+    pub shared_surname_rate: f64,
+    pub children_mean: f64,
+    pub twin_rate: f64,
+    pub junior_rate: f64,
+    pub landline_rate: f64,
+    pub move_rate: f64,
+    pub phone_change_rate: f64,
+}
+
+impl PopulationConfig {
+    pub(crate) fn rates(&self) -> [(&'static str, f64); 8] {
+        [
+            ("middle_name_rate", self.middle_name_rate),
+            ("partner_rate", self.partner_rate),
+            ("shared_surname_rate", self.shared_surname_rate),
+            ("twin_rate", self.twin_rate),
+            ("junior_rate", self.junior_rate),
+            ("landline_rate", self.landline_rate),
+            ("move_rate", self.move_rate),
+            ("phone_change_rate", self.phone_change_rate),
+        ]
+    }
+}

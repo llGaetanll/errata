@@ -1,0 +1,32 @@
+pub(crate) struct History<T> {
+    entries: Vec<(u32, T)>,
+}
+
+impl<T> History<T> {
+    pub(crate) fn new(initial: T) -> Self {
+        Self {
+            entries: vec![(0, initial)],
+        }
+    }
+
+    pub(crate) fn change(&mut self, year: u32, value: T) {
+        self.entries.push((year, value));
+    }
+
+    pub(crate) fn at(&self, year: u32) -> &T {
+        let (_, value) = self
+            .entries
+            .iter()
+            .rev()
+            .find(|(from, _)| *from <= year)
+            .unwrap_or(&self.entries[0]);
+
+        value
+    }
+
+    pub(crate) fn latest(&self) -> &T {
+        let (_, value) = self.entries.last().unwrap_or(&self.entries[0]);
+
+        value
+    }
+}

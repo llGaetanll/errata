@@ -12,10 +12,18 @@ use rand::seq::SliceRandom;
 use rand_chacha::ChaCha8Rng;
 
 use crate::Dataset;
+use crate::Field;
 use crate::GenConfig;
-use crate::name_table::NameTable;
+use crate::date::Date;
+use crate::date::days_in_month;
+use crate::gazetteer::Gazetteer;
+use crate::history::History;
+use crate::household::Household;
+use crate::names::Names;
+use crate::noise::corrupt;
+use crate::noise::initial;
 use crate::person::Person;
-use crate::typo::typo;
+use crate::sex::Sex;
 
 const EMAIL_DOMAINS: [(&str, f64); 6] = [
     ("gmail.com", 40.0),
@@ -29,18 +37,23 @@ const EMAIL_DOMAINS: [(&str, f64); 6] = [
 pub struct Generator {
     config: GenConfig,
     rng: ChaCha8Rng,
-    first_names: NameTable,
-    last_names: NameTable,
+    names: Names,
+    gazetteer: Gazetteer,
+    sources: WeightedIndex<f64>,
     domains: WeightedIndex<f64>,
 }
 
 impl Generator {
     pub fn new(config: GenConfig, seed: u64) -> Self {
+        let sources = WeightedIndex::new(config.sources.iter().map(|source| source.weight))
+            .expect("source weights are validated");
+
         Self {
             config,
             rng: ChaCha8Rng::seed_from_u64(seed),
-            first_names: NameTable::ranked(include_str!("../data/first_names.txt")),
-            last_names: NameTable::ranked(include_str!("../data/last_names.txt")),
+            names: Names::load(),
+            gazetteer: Gazetteer::load(),
+            sources,
             domains: WeightedIndex::new(EMAIL_DOMAINS.map(|(_, weight)| weight))
                 .expect("domain weights are positive"),
         }
@@ -49,14 +62,19 @@ impl Generator {
     pub fn generate(&mut self, size: usize) -> Dataset {
         let mut observations = Vec::with_capacity(size);
         let mut person_id = 0;
-        while observations.len() < size {
-            let person = self.person();
-            let count = self.record_count().min(size - observations.len());
-            for _ in 0..count {
-                let (source, fields) = self.observe(&person);
-                observations.push((person_id, source, fields));
+        'households: while observations.len() < size {
+            let household = self.household();
+            for person in &household.members {
+                let count = self.record_count().min(size - observations.len());
+                for _ in 0..count {
+                    let (source, fields) = self.observe(person, &household);
+                    observations.push((person_id, source, fields));
+                }
+                person_id += 1;
+                if observations.len() == size {
+                    break 'households;
+                }
             }
-            person_id += 1;
         }
         observations.shuffle(&mut self.rng);
 
@@ -71,27 +89,128 @@ impl Generator {
         Dataset { records, truth }
     }
 
-    fn person(&mut self) -> Person {
-        let first_name = self.first_names.sample(&mut self.rng);
-        let last_name = self.last_names.sample(&mut self.rng);
-        let year = self.rng.random_range(1940..=2008);
+    fn household(&mut self) -> Household {
+        let population = self.config.population;
+        let end = self.config.end_year;
+        let surname = self.names.last(&mut self.rng);
+        let head_sex = self.sex();
+        let head_year = self.rng.random_range(end - 80..=end - 22);
+        let mut head = self.person(head_sex, head_year, surname);
+
+        let mut members = Vec::new();
+        if self.rng.random_bool(population.partner_rate) {
+            let sex = if self.rng.random_bool(0.9) {
+                head_sex.opposite()
+            } else {
+                head_sex
+            };
+            let year = self
+                .rng
+                .random_range(head_year - 6..=head_year + 6)
+                .min(end - 18);
+            let birth_surname = self.names.last(&mut self.rng);
+            let mut partner = self.person(sex, year, birth_surname);
+            if birth_surname != surname && self.rng.random_bool(population.shared_surname_rate) {
+                let married = self.rng.random_range((year + 20).min(end)..=end);
+                partner.surnames.change(married, surname);
+            }
+            members.push(partner);
+        }
+
+        let children = self.geometric(population.children_mean);
+        let earliest = head_year + 20;
+        let latest = (head_year + 45).min(end);
+        for index in 0..children {
+            if earliest > latest {
+                break;
+            }
+            let junior =
+                index == 0 && head_sex == Sex::Male && self.rng.random_bool(population.junior_rate);
+            let sex = if junior { Sex::Male } else { self.sex() };
+            let year = self.rng.random_range(earliest..=latest);
+            let mut child = self.person(sex, year, surname);
+            if junior {
+                child.first_name = head.first_name;
+                child.middle_name = head.middle_name;
+                child.suffix = Some("Jr");
+                child.email = child.email.map(|_| self.email(head.first_name, surname));
+                if self.rng.random_bool(0.5) {
+                    head.suffix = Some("Sr");
+                }
+            }
+            if self.rng.random_bool(population.twin_rate) {
+                let twin_sex = self.sex();
+                let mut twin = self.person(twin_sex, year, surname);
+                twin.dob = child.dob;
+                members.push(twin);
+            }
+            members.push(child);
+        }
+        members.insert(0, head);
+
+        let mut addresses = History::new(self.gazetteer.address(None, &mut self.rng));
+        for year in self.config.start_year..=end {
+            if self.rng.random_bool(population.move_rate) {
+                let city = addresses.latest().city;
+                addresses.change(year, self.gazetteer.address(Some(city), &mut self.rng));
+            }
+        }
+
+        Household {
+            addresses,
+            landline: self.phone(),
+            members,
+        }
+    }
+
+    fn person(&mut self, sex: Sex, year: u32, surname: &'static str) -> Person {
+        let population = self.config.population;
+        let first_name = self.names.first(sex, &mut self.rng);
+        let middle_name = self
+            .rng
+            .random_bool(population.middle_name_rate)
+            .then(|| self.names.first(sex, &mut self.rng))
+            .filter(|middle| *middle != first_name);
         let month = self.rng.random_range(1..=12);
         let day = self.rng.random_range(1..=days_in_month(year, month));
-        let phone = format!(
+
+        let mut phones = History::new(self.phone());
+        for change in self.config.start_year.max(year)..=self.config.end_year {
+            if self.rng.random_bool(population.phone_change_rate) {
+                let phone = self.phone();
+                phones.change(change, phone);
+            }
+        }
+        let email = (self.config.end_year - year >= 13).then(|| self.email(first_name, surname));
+
+        Person {
+            first_name,
+            middle_name,
+            suffix: None,
+            sex,
+            dob: Date { year, month, day },
+            surnames: History::new(surname),
+            phones,
+            email,
+            uses_landline: self.rng.random_bool(population.landline_rate),
+        }
+    }
+
+    fn sex(&mut self) -> Sex {
+        if self.rng.random_bool(0.5) {
+            Sex::Female
+        } else {
+            Sex::Male
+        }
+    }
+
+    fn phone(&mut self) -> String {
+        format!(
             "{}{}{:04}",
             self.rng.random_range(201..=989),
             self.rng.random_range(200..=999),
             self.rng.random_range(0..=9999)
-        );
-        let email = self.email(first_name, last_name);
-
-        Person {
-            first_name,
-            last_name,
-            dob: format!("{year:04}-{month:02}-{day:02}"),
-            phone,
-            email,
-        }
+        )
     }
 
     fn email(&mut self, first_name: &str, last_name: &str) -> String {
@@ -111,9 +230,9 @@ impl Generator {
         format!("{local}@{domain}")
     }
 
-    fn record_count(&mut self) -> usize {
-        let another = 1.0 - 1.0 / self.config.mean_records_per_person;
-        let mut count = 1;
+    fn geometric(&mut self, mean: f64) -> usize {
+        let another = mean / (1.0 + mean);
+        let mut count = 0;
         while self.rng.random_bool(another) {
             count += 1;
         }
@@ -121,41 +240,108 @@ impl Generator {
         count
     }
 
-    fn observe(&mut self, person: &Person) -> (String, BTreeMap<String, String>) {
-        let source =
-            self.config.sources[self.rng.random_range(0..self.config.sources.len())].clone();
-        let values = [
-            ("first_name", person.first_name.to_string()),
-            ("last_name", person.last_name.to_string()),
-            ("dob", person.dob.clone()),
-            ("phone", person.phone.clone()),
-            ("email", person.email.clone()),
-        ];
+    fn record_count(&mut self) -> usize {
+        1 + self.geometric(self.config.mean_records_per_person - 1.0)
+    }
+
+    fn observe(
+        &mut self,
+        person: &Person,
+        household: &Household,
+    ) -> (String, BTreeMap<String, String>) {
+        let source = &self.config.sources[self.sources.sample(&mut self.rng)];
+        let [from, to] = source.years;
+        let year = if person.dob.year <= to {
+            self.rng.random_range(from.max(person.dob.year)..=to)
+        } else {
+            person.dob.year
+        };
+        let noise = &source.noise;
+        let address = household.addresses.at(year);
 
         let mut fields = BTreeMap::new();
-        for (name, value) in values {
-            if self.rng.random_bool(self.config.missing_rate) {
+        for &field in &source.fields {
+            if self.rng.random_bool(source.missing_rate(field)) {
                 continue;
             }
-            let value = if self.rng.random_bool(self.config.typo_rate) {
-                typo(&value, &mut self.rng)
+            let value = match field {
+                Field::FirstName => {
+                    let nicknames = self.names.nicknames(person.first_name);
+                    if !nicknames.is_empty() && self.rng.random_bool(noise.nickname) {
+                        nicknames[self.rng.random_range(0..nicknames.len())].to_string()
+                    } else if self.rng.random_bool(noise.initial / 4.0) {
+                        initial(person.first_name)
+                    } else {
+                        person.first_name.to_string()
+                    }
+                }
+                Field::MiddleName => {
+                    let Some(middle) = person.middle_name else {
+                        continue;
+                    };
+                    if self.rng.random_bool(noise.initial) {
+                        initial(middle)
+                    } else {
+                        middle.to_string()
+                    }
+                }
+                Field::LastName => person.surnames.at(year).to_string(),
+                Field::Suffix => {
+                    let Some(suffix) = person.suffix else {
+                        continue;
+                    };
+                    suffix.to_string()
+                }
+                Field::Sex => person.sex.code().to_string(),
+                Field::Dob => {
+                    let date = if self.rng.random_bool(noise.day_month_swap) {
+                        person.dob.day_month_swapped()
+                    } else {
+                        person.dob
+                    };
+                    date.format(source.date_format)
+                }
+                Field::Phone => {
+                    let digits = if person.uses_landline {
+                        &household.landline
+                    } else {
+                        person.phones.at(year)
+                    };
+                    source.phone_format.format(digits)
+                }
+                Field::Email => {
+                    let Some(email) = &person.email else {
+                        continue;
+                    };
+                    email.clone()
+                }
+                Field::Street => {
+                    address.street_line(self.rng.random_bool(source.abbreviate_street))
+                }
+                Field::City => address.city.name.to_string(),
+                Field::State => address.city.state.to_string(),
+                Field::Zip => address.zip.clone(),
+            };
+            let value = corrupt(field, value, noise, &mut self.rng);
+            let value = if source.uppercase {
+                value.to_uppercase()
             } else {
                 value
             };
-            fields.insert(name.to_string(), value);
+            fields.insert(field.name().to_string(), value);
         }
 
-        (source, fields)
-    }
-}
-
-fn days_in_month(year: u32, month: u32) -> u32 {
-    match month {
-        2 if year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400)) => {
-            29
+        if self.rng.random_bool(noise.name_swap) {
+            let first = fields.remove(Field::FirstName.name());
+            let last = fields.remove(Field::LastName.name());
+            if let Some(last) = last {
+                fields.insert(Field::FirstName.name().to_string(), last);
+            }
+            if let Some(first) = first {
+                fields.insert(Field::LastName.name().to_string(), first);
+            }
         }
-        2 => 28,
-        4 | 6 | 9 | 11 => 30,
-        _ => 31,
+
+        (source.name.clone(), fields)
     }
 }

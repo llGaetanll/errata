@@ -1,0 +1,43 @@
+Houston,TX,770
+Los Angeles,CA,900
+Chicago,IL,606
+Phoenix,AZ,850
+Philadelphia,PA,191
+San Antonio,TX,782
+San Diego,CA,921
+Dallas,TX,752
+Austin,TX,787
+Jacksonville,FL,322
+Columbus,OH,432
+Charlotte,NC,282
+Indianapolis,IN,462
+Seattle,WA,981
+Denver,CO,802
+Nashville,TN,372
+Portland,OR,972
+Las Vegas,NV,891
+Memphis,TN,381
+Louisville,KY,402
+Baltimore,MD,212
+Milwaukee,WI,532
+Albuquerque,NM,871
+Tucson,AZ,857
+Fresno,CA,937
+Sacramento,CA,958
+Atlanta,GA,303
+Omaha,NE,681
+Raleigh,NC,276
+Miami,FL,331
+Tulsa,OK,741
+Cleveland,OH,441
+Wichita,KS,672
+Tampa,FL,336
+Pittsburgh,PA,152
+Cincinnati,OH,452
+Boise,ID,837
+Madison,WI,537
+Spokane,WA,992
+Springfield,IL,627
+Springfield,MO,658
+Columbia,SC,292
+Columbia,MO,652

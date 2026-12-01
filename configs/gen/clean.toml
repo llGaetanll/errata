@@ -1,4 +1,60 @@
-mean_records_per_person = 2.0
-typo_rate = 0.01
-missing_rate = 0.02
-sources = ["crm", "billing", "support"]
+mean_records_per_person = 2.5
+start_year = 2000
+end_year = 2025
+
+[population]
+middle_name_rate = 0.6
+partner_rate = 0.55
+shared_surname_rate = 0.7
+children_mean = 1.0
+twin_rate = 0.02
+junior_rate = 0.05
+landline_rate = 0.15
+move_rate = 0.1
+phone_change_rate = 0.05
+
+[[sources]]
+name = "crm"
+weight = 3.0
+years = [2015, 2025]
+fields = ["first_name", "last_name", "dob", "phone", "email", "street", "city", "state", "zip"]
+date_format = "iso"
+phone_format = "dashed"
+abbreviate_street = 0.5
+missing_rate = 0.01
+missing = { email = 0.05 }
+noise = {  }
+
+[[sources]]
+name = "billing"
+weight = 2.0
+years = [2010, 2025]
+fields = ["first_name", "middle_name", "last_name", "dob", "phone", "street", "city", "state", "zip"]
+date_format = "eu"
+phone_format = "digits"
+uppercase = true
+abbreviate_street = 0.9
+missing_rate = 0.01
+noise = {  }
+
+[[sources]]
+name = "support"
+weight = 2.0
+years = [2018, 2025]
+fields = ["first_name", "last_name", "email", "phone"]
+date_format = "iso"
+phone_format = "parens"
+missing_rate = 0.01
+noise = {  }
+
+[[sources]]
+name = "dmv"
+weight = 1.0
+years = [2000, 2025]
+fields = ["first_name", "middle_name", "last_name", "suffix", "sex", "dob", "street", "city", "state", "zip"]
+date_format = "us"
+phone_format = "digits"
+uppercase = true
+abbreviate_street = 0.2
+missing = { suffix = 0.3 }
+noise = {  }

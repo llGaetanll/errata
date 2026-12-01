@@ -421,6 +421,7 @@ dependencies = [
  "rand",
  "rand_chacha",
  "serde",
+ "toml",
 ]
 
 [[package]]
