@@ -132,3 +132,16 @@ precision unchanged. At 1M lookalike 0.958 to 0.959. Worst 1M time on the
 same machine 1922ms to 1934-1959ms. Landed. Untried next: name-only pairs
 with exact first and last names sit at p 0.788 under the 0.8 threshold
 (1045 true, 113 false in noisy); transposed three-letter given names.
+
+## 2026-12-01: match threshold 0.8 to 0.6
+
+Hypothesis: the model is underconfident near the threshold. Among
+eligible candidate pairs (identity agrees, no conflict) scored 0.6 to 0.8,
+about 85-90% are true in every profile, so the threshold drops to 0.6.
+F1 at 100000 (gen-v103): noisy 0.921 to 0.924 (recall 0.856 to 0.862),
+mixed 0.971 to 0.973, lookalike 0.964 to 0.965, clean 0.996 unchanged;
+precision falls about 0.001; mean 0.9630 to 0.9645 (0.7 gave 0.9640). At
+1M noisy 0.909 to 0.912, mixed 0.963 to 0.965, clean 0.991 to 0.992,
+lookalike 0.959 unchanged. Worst 1M time unchanged (about 1915ms). Landed.
+Untried next: the underconfidence points at m/u for name-only pairs;
+transposed three-letter given names.
