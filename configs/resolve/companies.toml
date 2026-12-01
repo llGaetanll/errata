@@ -1,0 +1,47 @@
+threshold = 0.3
+matches_per_record = 1.0
+max_block_size = 200
+
+[estimate]
+u_samples = 200000
+iterations = 0
+initial_prior = 0.3
+u_prior_pairs = 1000
+
+[identity]
+agree = { name = "related" }
+conflict = { name = "related" }
+
+[[blocking]]
+name = "name-token"
+parts = [{ field = "name", transform = "tokens" }]
+
+[[fields]]
+name = "name"
+kind = "text"
+m = [0.25, 0.40, 0.25, 0.10]
+u = [0.0001, 0.001, 0.02, 0.9789]
+
+[[fields]]
+name = "city"
+kind = "text"
+m = [0.70, 0.10, 0.05, 0.15]
+u = [0.02, 0.005, 0.005, 0.97]
+
+[[fields]]
+name = "country"
+kind = "category"
+m = [0.80, 0.20]
+u = [0.15, 0.85]
+
+[[fields]]
+name = "address"
+kind = "address"
+m = [0.60, 0.10, 0.30]
+u = [0.001, 0.002, 0.997]
+
+[[fields]]
+name = "postal_code"
+kind = "postal_code"
+m = [0.70, 0.10, 0.20]
+u = [0.001, 0.01, 0.989]

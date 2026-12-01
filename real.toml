@@ -41,3 +41,17 @@ domain = "products"
 split = "holdout"
 dir = "data/real/test/wdc-products"
 config = "configs/resolve/products.toml"
+
+[[datasets]]
+name = "companies"
+domain = "companies"
+split = "dev"
+dir = "data/real/dev/companies"
+config = "configs/resolve/companies.toml"
+
+[[datasets]]
+name = "companies"
+domain = "companies"
+split = "holdout"
+dir = "data/real/test/companies"
+config = "configs/resolve/companies.toml"
