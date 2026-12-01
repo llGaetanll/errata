@@ -1703,3 +1703,27 @@ so moving mass between them adds initial/full switches. Next candidates:
 longer male middles (real MICHAEL, WILLIAM, ANTHONY, FRANKLIN, DOUGLAS,
 LAWRENCE) and missing short fillers (JAY, RAE, JOY, LEA, LYN), surname
 concentration.
+
+## 2026-12-01: newer registrations carry a phone more often (discarded)
+
+Real dev phone missing falls with how recent the registration is: active
+records in the 2016 snapshot miss phone 62% (snapshot-only voters 67%,
+voters in both 58%), current ones 51%; by birth decade 1920s 70%, 1950s
+to 1970s 59-60%, 1990s 57%, 2000s 46%. Generated is flat at 58% in every
+decade and snapshot. Tried a source `phone_trend`: the per-registration
+phone missing rate moves by the trend per year of the last registration
+update (voting age or 2000 at the earliest) relative to the first
+snapshot. Dev realism seeds 7-12 baseline 0.98769/0.98784/0.98756/
+0.98752/0.98774/0.98786 (mean 0.98770); -0.005 mean 0.98745; -0.01
+0.98763; -0.02 0.98702; -0.01 with missing 0.42 0.98744; -0.01 with
+missing 0.36, withheld 0.32 0.98718. At -0.01 on seed 7 agreement/phone
+both missing 9282 -> 9404 (8902 real), exact 3103 -> 2983 (3477): the
+extra per-record variation breaks the persistence between the two
+records. Also tried the trend on the persistent withheld draw, keyed on
+the voting-age year: -0.01 with withheld 0.14 mean 0.98727, -0.005 with
+withheld 0.215 0.98762 (seed 7 1990s 54%, 2000s 52%). Real pairs have
+phone present in both 29.3% vs 26.3% generated while the overall missing
+rate matches, so the stronger gap is persistence (people who give a phone
+keep giving it), not the time trend. Next candidates: phone presence
+persisting across re-registrations, surname concentration (NC regional
+names: STRICKLAND 0.09% real vs 0.01%, long 10+ surnames 5.2% vs 3.9%).
