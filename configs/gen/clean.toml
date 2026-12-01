@@ -1,0 +1,4 @@
+mean_records_per_person = 2.0
+typo_rate = 0.01
+missing_rate = 0.02
+sources = ["crm", "billing", "support"]

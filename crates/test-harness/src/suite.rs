@@ -1,0 +1,160 @@
+use std::fs;
+use std::io;
+use std::path::Path;
+use std::time::Duration;
+use std::time::Instant;
+
+use anyhow::Result;
+use api_common::Resolver;
+use test_gen::Dataset;
+use test_gen::GENERATOR_VERSION;
+use test_gen::Generator;
+use test_metrics::Quality;
+use tracing::info;
+
+use crate::ALLOC;
+use crate::exact_fields::ExactFields;
+use crate::one_entity::OneEntity;
+use crate::perf::Perf;
+use crate::profile::load_profile;
+use crate::run_result::RunResult;
+use crate::singletons::Singletons;
+use crate::suite_config::SuiteConfig;
+use crate::suite_results::SuiteResults;
+use crate::table;
+
+pub fn run_suite(sha: &str, out: Option<&Path>) -> Result<()> {
+    let suite = SuiteConfig::load(Path::new("suite.toml"))?;
+    let profiles = suite
+        .profiles
+        .iter()
+        .map(|name| Ok((name.as_str(), load_profile(name)?)))
+        .collect::<Result<Vec<_>>>()?;
+    let resolvers = resolvers();
+    let budget = Duration::from_secs(suite.budget_secs);
+    let started = Instant::now();
+    let mut tiers: Vec<(usize, Duration)> = Vec::new();
+    let mut runs = Vec::new();
+
+    for &size in &suite.sizes {
+        if let Some(predicted) = predict(&tiers, size)
+            && started.elapsed() + predicted > budget
+        {
+            info!(
+                size,
+                predicted_secs = predicted.as_secs_f64(),
+                "stopping, this size would exceed the budget"
+            );
+            break;
+        }
+
+        let tier_started = Instant::now();
+        for (profile, config) in &profiles {
+            let dataset = Generator::new(config.clone(), suite.seed).generate(size);
+            for resolver in &resolvers {
+                let run = measure(resolver.as_ref(), profile, size, &dataset)?;
+                info!(
+                    resolver = run.resolver,
+                    profile,
+                    size,
+                    f1 = run.quality.f1,
+                    ms = run.perf.median_ms,
+                    "measured"
+                );
+                runs.push(run);
+            }
+        }
+        tiers.push((size, tier_started.elapsed()));
+    }
+
+    let results = SuiteResults {
+        sha: sha.to_string(),
+        generator_version: GENERATOR_VERSION,
+        budget_secs: suite.budget_secs,
+        elapsed_secs: started.elapsed().as_secs_f64(),
+        max_size: tiers.last().map(|(size, _)| *size),
+        runs,
+    };
+
+    match out {
+        Some(path) => {
+            let partial = path.with_extension("json.partial");
+            fs::write(&partial, serde_json::to_string_pretty(&results)?)?;
+            fs::rename(&partial, path)?;
+        }
+        None => {
+            let mut stdout = io::stdout().lock();
+            table::write_header(&mut stdout)?;
+            for run in &results.runs {
+                table::write_row(&mut stdout, run, None)?;
+            }
+        }
+    }
+
+    Ok(())
+}
+
+fn resolvers() -> Vec<Box<dyn Resolver>> {
+    vec![
+        Box::new(Singletons),
+        Box::new(OneEntity),
+        Box::new(ExactFields::new(
+            "exact-name-dob",
+            &["first_name", "last_name", "dob"],
+        )),
+    ]
+}
+
+fn predict(tiers: &[(usize, Duration)], size: usize) -> Option<Duration> {
+    let &(last_size, last_time) = tiers.last()?;
+    let exponent = match tiers.len().checked_sub(2).map(|index| tiers[index]) {
+        Some((previous_size, previous_time)) if previous_time > Duration::ZERO => {
+            let time_ratio = last_time.as_secs_f64() / previous_time.as_secs_f64();
+            let size_ratio = last_size as f64 / previous_size as f64;
+            (time_ratio.ln() / size_ratio.ln()).clamp(1.0, 3.0)
+        }
+        _ => 1.0,
+    };
+
+    Some(last_time.mul_f64((size as f64 / last_size as f64).powf(exponent)))
+}
+
+fn measure(
+    resolver: &dyn Resolver,
+    profile: &str,
+    size: usize,
+    dataset: &Dataset,
+) -> Result<RunResult> {
+    let repeats = if size <= 10_000 { 3 } else { 1 };
+    let (partition, first_time, mut peak) = timed(resolver, dataset);
+    let mut times = vec![first_time];
+    for _ in 1..repeats {
+        let (_, time, heap) = timed(resolver, dataset);
+        times.push(time);
+        peak = peak.max(heap);
+    }
+    times.sort();
+    let median = times[times.len() / 2];
+
+    Ok(RunResult {
+        resolver: resolver.name().to_string(),
+        profile: profile.to_string(),
+        size,
+        quality: Quality::measure(&partition, &dataset.truth)?,
+        perf: Perf {
+            median_ms: median.as_secs_f64() * 1000.0,
+            records_per_sec: size as f64 / median.as_secs_f64().max(1e-9),
+            peak_heap_bytes: peak,
+            repeats,
+        },
+    })
+}
+
+fn timed(resolver: &dyn Resolver, dataset: &Dataset) -> (api_common::Partition, Duration, usize) {
+    ALLOC.reset_peak();
+    let started = Instant::now();
+    let partition = resolver.resolve(&dataset.records);
+    let elapsed = started.elapsed();
+
+    (partition, elapsed, ALLOC.peak_since_reset())
+}
