@@ -12,6 +12,7 @@ pub enum Transform {
     Year,
     LocalPart,
     Halves,
+    Tokens,
 }
 
 impl Transform {
@@ -43,6 +44,11 @@ impl Transform {
                     format!(">{}", &text[middle..]),
                 ]
             }
+            (Self::Tokens, Value::Text(text)) => text
+                .split(' ')
+                .filter(|token| token.len() >= 3 || token.chars().any(|c| c.is_ascii_digit()))
+                .map(|token| format!("~{token}"))
+                .collect(),
             _ => Vec::new(),
         }
     }

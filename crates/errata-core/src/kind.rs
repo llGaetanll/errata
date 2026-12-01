@@ -10,6 +10,8 @@ use crate::text::digits;
 use crate::text::name;
 use crate::text::non_empty;
 use crate::text::sounded;
+use crate::text::token_overlap;
+use crate::text::tokens;
 use crate::text::within_one_edit;
 use crate::text::words;
 
@@ -27,6 +29,7 @@ pub enum Kind {
     Address,
     Category,
     PostalCode,
+    Text,
 }
 
 impl Kind {
@@ -40,6 +43,7 @@ impl Kind {
             Self::Email => &["exact", "same_local", "different"],
             Self::Category => &["exact", "different"],
             Self::PostalCode => &["exact", "same_prefix", "different"],
+            Self::Text => &["exact", "similar", "related", "different"],
         }
     }
 
@@ -85,6 +89,7 @@ impl Kind {
             Self::Address => words(raw).map(text),
             Self::Category => category(raw).map(text),
             Self::PostalCode => non_empty(digits(raw).chars().take(5).collect()).map(text),
+            Self::Text => tokens(raw).map(text),
         }
     }
 
@@ -143,6 +148,18 @@ impl Kind {
                     1
                 } else {
                     2
+                }
+            }
+            Self::Text => {
+                let overlap = token_overlap(x, y);
+                if x == y {
+                    0
+                } else if overlap >= 0.6 {
+                    1
+                } else if overlap >= 0.3 {
+                    2
+                } else {
+                    3
                 }
             }
             Self::Category | Self::GivenName | Self::Date => u8::from(x != y),

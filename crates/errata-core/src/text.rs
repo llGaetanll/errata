@@ -100,6 +100,42 @@ pub(crate) fn words(value: &str) -> Option<String> {
     (!words.is_empty()).then(|| words.join(" "))
 }
 
+pub(crate) fn tokens(value: &str) -> Option<String> {
+    let lowered = value.to_lowercase();
+    let mut tokens: Vec<&str> = lowered
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|token| !token.is_empty())
+        .collect();
+    tokens.sort_unstable();
+    tokens.dedup();
+
+    (!tokens.is_empty()).then(|| tokens.join(" "))
+}
+
+pub(crate) fn token_overlap(x: &str, y: &str) -> f64 {
+    let (mut left, mut right) = (x.split(' ').peekable(), y.split(' ').peekable());
+    let (mut shared, mut total) = (0usize, 0usize);
+    while let (Some(a), Some(b)) = (left.peek(), right.peek()) {
+        total += 1;
+        match a.cmp(b) {
+            std::cmp::Ordering::Equal => {
+                shared += 1;
+                left.next();
+                right.next();
+            }
+            std::cmp::Ordering::Less => {
+                left.next();
+            }
+            std::cmp::Ordering::Greater => {
+                right.next();
+            }
+        }
+    }
+    total += left.count() + right.count();
+
+    shared as f64 / total.max(1) as f64
+}
+
 pub(crate) fn non_empty(value: String) -> Option<String> {
     (!value.is_empty()).then_some(value)
 }
