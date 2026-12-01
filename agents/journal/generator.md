@@ -896,3 +896,23 @@ once head ages follow real householder ages (few heads under 30) and
 families have fewer 0-child and 4+ cases than the geometric. Next
 candidates: head age distribution, then retry leaving; surname spelling
 corrections between snapshots; surname concentration.
+
+## 2026-12-01: household heads follow householder ages (discarded)
+
+Heads are born uniformly 22 to 115 years before the end year, while real
+householders are few under 30 and past 85. Tried a per-decade density on
+the head's age at the end year (shared code, all profiles). Dev realism
+seeds 7/8/9: baseline uniform 0.9817/0.9809/0.9815 (mean 0.9814);
+census-like 0.6 (22-29), 1.0, 1.0, 1.1, 1.1, 1.0, 0.7 (80s), 0.4 (90s),
+0.2 (100+) 0.9791/0.9798/0.9794; 0.7,0.9,1,1.1,1.1,1.1,1.1,1,1
+0.9806/0.9807/0.9815; 0.6,0.8,0.9,1,1.1,1.2,1.2,1,1 0.9806/0.9810/0.9809.
+Seed 7 only: 0.5,0.8 then 1s 0.9814; 0.5 then 1s 0.9812; 80s 1, 90s 0.8,
+100+ 0.6 0.9804. With the census shape birth_decade 0.059 -> 0.101: the
+population got younger, not older (1990s 7517 -> 8603 vs 5727 real,
+1930s 2918 -> 1756 vs 2297, 1980s 7734 -> 9135 vs 7465), since mass moved
+from old heads, whose children are already counted, to middle-aged heads
+who bring children born 1975-2005. The 1990s excess comes from children
+(born 20-45 years after any head age), not young heads, so head ages
+alone cannot fix it. Next candidates: fewer children per household or
+children born 22-38 after the head, with grown children leaving; surname
+spelling corrections between snapshots; surname concentration.
