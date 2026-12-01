@@ -107,16 +107,13 @@ impl Resolver for Er {
         let pairs = self.candidate_pairs(&normalized);
         let comparisons = self.compare(&normalized, &pairs);
         let model = self.model(&normalized, &comparisons);
+        let scorer = model.scorer();
 
         let mut matches: Vec<(f64, u32, u32)> = pairs
             .par_iter()
             .zip(&comparisons)
             .filter_map(|(&(a, b), comparison)| {
-                let probability = model.pair_probability(
-                    comparison,
-                    &normalized[a as usize],
-                    &normalized[b as usize],
-                );
+                let probability = scorer.pair_probability(comparison, a as usize, b as usize);
                 (probability >= self.config.threshold
                     && self.identity.agrees(comparison)
                     && !self.identity.conflicts_in(comparison))

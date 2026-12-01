@@ -81,14 +81,13 @@ fn main() {
     }
     print_top("true pairs never compared", unblocked, &describe, &model);
 
+    let scorer = model.scorer();
     let mut missed: HashMap<Comparison, u64> = HashMap::new();
     let mut unidentified: HashMap<Comparison, u64> = HashMap::new();
     let mut false_matches: HashMap<Comparison, u64> = HashMap::new();
     for (&(a, b), comparison) in pairs.iter().zip(&comparisons) {
         let same = entity(a) == entity(b);
-        let probable =
-            model.pair_probability(comparison, &normalized[a as usize], &normalized[b as usize])
-                >= 0.8;
+        let probable = scorer.pair_probability(comparison, a as usize, b as usize) >= 0.8;
         let agrees = er.identity().agrees(comparison);
         let bucket = match (same, probable, agrees) {
             (true, false, _) => &mut missed,

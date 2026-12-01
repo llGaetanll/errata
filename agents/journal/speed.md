@@ -38,3 +38,14 @@ partitions are identical. Cluster stage 0.61s serial to under 0.1s; worst
 1M time 2773ms to 2234ms (lookalike), clean 2686 to 2218. Memory 1389MB to
 1355MB. Landed. Left at 1M: compare 0.74s, block 0.46s, score 0.29s, model
 0.25s, normalize 0.21s, drop 0.22s.
+
+## 2026-12-01: scoring from precomputed weights and term ids
+
+Every pair took one `ln` per field plus a string-keyed hash lookup per
+term-frequency field. `Model::scorer` now builds the log weight table, the
+log prior odds and one adjustment per distinct term once; term-frequency
+fields are learned in parallel and give each record a term id, so a pair
+compares two integers. Sums run in the same order, so probabilities and
+partitions are identical. Model stage 0.26s to 0.15s, score 0.29s to about
+0.1s; worst 1M time 2234ms to 1904ms (lookalike), clean 2218 to 1855.
+Memory unchanged. Landed.
