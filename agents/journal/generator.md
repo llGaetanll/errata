@@ -1727,3 +1727,28 @@ rate matches, so the stronger gap is persistence (people who give a phone
 keep giving it), not the time trend. Next candidates: phone presence
 persisting across re-registrations, surname concentration (NC regional
 names: STRICKLAND 0.09% real vs 0.01%, long 10+ surnames 5.2% vs 3.9%).
+
+## 2026-12-01: girls get filler middle names more than boys (discarded)
+
+Real dev middles (2+ letters, one word) are a `middle_names.txt` filler
+24.0% of the time for men and 32.4% for women; generated 30.4% and 31.0%
+from one `filler_middle_rate` 0.3. Real women's other middles are mostly
+fillers off the list and maiden surnames (SMITH, JONES), while generated
+women carry popular first names as middles (JENNIFER, LINDA, LISA,
+PATRICIA at 4 per 1000 each, absent from the real top 45); men's real
+middles are given names (MICHAEL 19.4, WILLIAM 12.3, SCOTT 11.5 per
+1000). Tried splitting the rate by sex. Dev realism seeds 7-12 baseline
+0.98769/0.98784/0.98756/0.98752/0.98774/0.98786 (mean 0.98770); female
+0.32, male 0.235 0.98721/0.98741/0.98757/0.98805/0.98785/0.98779
+(0.98765); female 0.31, male 0.22 0.98758/0.98807/0.98737/0.98783/
+0.98760/0.98805 (0.98775). length/middle_name seeds 7/8/9 0.024/0.026/
+0.028 baseline, 0.024/0.026/0.028 at 0.31/0.22 (0.020/0.028/0.028 at
+0.32/0.235): moving a few points of mass between fillers and first names
+does not touch the length gap, which is one-letter middles (6123 vs
+5370) and too few 7-9 letter male middles. The mean gain is noise.
+Also found agreement/state "close" (514 vs 0 real) is entirely
+cross-state moves, not typos, already tried three times as out-of-state
+removal. Real 2016-only voters miss phone 67% vs 52% current-only and
+58% in both; generated is flat at 58%. Next candidates: a female
+middle pool that excludes popular first names, longer male middles,
+surname concentration.
