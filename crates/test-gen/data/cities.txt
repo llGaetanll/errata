@@ -312,3 +312,841 @@ Trenton,NJ,086,90
 Hartford,CT,061,120
 New Haven,CT,065,135
 Bridgeport,CT,066,148
+Waxhaw,NC,281,35
+Raeford,NC,283,35
+Lincolnton,NC,280,33
+Denver,NC,280,31
+Morrisville,NC,275,31
+Hampstead,NC,284,31
+Henderson,NC,275,31
+Zebulon,NC,275,30
+Winterville,NC,285,28
+Franklin,NC,287,28
+Belmont,NC,280,28
+Wendell,NC,275,28
+Candler,NC,287,26
+Pittsboro,NC,273,26
+Mocksville,NC,270,25
+Kings Mountain,NC,280,25
+Albemarle,NC,280,24
+Washington,NC,278,24
+Mount Holly,NC,281,24
+Murphy,NC,289,24
+Davidson,NC,280,23
+Arden,NC,287,23
+Roanoke Rapids,NC,278,23
+Weaverville,NC,287,22
+Newport,NC,285,22
+Angier,NC,275,22
+Oxford,NC,275,22
+Newton,NC,286,22
+Marion,NC,287,22
+Roxboro,NC,275,21
+Southport,NC,284,21
+Dunn,NC,283,20
+Youngsville,NC,275,20
+Clinton,NC,283,20
+Harrisburg,NC,280,20
+Cameron,NC,283,20
+Louisburg,NC,275,20
+Fletcher,NC,287,20
+Brevard,NC,287,19
+Taylorsville,NC,286,19
+Rockingham,NC,283,19
+Rutherfordton,NC,281,19
+Southern Pines,NC,283,19
+Pinehurst,NC,283,19
+Lillington,NC,275,19
+Laurinburg,NC,283,19
+Conover,NC,286,18
+Eden,NC,272,18
+Franklinton,NC,275,18
+Benson,NC,275,18
+Forest City,NC,280,17
+Havelock,NC,285,17
+Granite Falls,NC,286,16
+Willow Spring,NC,275,16
+Morehead City,NC,285,16
+Dallas,NC,280,16
+Tarboro,NC,278,16
+Jamestown,NC,272,16
+King,NC,270,16
+Summerfield,NC,273,15
+Siler City,NC,273,15
+Elkin,NC,286,15
+Wilkesboro,NC,286,15
+North Wilkesboro,NC,286,15
+Sparta,NC,286,8
+West Jefferson,NC,286,10
+Burnsville,NC,287,12
+Spruce Pine,NC,287,10
+Bryson City,NC,287,10
+Sylva,NC,287,14
+Hayesville,NC,289,9
+Andrews,NC,289,7
+Edenton,NC,279,11
+Plymouth,NC,279,9
+Williamston,NC,278,11
+Ahoskie,NC,279,10
+Windsor,NC,279,8
+Kill Devil Hills,NC,279,9
+Manteo,NC,279,7
+Beaufort,NC,285,12
+Swansboro,NC,285,12
+Sneads Ferry,NC,284,12
+Burgaw,NC,284,13
+Whiteville,NC,284,15
+Elizabethtown,NC,283,11
+Shallotte,NC,284,13
+Wallace,NC,284,11
+Warsaw,NC,283,9
+Mount Olive,NC,283,11
+La Grange,NC,285,8
+Snow Hill,NC,285,9
+Farmville,NC,278,10
+Ayden,NC,285,10
+Kenly,NC,275,9
+Four Oaks,NC,275,11
+Selma,NC,275,12
+Nashville,NC,278,11
+Spring Hope,NC,278,8
+Warrenton,NC,275,9
+Wadesboro,NC,281,13
+Rockwell,NC,281,10
+China Grove,NC,280,13
+Mount Pleasant,NC,280,10
+Locust,NC,280,10
+Troy,NC,273,10
+Biscoe,NC,272,7
+Randleman,NC,273,14
+Liberty,NC,272,10
+Yadkinville,NC,270,13
+Walnut Cove,NC,270,10
+Pilot Mountain,NC,270,10
+Madison,NC,270,11
+Lewisville,NC,270,14
+Pfafftown,NC,270,10
+Advance,NC,270,10
+Denton,NC,272,9
+Trinity,NC,273,12
+Archdale,NC,272,12
+Gibsonville,NC,272,12
+Elon,NC,272,10
+Creedmoor,NC,275,13
+Butner,NC,275,10
+Rolesville,NC,275,12
+Stanley,NC,281,11
+Cherryville,NC,280,11
+Lowell,NC,280,8
+Bessemer City,NC,280,10
+Maiden,NC,286,11
+Vale,NC,280,9
+Lake Lure,NC,287,6
+Saluda,NC,287,6
+Black Mountain,NC,287,14
+Leicester,NC,287,11
+Mars Hill,NC,287,9
+Hertford,NC,279,8
+Currituck,NC,279,7
+Moyock,NC,279,9
+Jacksonville Beach,FL,322,23
+Fernandina Beach,FL,320,25
+Green Cove Springs,FL,320,20
+Palatka,FL,321,25
+Lake City,FL,320,30
+Live Oak,FL,320,18
+Crestview,FL,325,30
+Niceville,FL,325,25
+Milton,FL,325,30
+Marianna,FL,324,15
+Sebring,FL,338,30
+Arcadia,FL,342,22
+Okeechobee,FL,349,28
+Clewiston,FL,334,12
+Inverness,FL,344,20
+Brooksville,FL,346,30
+Dade City,FL,335,20
+Zephyrhills,FL,335,30
+Mount Dora,FL,327,20
+Eustis,FL,327,25
+Tavares,FL,327,22
+Deland,FL,327,32
+Fredericksburg,TX,786,22
+Kerrville,TX,780,30
+Boerne,TX,780,30
+Seguin,TX,781,30
+Lockhart,TX,786,20
+Bastrop,TX,786,30
+Elgin,TX,786,20
+Taylor,TX,765,25
+Brenham,TX,778,25
+Navasota,TX,778,15
+Huntsville,TX,773,30
+Livingston,TX,773,20
+Cleveland,TX,773,22
+Dayton,TX,775,15
+Liberty,TX,775,15
+Rockport,TX,783,20
+Alice,TX,783,25
+Beeville,TX,781,20
+Uvalde,TX,788,20
+Del Rio,TX,788,34
+Eagle Pass,TX,788,34
+Weatherford,TX,760,34
+Granbury,TX,760,30
+Stephenville,TX,764,25
+Cleburne,TX,760,32
+Waxahachie,TX,751,34
+Ennis,TX,751,22
+Corsicana,TX,751,28
+Athens,TX,757,25
+Palestine,TX,758,25
+Nacogdoches,TX,759,32
+Lufkin,TX,759,34
+Jasper,TX,759,15
+Marshall,TX,756,25
+Sulphur Springs,TX,754,20
+Greenville,TX,754,30
+Paris,TX,754,25
+Gainesville,TX,762,20
+Decatur,TX,762,15
+Mineral Wells,TX,760,17
+Big Spring,TX,797,28
+Sweetwater,TX,795,12
+Brownwood,TX,768,20
+Plainview,TX,790,22
+Pampa,TX,790,18
+Hereford,TX,790,15
+Dumas,TX,790,15
+Alpine,TX,798,6
+Pecos,TX,797,12
+Paso Robles,CA,934,32
+Atascadero,CA,934,30
+Arroyo Grande,CA,934,25
+Lompoc,CA,934,34
+Solvang,CA,934,10
+Hollister,CA,950,34
+Gilroy,CA,950,34
+Watsonville,CA,950,34
+Half Moon Bay,CA,940,15
+Sonoma,CA,954,15
+Healdsburg,CA,954,15
+Ukiah,CA,954,25
+Fort Bragg,CA,954,10
+Eureka,CA,955,30
+Arcata,CA,955,20
+Crescent City,CA,955,15
+Red Bluff,CA,960,20
+Oroville,CA,959,30
+Grass Valley,CA,959,25
+Auburn,CA,956,25
+Placerville,CA,956,25
+Jackson,CA,956,10
+Sonora,CA,953,20
+Mariposa,CA,953,8
+Oakdale,CA,953,25
+Los Banos,CA,936,34
+Reedley,CA,936,26
+Lemoore,CA,932,27
+Tehachapi,CA,935,20
+Ridgecrest,CA,935,29
+Bishop,CA,935,8
+Barstow,CA,923,25
+Twentynine Palms,CA,922,26
+Yucca Valley,CA,922,22
+Blythe,CA,922,18
+Brawley,CA,922,26
+Calexico,CA,922,34
+Ramona,CA,920,30
+Julian,CA,920,4
+Fallbrook,CA,920,34
+Ojai,CA,930,15
+Fillmore,CA,930,15
+Truckee,CA,961,17
+South Lake Tahoe,CA,961,22
+Yreka,CA,960,8
+Susanville,CA,961,15
+Mount Shasta,CA,960,6
+Saratoga Springs,NY,128,30
+Glens Falls,NY,128,30
+Plattsburgh,NY,129,30
+Watertown,NY,136,30
+Oswego,NY,131,25
+Cortland,NY,130,25
+Ithaca,NY,148,34
+Elmira,NY,149,30
+Corning,NY,148,20
+Hornell,NY,148,12
+Olean,NY,147,18
+Jamestown,NY,147,30
+Batavia,NY,140,20
+Canandaigua,NY,144,20
+Geneva,NY,144,15
+Oneonta,NY,138,18
+Norwich,NY,138,10
+Kingston,NY,124,30
+New Paltz,NY,125,15
+Middletown,NY,109,30
+Monroe,NY,109,25
+Warwick,NY,109,25
+Hudson,NY,125,15
+Catskill,NY,124,10
+Lake Placid,NY,129,5
+Saranac Lake,NY,129,8
+Malone,NY,129,12
+Massena,NY,136,12
+Potsdam,NY,136,15
+Riverhead,NY,119,30
+Southampton,NY,119,20
+Montauk,NY,119,4
+Doylestown,PA,189,30
+Quakertown,PA,189,30
+Kennett Square,PA,193,25
+Oxford,PA,193,15
+Phoenixville,PA,194,30
+Pottstown,PA,194,34
+Boyertown,PA,195,20
+Kutztown,PA,195,15
+Ephrata,PA,175,30
+Lititz,PA,175,25
+Elizabethtown,PA,170,20
+Hanover,PA,173,30
+Gettysburg,PA,173,20
+Chambersburg,PA,172,34
+Carlisle,PA,170,34
+Shippensburg,PA,172,20
+Lewistown,PA,170,20
+Huntingdon,PA,166,15
+Bedford,PA,155,15
+Somerset,PA,155,18
+Indiana,PA,157,30
+Kittanning,PA,162,15
+Butler,PA,160,34
+Meadville,PA,163,25
+Titusville,PA,163,10
+Warren,PA,163,15
+Bradford,PA,167,15
+Wellsboro,PA,169,8
+Towanda,PA,188,10
+Honesdale,PA,184,12
+Stroudsburg,PA,183,30
+Jim Thorpe,PA,182,10
+Bloomsburg,PA,178,20
+Lewisburg,PA,178,15
+Ashland,OH,448,25
+Wooster,OH,446,30
+Medina,OH,442,34
+Painesville,OH,440,30
+Chardon,OH,440,15
+Ashtabula,OH,440,20
+Sandusky,OH,448,30
+Norwalk,OH,448,17
+Tiffin,OH,448,18
+Bucyrus,OH,448,12
+Marion,OH,433,34
+Delaware,OH,430,34
+Marysville,OH,430,25
+Bellefontaine,OH,433,14
+Sidney,OH,453,21
+Greenville,OH,453,13
+Troy,OH,453,26
+Xenia,OH,453,26
+Lebanon,OH,450,21
+Wilmington,OH,451,13
+Hillsboro,OH,451,7
+Chillicothe,OH,456,22
+Athens,OH,457,25
+Logan,OH,431,8
+Lancaster,OH,431,34
+Zanesville,OH,437,25
+Cambridge,OH,437,11
+New Philadelphia,OH,446,17
+Coshocton,OH,438,11
+Mount Vernon,OH,430,17
+Gainesville,GA,305,34
+Dahlonega,GA,305,10
+Cleveland,GA,305,10
+Blue Ridge,GA,305,8
+Ellijay,GA,305,12
+Jasper,GA,301,15
+Cartersville,GA,301,25
+Calhoun,GA,307,20
+Dalton,GA,307,34
+Rome,GA,301,34
+Cedartown,GA,301,12
+Carrollton,GA,301,27
+Newnan,GA,302,34
+Griffin,GA,302,23
+Thomaston,GA,302,10
+LaGrange,GA,302,30
+Monroe,GA,306,15
+Madison,GA,306,5
+Commerce,GA,305,8
+Toccoa,GA,305,9
+Statesboro,GA,304,32
+Vidalia,GA,304,11
+Dublin,GA,310,16
+Milledgeville,GA,310,19
+Waycross,GA,315,14
+Brunswick,GA,315,15
+Valdosta,GA,316,34
+Thomasville,GA,317,19
+Tifton,GA,317,17
+Americus,GA,317,15
+Fredericksburg,VA,224,30
+Culpeper,VA,227,20
+Warrenton,VA,201,10
+Leesburg,VA,201,34
+Front Royal,VA,226,15
+Winchester,VA,226,28
+Woodstock,VA,226,6
+Harrisonburg,VA,228,34
+Staunton,VA,244,25
+Waynesboro,VA,229,22
+Lexington,VA,244,7
+Charlottesville,VA,229,34
+Farmville,VA,239,8
+Blacksburg,VA,240,34
+Christiansburg,VA,240,23
+Radford,VA,241,17
+Wytheville,VA,243,8
+Marion,VA,243,6
+Abingdon,VA,242,8
+Bristol,VA,242,17
+Martinsville,VA,241,13
+Danville,VA,245,34
+South Boston,VA,245,8
+Emporia,VA,238,5
+Williamsburg,VA,231,15
+Gloucester,VA,230,10
+Tappahannock,VA,225,3
+Brighton,MI,481,20
+Howell,MI,488,25
+Adrian,MI,492,20
+Monroe,MI,481,20
+Hillsdale,MI,492,8
+Coldwater,MI,490,11
+Sturgis,MI,490,11
+Holland,MI,494,34
+Grand Haven,MI,494,11
+Muskegon,MI,494,34
+Ludington,MI,494,8
+Big Rapids,MI,493,10
+Mount Pleasant,MI,488,26
+Alma,MI,488,9
+Owosso,MI,488,15
+Lapeer,MI,484,9
+Port Huron,MI,480,28
+Bay City,MI,487,32
+Midland,MI,486,34
+Cadillac,MI,496,10
+Traverse City,MI,496,16
+Petoskey,MI,497,6
+Gaylord,MI,497,4
+Alpena,MI,497,10
+Marquette,MI,498,20
+Escanaba,MI,498,12
+Sault Sainte Marie,MI,497,14
+Houghton,MI,499,8
+Ottawa,IL,613,18
+Streator,IL,613,13
+Morris,IL,604,15
+Kankakee,IL,609,25
+Pontiac,IL,617,11
+Dixon,IL,610,15
+Sterling,IL,610,15
+Freeport,IL,610,24
+Galena,IL,610,3
+Macomb,IL,614,18
+Quincy,IL,623,34
+Jacksonville,IL,626,18
+Lincoln,IL,626,13
+Taylorville,IL,625,11
+Mattoon,IL,619,17
+Charleston,IL,619,21
+Effingham,IL,624,12
+Mount Vernon,IL,628,15
+Carbondale,IL,629,25
+Marion,IL,629,17
+Centralia,IL,628,12
+Harrisburg,IL,629,9
+Fort Payne,AL,359,14
+Scottsboro,AL,357,15
+Cullman,AL,350,18
+Jasper,AL,355,14
+Gadsden,AL,359,34
+Anniston,AL,362,21
+Talladega,AL,351,15
+Alexander City,AL,350,15
+Auburn,AL,368,34
+Opelika,AL,368,30
+Troy,AL,360,18
+Enterprise,AL,363,28
+Ozark,AL,363,14
+Andalusia,AL,364,9
+Greenville,AL,360,7
+Selma,AL,367,17
+Fairhope,AL,365,22
+Foley,AL,365,20
+Gulf Shores,AL,365,15
+Clemson,SC,296,17
+Seneca,SC,296,15
+Easley,SC,296,22
+Anderson,SC,296,28
+Greenwood,SC,296,23
+Laurens,SC,293,9
+Gaffney,SC,293,12
+Union,SC,293,8
+Lancaster,SC,297,9
+Camden,SC,290,7
+Sumter,SC,291,34
+Orangeburg,SC,291,13
+Aiken,SC,298,32
+North Augusta,SC,298,24
+Walterboro,SC,294,6
+Beaufort,SC,299,13
+Bluffton,SC,299,30
+Georgetown,SC,294,9
+Conway,SC,295,25
+Florence,SC,295,34
+Dillon,SC,295,6
+Bennettsville,SC,295,8
+Cleveland,TN,373,34
+Athens,TN,373,14
+Crossville,TN,385,12
+Cookeville,TN,385,34
+Tullahoma,TN,373,20
+Shelbyville,TN,371,23
+Columbia,TN,384,34
+Lewisburg,TN,370,12
+Dickson,TN,370,16
+Lebanon,TN,370,34
+Gallatin,TN,370,34
+Springfield,TN,371,17
+Paris,TN,382,10
+Union City,TN,382,11
+Dyersburg,TN,380,16
+Jackson,TN,383,34
+Greeneville,TN,377,15
+Morristown,TN,378,30
+Sevierville,TN,378,17
+Gatlinburg,TN,377,4
+Elizabethtown,KY,427,30
+Bardstown,KY,400,13
+Frankfort,KY,406,28
+Georgetown,KY,403,34
+Richmond,KY,404,34
+Danville,KY,404,17
+Somerset,KY,425,12
+London,KY,407,8
+Hazard,KY,417,5
+Pikeville,KY,415,7
+Ashland,KY,411,21
+Paducah,KY,420,25
+Murray,KY,420,19
+Hopkinsville,KY,422,31
+Madisonville,KY,424,19
+Glasgow,KY,421,15
+Owensboro,KY,423,34
+Columbus,IN,472,34
+Seymour,IN,472,20
+Madison,IN,472,12
+Bedford,IN,474,13
+Bloomington,IN,474,34
+Martinsville,IN,461,12
+Franklin,IN,461,25
+Shelbyville,IN,461,20
+Greensburg,IN,472,12
+Richmond,IN,473,34
+Muncie,IN,473,34
+Anderson,IN,460,34
+Kokomo,IN,469,34
+Marion,IN,469,28
+Peru,IN,469,11
+Logansport,IN,469,18
+Plymouth,IN,465,10
+Warsaw,IN,465,16
+Goshen,IN,465,34
+Angola,IN,467,9
+Auburn,IN,467,13
+Crawfordsville,IN,479,16
+Vincennes,IN,475,17
+Jasper,IN,475,16
+Mankato,MN,560,34
+New Ulm,MN,560,14
+Owatonna,MN,550,26
+Faribault,MN,550,24
+Northfield,MN,550,20
+Red Wing,MN,550,17
+Winona,MN,559,27
+Albert Lea,MN,560,18
+Austin,MN,559,25
+Willmar,MN,562,21
+Hutchinson,MN,553,14
+Saint Cloud,MN,563,34
+Brainerd,MN,564,14
+Bemidji,MN,566,15
+Fergus Falls,MN,565,14
+Alexandria,MN,563,14
+Grand Rapids,MN,557,11
+Hibbing,MN,557,16
+Moorhead,MN,565,34
+Oconomowoc,WI,530,17
+Watertown,WI,530,24
+Beaver Dam,WI,539,16
+Fond du Lac,WI,549,34
+Sheboygan,WI,530,34
+Manitowoc,WI,542,33
+Two Rivers,WI,542,11
+Appleton,WI,549,34
+Oshkosh,WI,549,34
+Neenah,WI,549,26
+Stevens Point,WI,544,27
+Wausau,WI,544,34
+Marshfield,WI,544,18
+Rhinelander,WI,545,8
+Eau Claire,WI,547,34
+Chippewa Falls,WI,547,14
+Menomonie,WI,547,16
+La Crosse,WI,546,34
+Baraboo,WI,539,12
+Janesville,WI,535,34
+Beloit,WI,535,34
+Platteville,WI,538,12
+Hannibal,MO,634,17
+Mexico,MO,652,11
+Fulton,MO,652,12
+Jefferson City,MO,651,34
+Rolla,MO,654,20
+Lebanon,MO,655,15
+Sedalia,MO,653,21
+Warrensburg,MO,640,20
+Marshall,MO,653,13
+Chillicothe,MO,646,9
+Maryville,MO,644,12
+Kirksville,MO,635,17
+Cape Girardeau,MO,637,34
+Sikeston,MO,638,16
+Poplar Bluff,MO,639,17
+West Plains,MO,657,12
+Branson,MO,656,12
+Joplin,MO,648,34
+Nevada,MO,647,8
+Ruston,LA,712,22
+Minden,LA,710,12
+Natchitoches,LA,714,18
+Alexandria,LA,713,34
+Opelousas,LA,705,16
+Crowley,LA,705,13
+New Iberia,LA,705,30
+Thibodaux,LA,703,15
+Houma,LA,703,33
+Hammond,LA,704,21
+Bogalusa,LA,704,12
+Slidell,LA,704,28
+Covington,LA,704,11
+Sulphur,LA,706,20
+Jennings,LA,705,10
+Ponca City,OK,746,24
+Stillwater,OK,740,34
+Enid,OK,737,34
+Guthrie,OK,730,11
+Shawnee,OK,748,31
+Ada,OK,748,17
+Durant,OK,747,18
+Ardmore,OK,734,25
+Duncan,OK,735,23
+Lawton,OK,735,34
+Altus,OK,735,18
+Woodward,OK,738,12
+Muskogee,OK,744,34
+Tahlequah,OK,744,16
+McAlester,OK,745,18
+Bartlesville,OK,740,34
+Claremore,OK,740,19
+Pocatello,ID,832,34
+Blackfoot,ID,832,12
+Idaho Falls,ID,834,34
+Rexburg,ID,834,30
+Twin Falls,ID,833,34
+Burley,ID,833,11
+Mountain Home,ID,836,15
+Caldwell,ID,836,34
+Moscow,ID,838,26
+Lewiston,ID,835,33
+Sandpoint,ID,838,9
+Coeur d Alene,ID,838,34
+Hailey,ID,833,9
+Salmon,ID,834,3
+Logan,UT,843,34
+Brigham City,UT,843,19
+Tooele,UT,840,34
+Heber City,UT,840,17
+Park City,UT,840,9
+Price,UT,845,8
+Vernal,UT,840,11
+Richfield,UT,847,8
+Cedar City,UT,847,34
+Saint George,UT,847,34
+Kanab,UT,847,5
+Moab,UT,845,5
+Hays,KS,676,21
+Salina,KS,674,34
+Hutchinson,KS,675,34
+Dodge City,KS,678,28
+Garden City,KS,678,27
+Liberal,KS,679,20
+Emporia,KS,668,25
+Manhattan,KS,665,34
+Junction City,KS,664,22
+Lawrence,KS,660,34
+Ottawa,KS,660,12
+Pittsburg,KS,667,20
+Chanute,KS,667,9
+Great Bend,KS,675,15
+McPherson,KS,674,13
+Grand Island,NE,688,34
+Kearney,NE,688,34
+Hastings,NE,689,25
+North Platte,NE,691,24
+Scottsbluff,NE,693,15
+Norfolk,NE,687,24
+Columbus,NE,686,23
+Fremont,NE,680,27
+Beatrice,NE,683,12
+York,NE,684,8
+McCook,NE,690,7
+Alamogordo,NM,883,31
+Roswell,NM,882,34
+Carlsbad,NM,882,30
+Hobbs,NM,882,34
+Clovis,NM,881,34
+Portales,NM,881,12
+Gallup,NM,873,22
+Farmington,NM,874,34
+Taos,NM,875,6
+Los Alamos,NM,875,13
+Espanola,NM,875,10
+Socorro,NM,878,9
+Silver City,NM,880,10
+Deming,NM,880,14
+Elko,NV,898,20
+Fallon,NV,894,9
+Winnemucca,NV,894,8
+Carson City,NV,897,34
+Minden,NV,894,10
+Pahrump,NV,890,34
+Mesquite,NV,890,20
+Ely,NV,893,4
+Flagstaff,AZ,860,34
+Sedona,AZ,863,10
+Cottonwood,AZ,863,13
+Prescott,AZ,863,34
+Kingman,AZ,864,32
+Lake Havasu City,AZ,864,34
+Bullhead City,AZ,864,34
+Payson,AZ,855,16
+Show Low,AZ,859,12
+Globe,AZ,855,8
+Casa Grande,AZ,851,34
+Sierra Vista,AZ,856,34
+Douglas,AZ,856,16
+Nogales,AZ,856,20
+Yuma,AZ,853,34
+Durango,CO,813,19
+Cortez,CO,813,9
+Montrose,CO,814,20
+Grand Junction,CO,815,34
+Glenwood Springs,CO,816,10
+Steamboat Springs,CO,804,13
+Craig,CO,816,9
+Canon City,CO,812,17
+Salida,CO,812,6
+Alamosa,CO,811,10
+Trinidad,CO,810,8
+La Junta,CO,810,7
+Sterling,CO,807,14
+Fort Morgan,CO,807,11
+Brush,CO,807,5
+Torrington,CT,067,34
+Winsted,CT,060,8
+New Milford,CT,067,28
+Danbury,CT,068,34
+Middletown,CT,064,34
+Old Saybrook,CT,064,10
+Willimantic,CT,062,18
+Putnam,CT,062,9
+Norwich,CT,063,34
+Westerly,CT,063,10
+Easton,MD,216,17
+Cambridge,MD,216,13
+Salisbury,MD,218,34
+Ocean City,MD,218,7
+Chestertown,MD,216,5
+Elkton,MD,219,16
+Bel Air,MD,210,34
+Westminster,MD,211,20
+Hagerstown,MD,217,34
+Cumberland,MD,215,20
+Oakland,MD,215,5
+La Plata,MD,206,10
+Leonardtown,MD,206,9
+Plymouth,MA,023,34
+Falmouth,MA,025,31
+Hyannis,MA,026,20
+Nantucket,MA,025,14
+Greenfield,MA,013,17
+Northampton,MA,010,29
+Amherst,MA,010,34
+Pittsfield,MA,012,34
+Great Barrington,MA,012,7
+Gardner,MA,014,21
+Fitchburg,MA,014,34
+Webster,MA,015,17
+Newburyport,MA,019,18
+Gloucester,MA,019,30
+Flemington,NJ,088,15
+Somerville,NJ,088,13
+Morristown,NJ,079,20
+Newton,NJ,078,8
+Phillipsburg,NJ,088,15
+Hackettstown,NJ,078,10
+Freehold,NJ,077,34
+Toms River,NJ,087,34
+Vineland,NJ,083,34
+Bridgeton,NJ,083,24
+Millville,NJ,083,27
+Cape May,NJ,082,3
+Hammonton,NJ,080,15
+Astoria,OR,971,10
+Seaside,OR,971,7
+Tillamook,OR,971,5
+Newport,OR,973,10
+McMinnville,OR,971,34
+Albany,OR,973,34
+Corvallis,OR,973,34
+Roseburg,OR,974,23
+Grants Pass,OR,975,34
+Klamath Falls,OR,976,22
+Bend,OR,977,34
+Redmond,OR,977,34
+The Dalles,OR,970,16
+Pendleton,OR,978,17
+La Grande,OR,978,13
+Ontario,OR,979,11
+Aberdeen,WA,985,17
+Centralia,WA,985,18
+Chehalis,WA,985,8
+Longview,WA,986,34
+Port Angeles,WA,983,20
+Sequim,WA,983,8
+Port Townsend,WA,983,10
+Oak Harbor,WA,982,24
+Anacortes,WA,982,18
+Mount Vernon,WA,982,35
+Wenatchee,WA,988,34
+Ellensburg,WA,989,21
+Moses Lake,WA,988,25
+Walla Walla,WA,993,34
+Pullman,WA,991,34
+Colville,WA,991,5

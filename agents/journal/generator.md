@@ -342,3 +342,21 @@ outright 132 times vs 3 generated, while generated close (typo) is 535 vs
 139. Next candidates: small towns in cities.txt (agreement/zip 0.065),
 birth_decade (0.093), surname concentration (0.069), first name typo rate
 vs real first name changes.
+
+## 2026-12-01: small towns in cities.txt
+
+39% of real dev current records give a mailing city outside the 62 NC
+cities in cities.txt (Waxhaw, Raeford, Lincolnton, ... 678 names), and 97%
+of those towns use one zip; overall 48% of real records are in one-zip
+towns vs 2% generated, since cities.txt weighted only 1.3% of people into
+cities under 35000. Appended about 840 real small towns: 130 NC towns
+weighted from their real record counts, 10 to 50 per other state, each
+capped at 35 (thousand) so it owns one zip. Small towns now hold about 17%
+of people; matching real would need several thousand towns. Dev realism
+seed 7 0.9740 -> 0.9745, seed 8 0.9749 -> 0.9754, seed 9 0.9746 -> 0.9744.
+agreement/zip fell on every seed (0.065 -> 0.057, 0.069 -> 0.050, 0.068 ->
+0.055) and agreement/city on seeds 8 and 9. The remaining zip gap is
+close vs different (15% vs 19% real close): moves to a nearby town share
+the prefix less often than real. Next candidates: more small towns, nearby
+moves within the zip prefix, birth_decade (0.093), surname concentration
+(0.070).
