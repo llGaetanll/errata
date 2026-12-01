@@ -483,7 +483,7 @@ impl Generator {
                         person,
                         source_index,
                         FIRST_INITIAL,
-                        (source.first_initial * first_initial_shape(person.dob.year)).min(1.0),
+                        (source.first_initial * legacy_gradient(person.dob.year)).min(1.0),
                     ) && !(source.snapshots
                         && year == to
                         && year > from
@@ -569,10 +569,25 @@ impl Generator {
                 Field::Sex => person.sex.code().to_string(),
                 Field::Dob => {
                     let mut rng = ChaCha8Rng::seed_from_u64(typo_key ^ field as u64);
-                    let dob = if source.snapshots && rng.random_bool(noise.typo) {
-                        person.dob.mistyped(&mut rng)
+                    let year_only = persists(
+                        person,
+                        source_index,
+                        YEAR_ONLY,
+                        (source.year_only * legacy_gradient(person.dob.year)).min(1.0),
+                    );
+                    let dob = if year_only {
+                        Date {
+                            month: 1,
+                            day: 1,
+                            ..person.dob
+                        }
                     } else {
                         person.dob
+                    };
+                    let dob = if source.snapshots && rng.random_bool(noise.typo) {
+                        dob.mistyped(&mut rng)
+                    } else {
+                        dob
                     };
                     let dob = if year < to
                         && alive_until < to
@@ -688,8 +703,9 @@ const INITIAL_COMPLETED: u64 = 1 << 59;
 const FIRST_INITIAL: u64 = 1 << 60;
 const MAIDEN_MIDDLE: u64 = 1 << 61;
 const MOVED_AWAY: u64 = 1 << 62;
-const FIRST_INITIAL_PIVOT: u32 = 1945;
-const FIRST_INITIAL_HALVING: f64 = 10.0;
+const YEAR_ONLY: u64 = 1 << 63;
+const LEGACY_PIVOT: u32 = 1945;
+const LEGACY_HALVING: f64 = 10.0;
 const LEGACY_SHAPE: [(u32, f64); 9] = [
     (1915, 1.44),
     (1925, 1.24),
@@ -728,9 +744,9 @@ fn legacy_shape(birth_year: u32) -> f64 {
         })
 }
 
-fn first_initial_shape(birth_year: u32) -> f64 {
-    let years = f64::from(FIRST_INITIAL_PIVOT) - f64::from(birth_year);
-    (years / FIRST_INITIAL_HALVING).exp2()
+fn legacy_gradient(birth_year: u32) -> f64 {
+    let years = f64::from(LEGACY_PIVOT) - f64::from(birth_year);
+    (years / LEGACY_HALVING).exp2()
 }
 
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {

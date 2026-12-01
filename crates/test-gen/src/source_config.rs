@@ -67,6 +67,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub undated: f64,
     #[serde(default)]
+    pub year_only: f64,
+    #[serde(default)]
     pub noise: NoiseConfig,
 }
 

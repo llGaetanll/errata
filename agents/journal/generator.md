@@ -2277,3 +2277,24 @@ middles are still too common (13.5% vs 11.7%). Next candidates: Ann and
 Lee weight for women born before 1970; surname concentration (real NC
 regional names such as STRICKLAND, SINGLETARY, FUNDERBURK run 3x the
 national rate, which needs a regional source, not the dev records).
+
+## 2026-12-01: older registrations hold only the birth year
+
+Real dev pairs differ by one birth year (the 2016 age read back) 0.24-
+0.38% of the time for births from 1950, the January 1 share, but 0.65% in
+the 1940s, 1.00% in the 1930s, 2.06% in the 1920s and 4.3% in the 1910s,
+doubling about every decade older; generated stayed at 0.1-0.5% in every
+decade (seed 7 1930s 0.08%). Older voters were registered from records
+that held only the birth year, which the registry stores as January 1.
+New source rate `year_only`, drawn once per person and source, times 2 per
+decade born before 1945 (the first-initial gradient, now shared as
+`legacy_gradient`). Draws no randomness from the main stream. Dev realism
+seeds 7-12 baseline 0.98915/0.98943/0.98949/0.98925/0.98984/0.98920 (mean
+0.98939); 0.0035 0.98918/0.98940/0.98951/0.98927/0.98987/0.98921
+(0.98941); 0.005 0.98939. At 0.0035 agreement/birth_year 0.0012 ->
+0.0008 (six-seed mean), seed 7 off-by-one 1920s 1.11%, 1930s 0.78%, 1940s
+0.56%. Generated pairs still mistype a birth year digit (1980/1880,
+1976/1946) 0.13% of the time vs 0.03% real, which is most of the
+remaining agreement/birth_year different (39 vs 28). Next candidates:
+fewer digit typos in registry birth years; surname concentration;
+birth_decade 1990s excess.

@@ -38,6 +38,13 @@ gone from the last one, the placeholder for a legacy registration with no
 birth date. The registry uses 0.1: 1.8% of real NC voters seen only in
 2016 are aged 116 (birth year 1899), against 0.06% of those still
 registered.
+A source's `year_only` rate, drawn once per person and source and doubled
+for every ten years born before 1945, records a birth date of January 1 of
+the right year, as a registration keyed from a record holding only the
+birth year would. With `aged_snapshots` such a voter appears a year older
+in 2016. The registry uses 0.0035: real NC pairs differ by one birth year
+0.24-0.38% of the time for births from 1950, 0.65% in the 1940s, 1.0% in
+the 1930s and 2.1% in the 1920s.
 
 A source's `withheld` rates are drawn once per person and source: a person
 who withholds a field never has it in that source's records, on top of the
