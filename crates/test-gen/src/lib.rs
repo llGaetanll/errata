@@ -15,9 +15,9 @@ mod noise_config;
 mod person;
 mod phone_format;
 mod population_config;
-mod ranked;
 mod sex;
 mod source_config;
+mod weighted;
 
 pub use dataset::Dataset;
 pub use date_format::DateFormat;
@@ -29,4 +29,4 @@ pub use phone_format::PhoneFormat;
 pub use population_config::PopulationConfig;
 pub use source_config::SourceConfig;
 
-pub const GENERATOR_VERSION: u32 = 2;
+pub const GENERATOR_VERSION: u32 = 3;

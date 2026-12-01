@@ -165,11 +165,11 @@ impl Generator {
 
     fn person(&mut self, sex: Sex, year: u32, surname: &'static str) -> Person {
         let population = self.config.population;
-        let first_name = self.names.first(sex, &mut self.rng);
+        let first_name = self.names.first(sex, year, &mut self.rng);
         let middle_name = self
             .rng
             .random_bool(population.middle_name_rate)
-            .then(|| self.names.first(sex, &mut self.rng))
+            .then(|| self.names.first(sex, year, &mut self.rng))
             .filter(|middle| *middle != first_name);
         let month = self.rng.random_range(1..=12);
         let day = self.rng.random_range(1..=days_in_month(year, month));

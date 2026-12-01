@@ -1,20 +1,48 @@
+use std::collections::BTreeMap;
 use std::collections::HashMap;
 
 use rand::Rng;
 
-use crate::ranked::Ranked;
-use crate::ranked::lines;
 use crate::sex::Sex;
+use crate::weighted::Weighted;
+use crate::weighted::lines;
+
+type Table = (Vec<&'static str>, Vec<f64>);
 
 pub(crate) struct Names {
-    female: Ranked<&'static str>,
-    male: Ranked<&'static str>,
-    last: Ranked<&'static str>,
+    first: BTreeMap<(Sex, u32), Weighted<&'static str>>,
+    last: Weighted<&'static str>,
     nicknames: HashMap<&'static str, Vec<&'static str>>,
 }
 
 impl Names {
     pub(crate) fn load() -> Self {
+        let mut first: BTreeMap<(Sex, u32), Table> = BTreeMap::new();
+        for line in lines(include_str!("../data/first_names.txt")) {
+            let mut parts = line.split_whitespace();
+            let (Some(decade), Some(sex), Some(name), Some(weight)) =
+                (parts.next(), parts.next(), parts.next(), parts.next())
+            else {
+                continue;
+            };
+            let (Ok(decade), Some(sex), Ok(weight)) =
+                (decade.parse(), Sex::from_code(sex), weight.parse())
+            else {
+                continue;
+            };
+            let (names, weights) = first.entry((sex, decade)).or_default();
+            names.push(name);
+            weights.push(weight);
+        }
+
+        let (surnames, counts) = lines(include_str!("../data/surnames.txt"))
+            .into_iter()
+            .filter_map(|line| {
+                let (name, count) = line.split_once(' ')?;
+                Some((name, count.parse::<f64>().ok()?))
+            })
+            .unzip();
+
         let nicknames = lines(include_str!("../data/nicknames.txt"))
             .into_iter()
             .filter_map(|line| {
@@ -24,18 +52,26 @@ impl Names {
             .collect();
 
         Self {
-            female: Ranked::new(lines(include_str!("../data/female_names.txt"))),
-            male: Ranked::new(lines(include_str!("../data/male_names.txt"))),
-            last: Ranked::new(lines(include_str!("../data/last_names.txt"))),
+            first: first
+                .into_iter()
+                .map(|(key, (names, weights))| (key, Weighted::new(names, weights)))
+                .collect(),
+            last: Weighted::new(surnames, counts),
             nicknames,
         }
     }
 
-    pub(crate) fn first(&self, sex: Sex, rng: &mut impl Rng) -> &'static str {
-        match sex {
-            Sex::Female => self.female.sample(rng),
-            Sex::Male => self.male.sample(rng),
-        }
+    pub(crate) fn first(&self, sex: Sex, birth_year: u32, rng: &mut impl Rng) -> &'static str {
+        let decade = birth_year / 10 * 10;
+        let table = self
+            .first
+            .range((sex, 0)..=(sex, decade))
+            .next_back()
+            .or_else(|| self.first.range((sex, decade)..=(sex, u32::MAX)).next())
+            .map(|(_, table)| table)
+            .expect("first name tables cover both sexes");
+
+        table.sample(rng)
     }
 
     pub(crate) fn last(&self, rng: &mut impl Rng) -> &'static str {

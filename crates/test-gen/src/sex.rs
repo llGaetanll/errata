@@ -1,4 +1,4 @@
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum Sex {
     Female,
     Male,
@@ -9,6 +9,14 @@ impl Sex {
         match self {
             Self::Female => "F",
             Self::Male => "M",
+        }
+    }
+
+    pub(crate) fn from_code(code: &str) -> Option<Self> {
+        match code {
+            "F" => Some(Self::Female),
+            "M" => Some(Self::Male),
+            _ => None,
         }
     }
 

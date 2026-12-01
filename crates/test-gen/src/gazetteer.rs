@@ -3,12 +3,12 @@ use rand::Rng;
 use crate::address::Address;
 use crate::address::STREET_KINDS;
 use crate::city::City;
-use crate::ranked::Ranked;
-use crate::ranked::lines;
+use crate::weighted::Weighted;
+use crate::weighted::lines;
 
 pub(crate) struct Gazetteer {
-    streets: Ranked<&'static str>,
-    cities: Ranked<City>,
+    streets: Weighted<&'static str>,
+    cities: Weighted<City>,
 }
 
 impl Gazetteer {
@@ -26,8 +26,8 @@ impl Gazetteer {
             .collect();
 
         Self {
-            streets: Ranked::new(lines(include_str!("../data/streets.txt"))),
-            cities: Ranked::new(cities),
+            streets: Weighted::ranked(lines(include_str!("../data/streets.txt"))),
+            cities: Weighted::ranked(cities),
         }
     }
 
