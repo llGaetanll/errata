@@ -18,3 +18,6 @@ A source's `withheld` rates are drawn once per person and source: a person
 who withholds a field never has it in that source's records, on top of the
 per-record `missing` rate. The registry withholds phone for 43% of voters,
 so a voter's two snapshots usually agree on whether a phone is on file.
+
+People who use the household landline report its number, which changes
+whenever the household moves.

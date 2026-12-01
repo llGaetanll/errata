@@ -74,3 +74,14 @@ rose to 0.072 (more widowed single-resident addresses). Dev realism seed 7
 Shared-address stats need unrelated co-residents (apartments, roommates)
 first; retry mortality after that. Real 1899 birth years (0.5% of records)
 are a placeholder date.
+
+## 2026-12-01: landline follows the address
+
+A landline number belongs to the line at an address, so a household that
+moves gets a new one; the household landline never changed, so the 15% of
+people on it kept one number for life. Now each move assigns a new landline.
+Real pairs with both phones present differ 41%; generated 22% before. Dev
+realism seed 7 0.9297 -> 0.9305, seed 8 0.9305 -> 0.9301, seed 9 0.9297 ->
+0.9305; agreement/phone 0.094 -> 0.065-0.071 on all three. Remaining phone
+gap is mobile churn over 9 years. Next candidates: unrelated co-residents
+(then retry mortality), richer gazetteer then in-state moves.

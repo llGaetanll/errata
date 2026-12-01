@@ -150,16 +150,18 @@ impl Generator {
         members.insert(0, head);
 
         let mut addresses = History::new(self.gazetteer.address(None, &mut self.rng));
+        let mut landlines = History::new(self.phone());
         for year in self.config.start_year..=end {
             if self.rng.random_bool(population.move_rate) {
                 let city = addresses.latest().city;
                 addresses.change(year, self.gazetteer.address(Some(city), &mut self.rng));
+                landlines.change(year, self.phone());
             }
         }
 
         Household {
             addresses,
-            landline: self.phone(),
+            landlines,
             members,
         }
     }
@@ -318,7 +320,7 @@ impl Generator {
                 }
                 Field::Phone => {
                     let digits = if person.uses_landline {
-                        &household.landline
+                        household.landlines.at(year)
                     } else {
                         person.phones.at(year)
                     };

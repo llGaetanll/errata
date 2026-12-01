@@ -4,6 +4,6 @@ use crate::person::Person;
 
 pub(crate) struct Household {
     pub(crate) addresses: History<Address>,
-    pub(crate) landline: String,
+    pub(crate) landlines: History<String>,
     pub(crate) members: Vec<Person>,
 }
