@@ -2233,3 +2233,27 @@ distance stayed 0.0235 -> 0.0238: the remaining phone gap is presence
 persistence across re-registrations); surname change by sex (generated
 men change 3-10% of pairs, real under 1%; tried three times, losses in
 surnames_at_shared_address and middle names); birth_decade 1990s excess.
+
+## 2026-12-01: men die younger than women, with a lower base (discarded)
+
+Retried the sex gap on the Gompertz log hazard (women base - gap, men
+base + gap, shared code) with the base lowered so deaths overall do not
+rise. Dev realism seeds 7-12 baseline 0.98929/0.98949/0.98935/0.98934/
+0.98944/0.98932 (mean 0.98937); base/gap -10.2/0.1 mean 0.98905;
+-10.25/0.1 0.98919/0.98942/0.98940/0.98865/0.98995/0.98968 (0.98938,
+noise); -10.2/0.15 0.98911; -10.27/0.15 0.98922; -10.35/0.15 0.98912;
+-10.3/0.2 0.98907; -10.4/0.2 0.98889. At -10.25/0.1 six-seed sex 0.0082
+-> 0.0025 and surnames_at_shared_address 0.0187 -> 0.0156 (more widows
+alone), F share by decade on seed 7 1920s 0.549 -> 0.568 and 1930s 0.532
+-> 0.560 (real 0.568/0.543), but birth_decade 0.0590 -> 0.0597 and
+agreement/phone 0.0238 -> 0.0279 from the shifted rng stream. Larger
+gaps overshoot old women and push birth_decade up (0.2: 0.067). The sex
+gradient is real but worth about 0.0005 of realism, inside seed noise.
+Also measured surname change between snapshots by sex: generated men
+still change 3-11% of pairs by decade (real 0.2-1.2%) and women 1970s-
+1980s only 4-5% (real 16-26%), from husbands of female heads taking her
+name (three tries discarded). Next candidates: that fix together with
+couples who marry after moving in sharing an address under two surnames
+(the surnames_at_shared_address loss of earlier tries), short female
+fillers (RAE, JOY, LYN, MAE: 2-3 letter middles 9.2% of real women vs
+6.8%).
