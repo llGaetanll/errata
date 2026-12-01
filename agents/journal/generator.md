@@ -309,3 +309,21 @@ city/zip pairs (two removed current records) are gone. agreement/zip rose
 to 0.101 (different 30% vs 24% real, exact 42% vs 49%): moves to a new
 address in the same town draw a new zip too often. Next candidates: zip
 kept on in-town moves, birth_decade (0.090), surname concentration (0.072).
+
+## 2026-12-01: zips belong to cities, in-town moves stay near
+
+Real dev pairs at a new street in the same city keep the zip 62% of the
+time (generated 7%): each zip was drawn uniformly from the 99 under the
+city's prefix. Real cities own a few zips, about one per 35000 people
+(Charlotte 26, Raleigh 15, Chapel Hill 4), and moves are local: keep rate
+is 73% in cities with 2 or 3 zips, 53% with 4 to 6, 37% with 7 to 12, 29%
+above, which fits a 30% to 45% chance of staying in the zip plus a uniform
+draw. Each city now owns a block of zips sized by population, and an
+in-town move keeps the old zip with probability SAME_ZIP. Seed 7 (baseline
+0.9674) by SAME_ZIP/people per zip: 0.3/35k 0.9683, 0.4/35k 0.9681,
+0.5/35k 0.9690, 0.6/35k 0.9680, 0.3/50k 0.9685, 0.5/50k 0.9680. Kept
+0.4/35k as the real estimate, seed 8 0.9670 -> 0.9686, seed 9 0.9673 ->
+0.9688; agreement/zip 0.101 -> 0.062, in-town keep 44%. The rest of the
+gap is that real NC has many one-zip towns (45% of records) while
+cities.txt has no town under 9000 people. Next candidates: small towns in
+cities.txt, birth_decade (0.091), surnames_at_shared_address (0.082).

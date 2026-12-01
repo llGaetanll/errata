@@ -75,5 +75,10 @@ the same city 40% of the time; otherwise it goes to another town, half the
 time one sharing the zip prefix, and otherwise one in the same state 80% of
 the time, so about 6% of moves cross a state line.
 
+Each city owns a block of consecutive zips under its prefix, one per 35000
+people, and an address draws one of them. A move within the same city keeps
+the old zip 40% of the time, since most in-town moves are to a nearby
+street.
+
 People who use the household landline report its number, which changes
 whenever the household moves.

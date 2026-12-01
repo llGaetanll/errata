@@ -172,8 +172,10 @@ impl Generator {
         let mut landlines = History::new(self.phone());
         for year in self.config.start_year..=end {
             if self.rng.random_bool(population.move_rate) {
-                let city = addresses.latest().city;
-                addresses.change(year, self.gazetteer.address(Some(city), &mut self.rng));
+                let address = self
+                    .gazetteer
+                    .address(Some(addresses.latest()), &mut self.rng);
+                addresses.change(year, address);
                 landlines.change(year, self.phone());
             }
         }
