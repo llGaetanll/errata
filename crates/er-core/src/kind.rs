@@ -1,6 +1,5 @@
 use serde::Deserialize;
 use strsim::jaro_winkler;
-use strsim::osa_distance;
 
 use crate::Date;
 use crate::Value;
@@ -9,6 +8,7 @@ use crate::text::category;
 use crate::text::digits;
 use crate::text::name;
 use crate::text::non_empty;
+use crate::text::within_one_edit;
 use crate::text::words;
 
 const FUZZY: f64 = 0.9;
@@ -102,11 +102,15 @@ impl Kind {
                     2
                 }
             }
-            Self::Phone => match osa_distance(x, y) {
-                0 => 0,
-                1 => 1,
-                _ => 2,
-            },
+            Self::Phone => {
+                if x == y {
+                    0
+                } else if within_one_edit(x, y) {
+                    1
+                } else {
+                    2
+                }
+            }
             Self::Email => {
                 if x == y {
                     0
@@ -145,7 +149,7 @@ fn given_name(x: &[String], y: &[String]) -> u8 {
 
 pub(crate) fn similar(x: &str, y: &str) -> bool {
     shares_enough_letters(x, y)
-        && (jaro_winkler(x, y) >= FUZZY || x.len().min(y.len()) >= 4 && osa_distance(x, y) <= 1)
+        && (x.len().min(y.len()) >= 4 && within_one_edit(x, y) || jaro_winkler(x, y) >= FUZZY)
 }
 
 fn shares_enough_letters(x: &str, y: &str) -> bool {

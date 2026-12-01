@@ -17,3 +17,13 @@ merge), the merge skips that pair, and a conflict check computes each
 field's level at most once. Partitions are identical on all profiles at
 100k and 1M. Cluster stage 1.10s to about 0.55s; worst 1M time 3438ms to
 3019ms (lookalike), clean 3183 to 2966. Memory unchanged. Landed.
+
+## 2026-12-01: one-edit check instead of a full edit distance
+
+`osa_distance` ran a full allocating dynamic program for every phone pair
+and every fuzzy name test, only to ask whether the distance is at most 1.
+`within_one_edit` answers that in one pass over ASCII bytes (falling back
+to `osa_distance` otherwise), is tested against it exhaustively on short
+strings, and runs before Jaro-Winkler in `similar`. Partitions identical.
+Compare stage 1.02s to 0.75s; worst 1M time 3019ms to 2773ms (lookalike).
+Memory unchanged. Landed.

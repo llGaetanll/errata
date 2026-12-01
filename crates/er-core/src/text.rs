@@ -1,3 +1,5 @@
+use strsim::osa_distance;
+
 const STREET_WORDS: [(&str, &str); 12] = [
     ("st", "street"),
     ("ave", "avenue"),
@@ -12,6 +14,30 @@ const STREET_WORDS: [(&str, &str); 12] = [
     ("ste", "unit"),
     ("suite", "unit"),
 ];
+
+pub(crate) fn within_one_edit(x: &str, y: &str) -> bool {
+    if !x.is_ascii() || !y.is_ascii() {
+        return osa_distance(x, y) <= 1;
+    }
+    let (short, long) = if x.len() <= y.len() {
+        (x.as_bytes(), y.as_bytes())
+    } else {
+        (y.as_bytes(), x.as_bytes())
+    };
+    if long.len() - short.len() > 1 {
+        return false;
+    }
+    let Some(first) = short.iter().zip(long).position(|(a, b)| a != b) else {
+        return true;
+    };
+    if short.len() < long.len() {
+        return short[first..] == long[first + 1..];
+    }
+    let (short, long) = (&short[first..], &long[first..]);
+
+    short[1..] == long[1..]
+        || short.len() >= 2 && short[0] == long[1] && short[1] == long[0] && short[2..] == long[2..]
+}
 
 pub(crate) fn ocr_digits(value: &str) -> String {
     value
@@ -93,4 +119,30 @@ pub(crate) fn category(value: &str) -> Option<String> {
         .collect();
 
     Some(repaired.join(" "))
+}
+
+#[cfg(test)]
+mod tests {
+    use strsim::osa_distance;
+
+    use super::within_one_edit;
+
+    #[test]
+    fn within_one_edit_agrees_with_osa_distance() {
+        let alphabet = ["", "a", "b", "é"];
+        let mut words = vec![String::new()];
+        for _ in 0..5 {
+            words = words
+                .iter()
+                .flat_map(|word| alphabet.iter().map(move |letter| format!("{word}{letter}")))
+                .collect();
+            words.sort();
+            words.dedup();
+        }
+        for x in &words {
+            for y in &words {
+                assert_eq!(within_one_edit(x, y), osa_distance(x, y) <= 1, "{x} {y}");
+            }
+        }
+    }
 }
