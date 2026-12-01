@@ -296,13 +296,11 @@ impl Generator {
         }
         let adult = person.dob.year + source.min_age;
         let year = if source.snapshots && adult <= to {
-            if alive_until < to && !(adult <= from && index % 2 == 1) {
-                return None;
-            }
-            if adult <= from && index % 2 == 1 {
-                from
-            } else {
-                to
+            match index {
+                0 if alive_until == to => to,
+                1 if adult <= from => from,
+                2.. if adult <= from && self.rng.random_bool(source.duplicate) => from,
+                _ => return None,
             }
         } else if adult <= alive_until {
             self.rng.random_range(from.max(adult)..=alive_until)

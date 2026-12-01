@@ -290,3 +290,22 @@ real voters married before 2016 still switch. Kept 0.8 per record, seed 8
 household head ever change surname, so female heads and daughters never
 marry. Next candidates: marriage for more women, surname concentration
 (0.056), agreement/street (0.158).
+
+## 2026-12-01: one record per voter per snapshot
+
+Real dev voters have 1 record 66%, 2 records 30%, 3 or more 5%; a current
+(2025) record never repeats, and extra records are duplicate 2016
+registrations, so about 90% of real pairs span the two snapshots.
+Generated persons drew a geometric record count (3 or more for 25%) and
+alternated snapshots, so persons with 3+ records and voters too young for
+2016 gave same-year pairs, about a quarter of all pairs, which agree on
+address: street different 45% vs 60% real. A snapshot source now gives a
+person at most one record per snapshot; each record past the second is a
+first-snapshot duplicate with a new source `duplicate` probability, else
+dropped. Seed 7 (baseline 0.9601) by rate: 0.1 0.9665, 0.25 0.9674, 0.4
+0.9669; kept 0.25, seed 8 0.9602 -> 0.9670, seed 9 0.9605 -> 0.9673.
+agreement/street 0.158 -> 0.045, city 0.120 -> 0.047, and the both-missing
+city/zip pairs (two removed current records) are gone. agreement/zip rose
+to 0.101 (different 30% vs 24% real, exact 42% vs 49%): moves to a new
+address in the same town draw a new zip too often. Next candidates: zip
+kept on in-town moves, birth_decade (0.090), surname concentration (0.072).

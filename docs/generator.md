@@ -10,9 +10,12 @@ A source with `min_age` only observes people at or above that age within
 its time window; the registry uses 17, matching NC preregistration.
 
 A source with `snapshots` observes people only in the first and last year
-of its window, alternating between them per record, so a person's second
-record comes from the other snapshot. The registry uses this for its 2016
-and 2025 extracts.
+of its window: a person's first record comes from the last snapshot and
+their second from the first, so each has at most one record per snapshot.
+Each further record is a duplicate registration in the first snapshot with
+the source's `duplicate` probability, and is dropped otherwise. The
+registry uses this for its 2016 and 2025 extracts, with 0.25: NC's 2016
+extract carries some voters twice, today's never does.
 
 A source's `withheld` rates are drawn once per person and source: a person
 who withholds a field never has it in that source's records, on top of the
