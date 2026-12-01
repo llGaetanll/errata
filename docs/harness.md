@@ -51,3 +51,38 @@ F1, held-out F1, and drift: the running sum of synthetic gains minus
 held-out gains between consecutive commits on the same generator. Drift
 that grows means the resolver is learning the generator rather than
 records.
+
+## Generator validity
+
+The generator exists so that F1 on synthetic data predicts F1 on real
+data. `validity.toml` freezes a panel of resolver versions and
+threshold variants. `test-harness validity --sha` generates the
+`registry` profile at that commit, projects it to what the real
+reference holds (birth year instead of date of birth), resolves it
+with every panel member, and compares each member's synthetic F1 with
+its F1 on the held-out NC voters: the mean absolute gap (mae) and the
+rank correlation. A pin moves only when the candidate's mae is no more
+than `max_mae_rise` above the pinned release's. Results live under
+`.harness/holdout/validity`.
+
+## Collecting real data
+
+Real datasets live under `data/real/{dev,test}/<name>`, never
+committed. Each has a script under `scripts/data`:
+
+- `wdc-products.sh`: WDC Products, offers from web shops labeled by
+  product. Dev is the large 50% corner-case training split; held-out is
+  the 80% corner-case gold standard of unseen products.
+- `companies.sh`: Wikidata companies that carry an LEI, each as a
+  Wikidata record and its GLEIF legal record, with unlinked GLEIF
+  entities sharing a rare name word as distractors.
+- `places.sh`: Overture places whose base record is not from
+  Foursquare but which Overture's bridge files link to a Foursquare
+  record, with every other Overture place nearby as a distractor. Dev
+  cities are Portland, Munich and Melbourne; held-out cities are
+  Manchester, Lyon and Toronto.
+- `scripts/realism/prepare.sh`: NC voters, 2016 and current snapshots
+  joined by voter id.
+
+Each domain has a baseline resolver config in `configs/resolve`, set on
+dev only.

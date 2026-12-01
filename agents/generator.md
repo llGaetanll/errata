@@ -15,8 +15,20 @@ birth decades, how often two records of one person agree on each field,
 and how many people share an address. The controller scores the `registry`
 profile at 100000 records, seed 7, against a held-out test reference, and
 reverts a turn that lowers realism by more than 0.002. When master's
-realism beats the pinned release by 0.005, the controller cuts a new
-release and the resolver starts being scored on your data.
+realism beats the pinned release by 0.005, and the new data predicts
+real resolver accuracy at least as well as the pinned release, the
+controller cuts a new release and the resolver starts being scored on
+your data.
+
+North Carolina is a reference, not the target. The aim is data that
+behaves like real records of people in general, so model mechanisms
+(people move, die, marry, mistype, share names) rather than quirks of
+one state's registry, and keep anything specific to the registry as a
+source setting in `configs/gen`, not as code. The controller checks
+that synthetic F1 predicts real F1 across a panel of resolvers; data
+that is too easy, for instance with too few different people sharing a
+first name, birth year and sex, predicts badly however well its
+distributions match.
 
 ## What you own
 
