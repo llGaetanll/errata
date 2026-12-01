@@ -432,12 +432,31 @@ impl Generator {
             let value = match field {
                 Field::FirstName => {
                     let nicknames = self.names.nicknames(person.first_name);
-                    if !nicknames.is_empty() && self.rng.random_bool(noise.nickname) {
+                    let initialed = persists(
+                        person,
+                        source_index,
+                        FIRST_INITIAL,
+                        (source.first_initial * first_initial_shape(person.dob.year)).min(1.0),
+                    ) && !(source.snapshots
+                        && year == to
+                        && year > from
+                        && persists(
+                            person,
+                            source_index,
+                            INITIAL_COMPLETED,
+                            source.initial_completed,
+                        ));
+                    let drawn = if !nicknames.is_empty() && self.rng.random_bool(noise.nickname) {
                         nicknames[self.rng.random_range(0..nicknames.len())].to_string()
                     } else if self.rng.random_bool(noise.first_initial()) {
                         initial(person.first_name)
                     } else {
                         person.first_name.to_string()
+                    };
+                    if initialed {
+                        initial(person.first_name)
+                    } else {
+                        drawn
                     }
                 }
                 Field::MiddleName => {
@@ -606,6 +625,9 @@ const REKEYED: u64 = 1 << 56;
 const UNDATED: u64 = 1 << 57;
 const LEGACY_INITIAL: u64 = 1 << 58;
 const INITIAL_COMPLETED: u64 = 1 << 59;
+const FIRST_INITIAL: u64 = 1 << 60;
+const FIRST_INITIAL_PIVOT: u32 = 1945;
+const FIRST_INITIAL_HALVING: f64 = 10.0;
 const LEGACY_SHAPE: [(u32, f64); 9] = [
     (1915, 1.44),
     (1925, 1.24),
@@ -636,6 +658,11 @@ fn legacy_shape(birth_year: u32) -> f64 {
             let ((from, low), (to, high)) = (pair[0], pair[1]);
             low + (high - low) * f64::from(birth_year - from) / f64::from(to - from)
         })
+}
+
+fn first_initial_shape(birth_year: u32) -> f64 {
+    let years = f64::from(FIRST_INITIAL_PIVOT) - f64::from(birth_year);
+    (years / FIRST_INITIAL_HALVING).exp2()
 }
 
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {

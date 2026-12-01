@@ -40,6 +40,7 @@ unknown = { sex = "U" }
 middle_initial = 0.04
 legacy_initial = 0.25
 initial_completed = 0.35
+first_initial = 0.003
 maiden_middle = 0.8
 maiden_appended = 0.1
 removed = 0.02

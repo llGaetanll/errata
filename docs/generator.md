@@ -76,6 +76,14 @@ initial, defaulting to a quarter of `initial`. The registry almost never
 abbreviates the first name (0.01%), but writes a nickname from the table
 in 1.5% of records (JIM for JAMES), as a voter fills in the name they go by.
 
+A source's `first_initial` rate, drawn once per person and source and
+doubled for every ten years of birth before 1945 (halved after), leaves
+only the first initial on file, as for people who go by their middle name
+(J MARK PAGE). In a snapshot source the `initial_completed` draw also
+gives those people the full first name in the last snapshot. The registry
+uses 0.3%, matching NC records (0.8% of pairs for 1920s births, 0.17% for
+the 1940s, 0.01% for the 1980s).
+
 A source's `maiden_middle` rate is drawn per record: a person whose surname
 changed at marriage has their birth surname as middle name in that record.
 The registry uses 80%, as NC women often register their maiden name as a

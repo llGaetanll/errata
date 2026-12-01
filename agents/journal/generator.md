@@ -1220,3 +1220,27 @@ candidates: raise in-state moves first (move_rate, SAME_STATE share),
 then retry cancellation; the registry dropping one part of a compound
 surname (last name different 859 vs 1511 real); birth_decade 1990s (7559
 vs 5727 real); residents_per_address 5+ (1358 vs 668 real).
+
+## 2026-12-01: voters who go by their middle name register with a first initial
+
+Real dev records have a one-letter first name 670 times in 534085 (61 vs
+4 generated in the length/first_name sample): J MARK PAGE, B ASHLEY
+ANDERSON, S T KIMBROUGH. They are mostly people going by the middle name,
+and the rate falls steeply with age: of linked pairs 0.8% for 1920s births,
+0.26% 1930s, 0.17% 1940s, 0.065% 1950s, 0.043% 1960s, 0.026% 1970s,
+0.012% 1980s, about halving every ten years. It persists: 53 pairs have
+the initial in both snapshots, 23 only in 2016 (full name now, about the
+30% completion of legacy middle initials), 6 only now. 2016-only voters
+have it 0.27% of the time, as they are mostly old deadwood. New source
+rate `first_initial`, per person, times 2^((1945 - birth year) / 10),
+reusing the `initial_completed` draw for the last snapshot; the noise
+draws are kept so no other statistic moves. Dev realism seeds 7-12 at 0
+0.98446/0.98472/0.98427/0.98484/0.98408/0.98433 (mean 0.98445); 0.002
+mean 0.98449; 0.003 0.98452/0.98478/0.98433/0.98489/0.98412/0.98438
+(0.98450); 0.004 0.98450. Kept 0.003. Only concentration/first_name,
+length/first_name, and agreement/first_name changed, all closer. Next
+candidates: long first names (10+ letters 528 vs 746 real, a thin tail
+of rare long names such as MARGUERITE, CLEMENTINE), the registry
+dropping one part of a compound surname (last name different 859 vs
+1511 real), birth_decade 1990s (7559 vs 5727 real), residents_per_address
+5+ (1358 vs 668 real).

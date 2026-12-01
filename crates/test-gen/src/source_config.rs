@@ -39,6 +39,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub initial_completed: f64,
     #[serde(default)]
+    pub first_initial: f64,
+    #[serde(default)]
     pub maiden_middle: f64,
     #[serde(default)]
     pub maiden_appended: f64,

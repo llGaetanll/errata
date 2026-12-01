@@ -50,6 +50,7 @@ impl GenConfig {
             rate("middle_initial", source.middle_initial)?;
             rate("legacy_initial", source.legacy_initial)?;
             rate("initial_completed", source.initial_completed)?;
+            rate("first_initial", source.first_initial)?;
             rate("maiden_middle", source.maiden_middle)?;
             rate("maiden_appended", source.maiden_appended)?;
             rate("missing_rate", source.missing_rate)?;
