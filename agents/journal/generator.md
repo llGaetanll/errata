@@ -592,3 +592,28 @@ move. Generated moves do not depend on age (street different 56.8% vs 60%
 real), so retry the lag after making moves age-dependent (young adults
 move most). Next candidates: age-dependent move rate, then registration
 lag, then registry nicknames and middle-name-as-first.
+
+## 2026-12-01: moves depend on the head's age (discarded)
+
+Real dev pairs change street by birth decade in a U shape: 1920s 0.89,
+1930s 0.65, 1940s 0.46, 1950s 0.42, 1960s 0.47, 1970s 0.59, 1980s 0.77,
+1990s 0.78 (annual hazard about 0.15 at 25-35, 0.06 at 55-75, 0.2 past
+90). Generated is flat at 0.60-0.65 from the 1930s on, since households
+move at a constant move_rate. Tried scaling move_rate per year by a
+piecewise-linear factor of the head's age (1.6 at 20, 1.5 at 35, 0.95 at
+45, 0.7 at 55, 0.6 at 65, 0.65 at 75, 1.1 at 85, 2.2 at 95). Dev realism
+seed 7/8/9: baseline 0.9787/0.9776/0.9775 (mean 0.9779); full shape
+0.9778/0.9774/0.9776 (0.9776); move_rate 0.11/0.12/0.13 with it on seed 7
+0.9783/0.9760/0.9737; half-strength shape (1.3 at 20 down to 0.8 at 65,
+1.6 at 95) 0.9778/0.9783/0.9778 (0.9780, within noise). With the full
+shape agreement/street exact went 42.4% -> 43.0% (37.8% real) and
+city one missing 7.3% -> 6.4%; the generated 1950s still changed street
+0.61 and the 1990s only 0.71. The shape does not reach people because a
+move follows the head's age, not the member's: heads span 1910-2003 and
+children are born 20-45 years after them, so many 1950s-1970s people are
+grown children living with a 75-95 year old head, who moves most. Real
+grown children leave, which the household model lacks (see the discarded
+leaving-home entry). Next candidates: cap a child's stay in the parental
+household (household heads young enough that children are minors), then
+retry age-dependent moves and the registration lag; registry nicknames
+and middle-name-as-first.
