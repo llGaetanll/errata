@@ -24,6 +24,15 @@ impl<T> History<T> {
         value
     }
 
+    pub(crate) fn since(&self, year: u32) -> u32 {
+        self.entries
+            .iter()
+            .rev()
+            .map(|(from, _)| *from)
+            .find(|from| *from <= year)
+            .unwrap_or(0)
+    }
+
     pub(crate) fn first(&self) -> &T {
         &self.entries[0].1
     }

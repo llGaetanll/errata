@@ -26,10 +26,18 @@ anew per record, since addresses and phones are rekeyed on each update.
 
 A source's `withheld` rates are drawn once per person and source: a person
 who withholds a field never has it in that source's records, on top of the
-per-record `missing` rate. The registry withholds phone for 43% of voters,
-so a voter's two snapshots usually agree on whether a phone is on file.
+per-record `missing` rate. The registry withholds phone for 29% of voters.
 It withholds the generational suffix for 10% of voters and drops it from
 another 10% of records, so a JR or SR mostly appears in both snapshots.
+
+A snapshot source records the phone given at the voter's last
+registration update: a move, or an update without one at the source's
+yearly `reregister` rate. Both the number and whether it was left blank
+(the per-record `missing` rate, 40% in the registry) stay the same between
+snapshots unless the voter updated in between, so NC pairs at the same
+street keep their phone, while movers change it more often than not.
+People change phone numbers at 10% a year (`phone_change_rate`). The
+registry uses `reregister` 0.08.
 
 A source's `unknown` map gives the code it writes for a missing field
 instead of leaving it blank. The registry writes sex `U`, missing 2.8% per

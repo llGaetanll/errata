@@ -361,6 +361,16 @@ impl Generator {
         let removed =
             year == to && year > from && persists(person, source_index, REMOVED, source.removed);
 
+        let registered = source.snapshots.then(|| {
+            let mut rng =
+                ChaCha8Rng::seed_from_u64(person.seed ^ ((source_index as u64) << 32) ^ REREGISTER);
+            let updated = (self.config.start_year..=year)
+                .filter(|_| rng.random_bool(source.reregister))
+                .last()
+                .unwrap_or(0);
+            household.addresses.since(year).max(updated)
+        });
+
         let mut fields = BTreeMap::new();
         for &field in &source.fields {
             if removed && field.is_contact() {
@@ -369,9 +379,17 @@ impl Generator {
                 }
                 continue;
             }
-            if self.rng.random_bool(source.missing_rate(field))
-                || withholds(person, source_index, field, source.withheld_rate(field))
-            {
+            let missing = match registered {
+                Some(registered) if field == Field::Phone => ChaCha8Rng::seed_from_u64(
+                    person.seed
+                        ^ ((source_index as u64) << 32)
+                        ^ REGISTERED
+                        ^ u64::from(registered),
+                )
+                .random_bool(source.missing_rate(field)),
+                _ => self.rng.random_bool(source.missing_rate(field)),
+            };
+            if missing || withholds(person, source_index, field, source.withheld_rate(field)) {
                 if let Some(code) = source.unknown.get(&field) {
                     fields.insert(field.name().to_string(), code.clone());
                 }
@@ -446,6 +464,7 @@ impl Generator {
                     date.format(source.date_format)
                 }
                 Field::Phone => {
+                    let year = registered.unwrap_or(year);
                     let digits = if person.uses_landline {
                         household.landlines.at(year)
                     } else {
@@ -521,6 +540,8 @@ const REMOVED: u64 = 1 << 49;
 const LINGERING: u64 = 1 << 50;
 const TYPO: u64 = 1 << 51;
 const MAIDEN_APPENDED: u64 = 1 << 52;
+const REREGISTER: u64 = 1 << 53;
+const REGISTERED: u64 = 1 << 54;
 const REMOVED_STREET: &str = "REMOVED";
 
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {

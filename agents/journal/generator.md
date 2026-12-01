@@ -785,3 +785,29 @@ changed women keep their middle 57%). Next candidates: maiden_middle
 retuned alone, surname spelling corrections between snapshots (real
 close 0.25% of pairs, O'NEAL/ONEAL, VAN SCOTT/VANSCOTT), surname
 concentration.
+
+## 2026-12-01: registry phone is as of the last registration update
+
+Real dev pairs at the same street keep their phone: both present and
+different 7.4%, one missing 10.3%, while movers differ 18.0% and one
+missing 30.5% (both-present pairs differ 18.6% at the same street vs 59%
+for movers). Generated pairs barely depended on moves (same street differ
+9.1%, one missing 21.9%; movers 14.8%, 21.5%): the phone and its missing
+draw were taken anew per record. A registry keeps the phone given at
+registration until the voter updates it. Added a source `reregister`
+rate: in a snapshot source the phone number and its per-record missing
+draw come from the last registration update (a move, or a yearly update
+at `reregister`). Freezing alone made pairs agree too often (exact 4821
+vs 3477 real), as the old per-record churn was standing in for it, so
+the shared `phone_change_rate` went 0.05 -> 0.1 and the registry phone
+missing/withheld went 0.26/0.43 -> 0.4/0.29. Dev realism seeds 7-12:
+baseline 0.9792/0.9790/0.9783/0.9793/0.9795/0.9788 (mean 0.9790);
+reregister 0.045 with old churn and refit missing 0.9764 to 0.9777;
+churn 0.1, reregister 0.08 0.9797/0.9792/0.9790/0.9801/0.9800/0.9796
+(mean 0.9796); reregister 0.12 mean 0.9796; reregister 0.08 without the
+churn change 0.9785/0.9786/0.9796 on seeds 7-9. Kept 0.08. On seed 7
+agreement/phone counts are both missing 9301 (real 8902), one 5146
+(5192), exact 3305 (3477), different 2185 (2392), close 63 (37, typos
+on a frozen number should carry like names). Next candidates: phone typo
+carried per registration, surname concentration (0.066), birth_decade,
+agreement/zip.

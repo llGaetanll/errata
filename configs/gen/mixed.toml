@@ -17,7 +17,7 @@ junior_rate = 0.05
 suffix_rate = 0.12
 landline_rate = 0.15
 move_rate = 0.1
-phone_change_rate = 0.05
+phone_change_rate = 0.1
 
 [[sources]]
 name = "crm"
