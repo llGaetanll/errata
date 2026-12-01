@@ -39,3 +39,14 @@ half of the phone recovers them. Noisy inspect: never compared 26816 to
 23783. F1 at 100000 (gen-v13): noisy 0.889 to 0.894, mixed 0.962 unchanged,
 lookalike 0.953 to 0.954, clean 0.995 unchanged; mean 0.9498 to 0.9513.
 Worst 1M time 3447ms to 3718ms. Landed.
+
+## 2026-12-01: a phone one typo away satisfies identity
+
+Hypothesis: a phone within one typo plus an agreeing last name is as much an
+identity anchor as an exact phone; household members share the exact
+number, so a near miss is more likely a typo than a relative. Noisy
+inspect: failing identity 2867 to 2014, false matches 1240 to 1302. F1 at
+100000 (gen-v103): noisy 0.904 to 0.905 (recall 0.827 to 0.830), mixed
+0.964 to 0.965, lookalike 0.957 unchanged (recall 0.935 to 0.936), clean
+0.996 unchanged; mean about 0.9553 to 0.9558. Worst 1M time about 3317ms,
+unchanged. Landed.

@@ -10,7 +10,7 @@ initial_prior = 0.3
 u_prior_pairs = 1000
 
 [identity]
-agree = { first_name = "initial", dob = "close", email = "exact", phone = "exact" }
+agree = { first_name = "initial", dob = "close", email = "exact", phone = "close" }
 conflict = { first_name = "initial", dob = "close" }
 distinct = [
     { first_name = ["different"], dob = ["exact"] },
