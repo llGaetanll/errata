@@ -991,3 +991,23 @@ current records (real is 2016-heavy), so a 2016-only trait barely reaches
 the record statistics. This needs the snapshot mix fixed first. Next
 candidates: snapshot presence (2016-only vs current-only voters), surname
 spelling corrections between snapshots, sex ratio.
+
+## 2026-12-01: unpartnered heads are mostly women
+
+Real dev voters are 50.8% F, 44.8% M (53% female among known sex);
+generated 47.5% F, 48.0% M, so sex was 0.032. Every head was either sex
+at even odds, but ACS householders with no spouse or partner are about
+60% women: single parents are mostly mothers and the old who live alone
+are mostly widows. This keeps every person, unlike dropping men (men
+register less, discarded), so household sizes are untouched. New shared
+`single_head_female_rate` for heads of households without a partner. Dev
+realism seeds 7/8/9: baseline 0.9822/0.9816/0.9819 (mean 0.9819); 0.6
+0.9821/0.9822/0.9829; 0.65 0.9827/0.9822/0.9824 (0.9824); 0.7
+0.9833/0.9826/0.9826. Seeds 10/11/12 baseline 0.9825/0.9818/0.9820, 0.65
+0.9831/0.9830/0.9822, 0.7 0.9834/0.9829/0.9828. Kept 0.65: 0.7 scores
+higher but is beyond the Census share, and the rest of the gap is
+registration, not households. On seed 7 sex 0.032 -> 0.010 (49.7% F,
+45.8% M), birth_decade 0.059 -> 0.065. Next candidates: surname spelling
+corrections between snapshots (real close 0.25% of pairs vs 0.02%),
+birth_decade (1990s 15% vs 11.5% real), residents_per_address 5+ (3.4% vs
+1.7% real).

@@ -107,12 +107,19 @@ impl Generator {
         let population = self.config.population;
         let end = self.config.end_year;
         let surname = self.names.last(&mut self.rng);
-        let head_sex = self.sex();
+        let partnered = self.rng.random_bool(population.partner_rate);
+        let head_sex = if partnered {
+            self.sex()
+        } else if self.rng.random_bool(population.single_head_female_rate) {
+            Sex::Female
+        } else {
+            Sex::Male
+        };
         let head_year = self.rng.random_range(end - MAX_AGE..=end - 22);
         let mut head = self.person(head_sex, head_year, surname);
 
         let mut members = Vec::new();
-        if self.rng.random_bool(population.partner_rate) {
+        if partnered {
             let sex = if self.rng.random_bool(0.9) {
                 head_sex.opposite()
             } else {

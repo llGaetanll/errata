@@ -86,6 +86,11 @@ keep a removed registration in the last one, as the rolls mark dead voters
 removed rather than delete them. The registry uses 0.5, which with the
 age-blind `removed` rate gives removals their real rise with age.
 
+A household without a partner has a female head 65% of the time
+(`single_head_female_rate`), since single parents are mostly mothers and
+people living alone in old age are mostly widows. Partnered heads are
+either sex at even odds.
+
 A household without a partner has an unrelated housemate 40% of the time
 (`roommate_rate`): an adult of either sex within eight years of the head's
 age, with their own surname, who moves with the household. These stand for
