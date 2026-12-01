@@ -443,3 +443,24 @@ seed 7, seeds 8 and 9 flat: unrelated housemates share a common surname
 by chance more often. Next candidates: surnames at shared address,
 registration propensity by age (1990s 15.8% vs 11.5% real), agreement/zip
 one missing (7.4% vs 10.3%).
+
+## 2026-12-01: children of another parent
+
+Real dev shared addresses have mixed surnames 13.5% of the time vs 10.1%
+generated, and all different 33.4% vs 28.5%. Sampled real mixed
+addresses are mostly blended families: a couple with a child or
+grandchild of another surname (HOWELL grandparents with AIDAN HOLDER), a
+single mother with children of two surnames, a wife who kept her name
+with children taking the father's. Generated children always took the
+head's surname. Added a population `other_parent_rate`: each non-junior
+child takes, with that rate, one per-household surname of another
+parent. Dev realism seed 7/8/9: baseline 0.9752/0.9751/0.9753 (mean
+0.9752); 0.05 0.9759/0.9757/0.9759 (0.9758); 0.1 0.9769/0.9761/0.9768
+(0.9766); 0.15 0.9770/0.9761/0.9766 (0.9766); 0.2 0.9765/0.9758/0.9768;
+0.3 0.9744/0.9743/0.9752. Kept 0.1 (mixed 14.1% vs 13.5% real, 0.15
+overshoots). surnames_at_shared_address 0.083 -> 0.022 on seed 7;
+concentration/last_name 0.055 -> 0.064. residents_per_address still has
+too few 3-resident addresses (9.3% vs 11.8%) and too many 5+ (2.9% vs
+1.7%). Next candidates: household size (fewer large families, more
+three-person ones), registration propensity by age, agreement/zip one
+missing (7.4% vs 10.3%).

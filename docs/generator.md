@@ -60,6 +60,12 @@ age, with their own surname, who moves with the household. These stand for
 roommates and unmarried couples, who make a third of real shared addresses
 carry all different surnames.
 
+Each child carries the surname of another parent 10% of the time
+(`other_parent_rate`): stepchildren, children of a single parent who
+carry the absent parent's name, and grandchildren. Such children in one
+household share that one surname, so real families of three or more
+with mixed surnames appear.
+
 Any man carries a generational suffix 12% of the time (`suffix_rate`),
 drawn as Jr 64%, III 14%, Sr 12%, II 8%, IV 2%, the shares in NC voter
 files, whether or not his father is in the data. A junior child in the

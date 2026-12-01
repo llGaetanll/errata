@@ -9,6 +9,7 @@ pub struct PopulationConfig {
     pub shared_surname_rate: f64,
     pub roommate_rate: f64,
     pub children_mean: f64,
+    pub other_parent_rate: f64,
     pub twin_rate: f64,
     pub junior_rate: f64,
     pub suffix_rate: f64,
@@ -18,13 +19,14 @@ pub struct PopulationConfig {
 }
 
 impl PopulationConfig {
-    pub(crate) fn rates(&self) -> [(&'static str, f64); 11] {
+    pub(crate) fn rates(&self) -> [(&'static str, f64); 12] {
         [
             ("middle_name_rate", self.middle_name_rate),
             ("filler_middle_rate", self.filler_middle_rate),
             ("partner_rate", self.partner_rate),
             ("shared_surname_rate", self.shared_surname_rate),
             ("roommate_rate", self.roommate_rate),
+            ("other_parent_rate", self.other_parent_rate),
             ("twin_rate", self.twin_rate),
             ("junior_rate", self.junior_rate),
             ("suffix_rate", self.suffix_rate),

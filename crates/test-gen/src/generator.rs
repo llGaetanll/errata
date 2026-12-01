@@ -140,6 +140,7 @@ impl Generator {
         let children = self.geometric(population.children_mean);
         let earliest = head_year + 20;
         let latest = (head_year + 45).min(end);
+        let other_parent = self.names.last(&mut self.rng);
         for index in 0..children {
             if earliest > latest {
                 break;
@@ -148,6 +149,11 @@ impl Generator {
                 index == 0 && head_sex == Sex::Male && self.rng.random_bool(population.junior_rate);
             let sex = if junior { Sex::Male } else { self.sex() };
             let year = self.rng.random_range(earliest..=latest);
+            let surname = if !junior && self.rng.random_bool(population.other_parent_rate) {
+                other_parent
+            } else {
+                surname
+            };
             let mut child = self.person(sex, year, surname);
             if junior {
                 child.first_name = head.first_name;
