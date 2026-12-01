@@ -1798,3 +1798,25 @@ noise. Any-age housemates also die off before the snapshots and thin out
 shared addresses. Next candidates: surname concentration (NC regional
 names: LOCKLEAR, STRICKLAND, ALSTON short; SCHMIDT, HANSEN, OLSON long),
 longer male middles.
+
+## 2026-12-01: filler middle names follow birth-era fashion (discarded)
+
+Real dev women's filler middles move with birth decade: MAE 15 per 1000
+women born in the 1930s and none in the top ten after the 1950s, JEAN, SUE,
+KAY, LOUISE fading after the 1960s, NICOLE 0 -> 39-44 per 1000 in the
+1980s-1990s, MICHELLE and DAWN from the 1960s, GRACE and FAITH in the
+2000s. Men: EUGENE, EARL, RAY, WAYNE older, ALEXANDER only from the 1980s.
+Generated fillers are flat across eras (NICOLE 9 per 1000 for 1930s women).
+Tried an optional birth-year window per `middle_names.txt` row (`1950-`,
+`-1969`, `1930-1969`) for 23 women's and 12 men's fillers, plus FAITH from
+1990, with names drawn from the table for the birth decade. Dev realism
+seeds 7-12 baseline 0.98819/0.98822/0.98791/0.98816/0.98865/0.98844 (mean
+0.98826); windowed 0.98793/0.98818/0.98807/0.98860/0.98822/0.98786
+(0.98814). Six-seed means: length/middle_name 0.0254 -> 0.0233,
+agreement/middle_name 0.0113 -> 0.0109, missing/middle_name 0.0072 ->
+0.0063, but birth_decade 0.0640 -> 0.0658 from the shifted rng stream:
+the middle statistics are not era-split, so era shifts in a 30% filler
+share barely move them. Also found no source for regional surnames
+(SSA state first-name files are blocked by ssa.gov from here). Next
+candidates: surname concentration with an offline regional source, one-
+letter middles (6159 vs 5370 real).
