@@ -1,4 +1,4 @@
-generator = "gen-v18"
+generator = "gen-v19"
 budget_secs = 60
 seed = 42
 sizes = [1000, 10000, 100000, 1000000]
