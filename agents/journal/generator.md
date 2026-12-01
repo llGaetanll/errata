@@ -1386,3 +1386,31 @@ flips are husbands who took the wife's surname, the known sex problem.
 Next candidates: the registry dropping one part of a compound surname;
 divorce with reversion to the maiden name; birth_decade 1990s; long
 first names (10+ letters 594 vs 746 real).
+
+## 2026-12-01: double first names (discarded)
+
+Real dev records carry a two-word first name 0.38% of the time (women
+0.49%, men 0.21%, flat by birth decade near 0.36% and 0.5% to 0.6% from
+the 1990s): MARY ANN, JO ANN, ANN MARIE, MARY BETH. A third of them have
+no middle name (8% overall), so the second word is often the given middle.
+Of real pairs with a two-word first name, 49% agree, 10% differ only in
+the separator, and 41% differ (VICKI ANN/ANN vs VICKI/ANN, MARY ELIZABETH/
+STEWART vs MARY/ELIZABETH). Generated never. Tried first a registry
+`middle_in_first` rate drawn per person and registration, which writes
+the middle into the first name field: seeds 7-12 baseline mean 0.98541;
+0.003 mean 0.98532, 0.005 0.98526, 0.008 0.98507. At 0.008 on seed 7
+agreement/first_name different went 119 -> 358 (real 132): registration
+changes between snapshots flip it far more often than real. Then a
+population `double_first_rate` (men at 0.4 times), drawn per person: 35%
+of them move a one-word middle into the first name, the rest add a filler
+middle name. 0.005 0.98510/0.98559/0.98497/0.98573/0.98507/0.98531 (mean
+0.98530, two-word first names 0.36% of records, the real share); 0.0075
+0.98522; 0.01 0.98565; 0.015 0.98550; 0.02 0.98567. Not monotone, and
+only rates at twice the real share score above baseline. At 0.005 on seed
+7 length/first_name 10+ 541 -> 622 (real 746) but the rare-name bucket
+stayed at 8854 vs 9936 real: joined names like LISA MARIE canonicalize to
+new rare strings, yet the gap is mostly inventive single-word spellings.
+Next candidates: rare first names drawn by length or spelling variants of
+common names; the registry dropping one part of a compound surname (real
+women 220 compound -> part vs 653 part -> compound between snapshots,
+generated never); divorce with reversion to the maiden name.
