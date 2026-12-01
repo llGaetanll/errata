@@ -1986,3 +1986,28 @@ keep their normalized street 11% (1920s), 35% (1930s), 54% (1940s), 58%
 is flat at 28-34%, as households move at move_rate 0.1 whatever their
 age. Next candidates: age-dependent household move rate (shared code),
 then retry this keyed on moves.
+
+## 2026-12-01: household moves fall with the head's age (discarded)
+
+Real dev pairs keep their street, city, and zip far more often when old:
+street/city/zip kept 0.63/0.77/0.73 (1930s), 0.64/0.78/0.74 (1940s),
+0.59/0.74/0.70 (1950s), 0.50/0.68/0.62 (1960s), 0.35/0.57/0.50 (1970s),
+0.19/0.43/0.34 (1980s), 0.21/0.45/0.36 (1990s); overall 0.418/0.613/
+0.548. Generated seed 7 is flat at 0.35/0.57/0.48 from the 1930s to the
+1990s (overall 0.376/0.589/0.504), as households move at move_rate 0.1
+whatever the head's age. Tried a household rate decaying with head age
+(shared code): settled + (young - settled) * exp(-(age - 20) / decay),
+with units adding 0.1. Dev realism seeds 7-9 baseline 0.98829/0.98845/
+0.98805 (mean 0.98826). young/settled/decay 0.3/0.045/14 0.9825 (seed
+7, too few moves); 0.45/0.05/18 0.9853 (gradient close, overall street
+0.345, too many moves); 0.35/0.04/18 0.9863/0.9869/0.9868; 0.3/0.04/22
+0.9876/0.9885/0.9881 (0.98807); 0.25/0.045/25 0.9876/0.9881/0.9884
+(0.98803); 0.3/0.05/18 0.9868/0.9882/0.9870; 0.28/0.035/30 0.9865/
+0.9871/0.9870; 0.35/0.045/15 0.9847/0.9847/0.9851 (best match by
+decade: 1940s 0.60, 1980s 0.32, 1990s 0.21). The by-decade gradient
+can be matched, but agreement/street, city, and zip are scored over all
+pairs. Generated pairs are too young (the 1990s excess), and young adults
+are children who move with their parents' household, so any steep curve
+gets the overall move share wrong. Only mild curves stay at baseline.
+Next candidates: grown children leave to form their own households
+(fixes the 1990s excess and their mobility), then retry this.
