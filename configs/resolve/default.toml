@@ -1,4 +1,4 @@
-threshold = 0.6
+threshold = 0.8
 matches_per_record = 1.0
 max_block_size = 100
 swaps = [["first_name", "last_name"]]

@@ -145,3 +145,7 @@ precision falls about 0.001; mean 0.9630 to 0.9645 (0.7 gave 0.9640). At
 lookalike 0.959 unchanged. Worst 1M time unchanged (about 1915ms). Landed.
 Untried next: the underconfidence points at m/u for name-only pairs;
 transposed three-letter given names.
+
+## Threshold 0.6 reverted to 0.8 (by the user's controller, not a resolver turn)
+
+443edcc lowered the match threshold to 0.6 because synthetic pairs scored 0.6-0.8 were mostly true. On real labeled data the same change cut precision sharply and lowered F1 well beyond noise, so it was reverted when the held-out real-data gate was added. Calibration found on synthetic data does not carry over; the synthetic data has far fewer look-alike people (same first name, birth year and sex, different person) than real data.
