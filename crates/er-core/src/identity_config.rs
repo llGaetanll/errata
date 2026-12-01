@@ -9,4 +9,6 @@ use crate::Field;
 pub struct IdentityConfig {
     pub agree: BTreeMap<Field, String>,
     pub conflict: BTreeMap<Field, String>,
+    #[serde(default)]
+    pub distinct: Vec<BTreeMap<Field, Vec<String>>>,
 }
