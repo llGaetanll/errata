@@ -544,3 +544,28 @@ the same middle 57% of the time vs 17% generated, so `maiden_middle` per
 record may be too high for recent marriages. Next candidates: marriage
 for more women (female heads and daughters), registry nicknames and
 middle-name-as-first, birth_decade (0.060).
+
+## 2026-12-01: registrants depart before the last snapshot (discarded)
+
+Real dev entities are 41.1% snapshot-only, 33.2% in both, 25.7%
+current-only; generated 9.8%, 40.6%, 49.6%, because a one-record person
+always lands in the current snapshot. So real records are 58% 2016, 42%
+current, generated 41% and 59%, which feeds birth_decade (1990s 7957 vs
+5727 real per 50000). Tried a snapshot source `departed` rate, drawn once
+per person adult at the first snapshot: their record is in the first
+snapshot only (moved out of state, purged), extra records only as 2016
+duplicates. Dev realism seed 7/8/9: baseline 0.9787/0.9776/0.9775 (mean
+0.9779); 0.3 0.9742/0.9742/0.9743; 0.1 0.9763/0.9766/0.9770. At 0.3
+birth_decade did not improve (0.060 -> 0.063, 1990s 7693): young
+departed people still show in 2016. agreement/street 0.046 -> 0.101
+(exact 9569 vs 7556 real) and city/zip worsened, since departed pairs are
+same-snapshot duplicates; residents_per_address 0.027 -> 0.047. Also
+found: heads are born at most end - 22, so 2004-2008 cohorts are half
+size in the current snapshot (about 450 a year vs 950); heads from 18
+gave 0.9770/0.9782/0.9776, birth_decade 0.060 -> 0.077, as total 2000s
+already match only because current records are overrepresented. Real
+2016 records fall from 4400 a year (1985-1990) to 3300 (1991-1994), 2089
+(1996), 1079 (1997), none after; generated are flat through 1999. Next
+candidates: registration lag for young adults in the first snapshot with
+the 2016 age cutoff, then retry departures without duplicates and the
+head age, registry nicknames and middle-name-as-first.
