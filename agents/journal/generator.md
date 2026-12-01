@@ -162,3 +162,20 @@ off it, agreement/city 0.207 -> 0.125 (different 26% vs 34% real). Staying
 in the city 30%: 0.9440/0.9449/0.9450, mixed, kept 0.4. Interstate moves
 are now 6% of moves and give 3.4% "close" state pairs; retry removing
 out-of-state movers from the registry next.
+
+## 2026-12-01: out-of-state movers removed, over the richer gazetteer (discarded)
+
+Retried after the gazetteer change: a source `single_state` flag marks a
+registry voter removed in the last snapshot when their state differs from
+the first snapshot. agreement/state close 688 -> 0, but city "different"
+fell 5270 -> 4846 (real 6815) since interstate moves are city changes, and
+agreement/city went 0.125 -> 0.138. Dev realism by residual `removed` rate,
+seeds 7/8 (baseline 0.9446/0.9441): 0.08 0.9416/0.9425, 0.06 0.9426/0.9429,
+0.04 0.9437/0.9445 (seed 9 0.9434 vs 0.9444), 0.03 0.9436/0.9445, 0.02
+0.9439/0.9442. Neutral at best. City change remains too rare, so state
+agreement is not worth city realism until in-state moves change city more.
+Pairs where both records fall in 2025 give "both missing" 2% (real 0):
+real pairs are exactly one 2016 and one 2025 record. Next candidates:
+unrelated co-residents (surnames_at_shared_address 0.187, then retry
+mortality), first name concentration (0.110), each person's records
+spanning both snapshots.
