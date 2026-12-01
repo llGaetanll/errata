@@ -50,3 +50,16 @@ inspect: failing identity 2867 to 2014, false matches 1240 to 1302. F1 at
 0.964 to 0.965, lookalike 0.957 unchanged (recall 0.935 to 0.936), clean
 0.996 unchanged; mean about 0.9553 to 0.9558. Worst 1M time about 3317ms,
 unchanged. Landed.
+
+## 2026-12-01: "rn" in a given name may be an OCR "m"
+
+Hypothesis: scanned names turn "m" into "rn" ("jarnes", "thornas",
+"kirnberly"), which no edit-distance or Jaro-Winkler rule calls close, so a
+given name containing "rn" also gets the forms of its "m" reading. Among
+noisy candidate pairs with different first names, the rewrite equalizes 211
+true pairs and no false ones. Noisy inspect: failing identity 2014 to 1821,
+never compared 22213 to 22043, false matches 1302 to 1339. F1 at 100000
+(gen-v103): noisy 0.905 to 0.907, mixed 0.965 unchanged (recall 0.935 to
+0.936), lookalike 0.957 to 0.958, clean 0.996 unchanged; mean about 0.9558
+to 0.9566. Worst 1M time 3305ms to 3353ms. Landed. Untried next: "ie"/"y"
+spelling variants (692 true, 180 false, 104 of them marie/mary).

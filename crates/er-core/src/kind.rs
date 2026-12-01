@@ -45,10 +45,12 @@ impl Kind {
         match self {
             Self::GivenName => {
                 let name = name(raw)?;
-                Some(Value::Name {
-                    forms: nicknames.forms(&name),
-                    name,
-                })
+                let mut forms = nicknames.forms(&name);
+                let read = name.replace("rn", "m");
+                if read != name {
+                    forms.extend(nicknames.forms(&read));
+                }
+                Some(Value::Name { forms, name })
             }
             Self::FamilyName | Self::MiddleName => name(raw).map(Value::Text),
             Self::Date => {
