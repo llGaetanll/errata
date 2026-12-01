@@ -484,10 +484,14 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "api-common",
+ "clap",
  "rand",
  "rand_chacha",
  "serde",
  "toml",
+ "tracing",
+ "tracing-subscriber",
+ "util-csv",
 ]
 
 [[package]]
