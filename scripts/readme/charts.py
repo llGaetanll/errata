@@ -14,7 +14,7 @@ HISTORY_SIZE = 100000
 MAX_COMMITS = 50
 
 LIGHT = {"ink": "#0b0b0b", "ink-2": "#52514e", "grid": "#e4e3df", "axis": "#b9b8b2",
-         "s1": "#2a78d6", "s2": "#eb6834", "s3": "#1baf7a", "s4": "#eda100", "base": "#a5a49e"}
+         "s1": "#2a78d6", "s2": "#eb6834", "s3": "#1baf7a", "s4": "#eda100", "base": "#a5a49e", "rust": "#dea584"}
 
 
 def rules(c):
@@ -25,7 +25,7 @@ def rules(c):
         f".grid {{ stroke: {c['grid']}; }}",
         f".axis {{ stroke: {c['axis']}; }}",
     ]
-    for k in ("s1", "s2", "s3", "s4", "base"):
+    for k in ("s1", "s2", "s3", "s4", "base", "rust"):
         out.append(f".f-{k} {{ fill: {c[k]}; }} .l-{k} {{ stroke: {c[k]}; }}")
     return "\n".join(out)
 
@@ -108,7 +108,7 @@ def quality_chart(data):
     bar = 28
     for i, profile in enumerate(PROFILES):
         cx = LEFT + group * (i + 0.5)
-        for j, (resolver, color) in enumerate([("errata", "s1"), ("exact-name-dob", "base")]):
+        for j, (resolver, color) in enumerate([("errata", "rust"), ("exact-name-dob", "base")]):
             f1 = run(data, resolver, profile, size)["quality"]["f1"]
             h = plot_h * f1
             x = cx - bar - 1 + j * (bar + 2)
@@ -124,7 +124,7 @@ def quality_chart(data):
         "Match quality by dataset profile",
         f"Pairwise F1 on {size:,} synthetic records, commit {data['sha'][:7]}",
         body,
-        [("errata", "s1"), ("exact name + DOB", "base")],
+        [("errata", "rust"), ("exact name + DOB", "base")],
     )
 
 

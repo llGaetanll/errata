@@ -16,13 +16,14 @@ svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ari
 .f-s3 { fill: #1baf7a; } .l-s3 { stroke: #1baf7a; }
 .f-s4 { fill: #eda100; } .l-s4 { stroke: #eda100; }
 .f-base { fill: #a5a49e; } .l-base { stroke: #a5a49e; }
+.f-rust { fill: #dea584; } .l-rust { stroke: #dea584; }
 </style>
 <rect width="960" height="420" fill="#ffffff"/>
 <text class="title" x="56" y="24">Match quality by dataset profile</text>
-<text class="sub" x="56" y="42">Pairwise F1 on 1,000,000 synthetic records, commit 397d40d</text>
+<text class="sub" x="56" y="42">Pairwise F1 on 1,000,000 synthetic records, commit 80f8f69</text>
 <rect class="f-base" x="805" y="15" width="10" height="10" rx="2"/>
 <text class="tick" x="819" y="24">exact name + DOB</text>
-<rect class="f-s1" x="736" y="15" width="10" height="10" rx="2"/>
+<rect class="f-rust" x="736" y="15" width="10" height="10" rx="2"/>
 <text class="tick" x="750" y="24">errata</text>
 <line class="grid" x1="56" x2="936" y1="376.0" y2="376.0"/>
 <text class="tick" x="48" y="380.0" text-anchor="end">0.00</text>
@@ -35,19 +36,19 @@ svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ari
 <line class="grid" x1="56" x2="936" y1="64.0" y2="64.0"/>
 <text class="tick" x="48" y="68.0" text-anchor="end">1.00</text>
 <line class="axis" x1="56" x2="936" y1="376" y2="376"/>
-<path d="M137.0,376 V70.64184017765041 Q137.0,66.64184017765041 141.0,66.64184017765041 H161.0 Q165.0,66.64184017765041 165.0,70.64184017765041 V376 Z" class="f-s1"><title>errata, clean: F1 0.9915</title></path>
+<path d="M137.0,376 V70.64184017765041 Q137.0,66.64184017765041 141.0,66.64184017765041 H161.0 Q165.0,66.64184017765041 165.0,70.64184017765041 V376 Z" class="f-rust"><title>errata, clean: F1 0.9915</title></path>
 <text class="label" x="151.0" y="60.64184017765041" text-anchor="middle">0.992</text>
 <path d="M167.0,376 V271.4435235644006 Q167.0,267.4435235644006 171.0,267.4435235644006 H191.0 Q195.0,267.4435235644006 195.0,271.4435235644006 V376 Z" class="f-base"><title>exact-name-dob, clean: F1 0.3479</title></path>
 <text class="tick" x="166.0" y="394" text-anchor="middle">clean</text>
-<path d="M357.0,376 V78.86688926054194 Q357.0,74.86688926054194 361.0,74.86688926054194 H381.0 Q385.0,74.86688926054194 385.0,78.86688926054194 V376 Z" class="f-s1"><title>errata, mixed: F1 0.9652</title></path>
+<path d="M357.0,376 V78.86688926054194 Q357.0,74.86688926054194 361.0,74.86688926054194 H381.0 Q385.0,74.86688926054194 385.0,78.86688926054194 V376 Z" class="f-rust"><title>errata, mixed: F1 0.9652</title></path>
 <text class="label" x="371.0" y="68.86688926054194" text-anchor="middle">0.965</text>
 <path d="M387.0,376 V318.00059871701734 Q387.0,314.00059871701734 391.0,314.00059871701734 H411.0 Q415.0,314.00059871701734 415.0,318.00059871701734 V376 Z" class="f-base"><title>exact-name-dob, mixed: F1 0.1987</title></path>
 <text class="tick" x="386.0" y="394" text-anchor="middle">mixed</text>
-<path d="M577.0,376 V80.80633152926094 Q577.0,76.80633152926094 581.0,76.80633152926094 H601.0 Q605.0,76.80633152926094 605.0,80.80633152926094 V376 Z" class="f-s1"><title>errata, lookalike: F1 0.9590</title></path>
+<path d="M577.0,376 V80.80633152926094 Q577.0,76.80633152926094 581.0,76.80633152926094 H601.0 Q605.0,76.80633152926094 605.0,80.80633152926094 V376 Z" class="f-rust"><title>errata, lookalike: F1 0.9590</title></path>
 <text class="label" x="591.0" y="70.80633152926094" text-anchor="middle">0.959</text>
 <path d="M607.0,376 V318.52478106370285 Q607.0,314.52478106370285 611.0,314.52478106370285 H631.0 Q635.0,314.52478106370285 635.0,318.52478106370285 V376 Z" class="f-base"><title>exact-name-dob, lookalike: F1 0.1970</title></path>
 <text class="tick" x="606.0" y="394" text-anchor="middle">lookalike</text>
-<path d="M797.0,376 V95.44467121134062 Q797.0,91.44467121134062 801.0,91.44467121134062 H821.0 Q825.0,91.44467121134062 825.0,95.44467121134062 V376 Z" class="f-s1"><title>errata, noisy: F1 0.9120</title></path>
+<path d="M797.0,376 V95.44467121134062 Q797.0,91.44467121134062 801.0,91.44467121134062 H821.0 Q825.0,91.44467121134062 825.0,95.44467121134062 V376 Z" class="f-rust"><title>errata, noisy: F1 0.9120</title></path>
 <text class="label" x="811.0" y="85.44467121134062" text-anchor="middle">0.912</text>
 <path d="M827.0,376 V352.70112843233136 Q827.0,348.70112843233136 831.0,348.70112843233136 H851.0 Q855.0,348.70112843233136 855.0,352.70112843233136 V376 Z" class="f-base"><title>exact-name-dob, noisy: F1 0.0875</title></path>
 <text class="tick" x="826.0" y="394" text-anchor="middle">noisy</text>
