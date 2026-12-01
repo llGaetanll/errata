@@ -1266,3 +1266,28 @@ registry dropping one part of a compound surname (last name different
 within the state (street close 444 vs 160 real, mostly renumbering or
 nearby houses on the same road; move_rate 0.11/0.12 alone scored
 0.98341/0.98164 on seeds 7-9, city and zip exact fell too far).
+
+## 2026-12-01: a missing middle name persists in the registry
+
+Real dev pairs have a middle name in both snapshots 92.8%, in neither
+4.7%, in one only 2.5% (1.3% each way): a voter with no middle name on
+file mostly has none in either snapshot. Generated had one missing 806
+vs 573 real per 20000 pairs, as the registry dropped the middle from 2%
+of records independently. The registry's middle_name missing rate is now
+0.0125. Dev realism seeds 7-12 baseline 0.98489/0.98541/0.98500/0.98470/
+0.98495/0.98491 (mean 0.98497); 0.0125 0.98511/0.98525/0.98492/0.98550/
+0.98510/0.98522 (0.98518); 0.0075 mean 0.98488, 0.01 0.98506, 0.015
+0.98502 (the skipped noise draws reshuffle the RNG, about 0.0003 of
+noise). agreement/middle_name fell on every seed (0.0293 -> 0.0156 mean)
+while missing/middle_name rose (0.0014 -> 0.0074). Also tried persistent
+absence: middle_name_rate 0.953/0.95/0.955 with missing 0.0125/0.01/0.015
+(0.98481/0.98479/0.98475), and registry withheld middle 0.01/0.02 (0.98479/
+0.98427): both missing is already above real (1117 vs 991 on seed 7), so
+only the random part was too high. Noted while looking: generated
+snapshots split 40% 2016 / 60% current (real 58/42), and real current
+records rise toward young cohorts (1990s and 2000s above the 1960s) while
+older cohorts are 0.6 as many as in 2016. Next candidates: real women
+changing surname at divorce or remarriage (6.4% of pairs, GRAY -> RIDDLE,
+some reverting to the 2016 middle name), the registry dropping one part
+of a compound surname (193 shrank, 577 grew per 125980 pairs),
+birth_decade 1990s.

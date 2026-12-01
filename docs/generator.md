@@ -44,6 +44,8 @@ who withholds a field never has it in that source's records, on top of the
 per-record `missing` rate. The registry withholds phone for 29% of voters.
 It withholds the generational suffix for 10% of voters and drops it from
 another 10% of records, so a JR or SR mostly appears in both snapshots.
+It drops the middle name from only 1.25% of records: a voter without a
+middle name on file mostly has none in either snapshot.
 
 A snapshot source records the phone given at the voter's last
 registration update: a move, or an update without one at the source's
