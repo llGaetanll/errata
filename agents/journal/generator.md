@@ -1487,3 +1487,26 @@ sex problem first (generated men change surname 4.6% of pairs vs 0.6%
 real, with a maiden middle 374 times vs 9 real per 114000), then retry;
 compounds carried from birth; directional prefixes dropped between
 snapshots.
+
+## 2026-12-01: the wife takes the husband's surname when she heads the household (discarded)
+
+A partnered household's partner took the head's surname whatever the
+sexes, so when a woman heads an opposite-sex couple her husband changes
+his name. Generated men change surname between snapshots 4.7% of pairs,
+women 4.8% (real men 0.6%, women 13%). Tried making the woman the one who
+changes in that case: she gets a birth surname and marries into the
+household surname (compound at compound_surname_rate). On seed 7 men
+0.047 -> 0.009, women 0.048 -> 0.086. Dev realism seeds 7-12 baseline
+0.98594/0.98574/0.98525/0.98574/0.98541/0.98553 (mean 0.98560); with
+compound_surname_rate 0.12 mean 0.98494; 0.06 (the old effective compound
+count) 0.98510/0.98510/0.98534/0.98545/0.98555/0.98525 (0.98530); 0.09
+0.98532. At 0.12 surnames_at_shared_address 0.0044 -> 0.0202: female
+heads now get compounds, which split one-surname households (real
+households are 53% one surname, and generated already match). At 0.06
+the loss is mostly length/middle_name 0.0269 -> 0.0293 (maiden middles
+move from men to women, 4-6 letters 53.4% -> 54.5% vs 52.5% real) and
+concentration/last_name. The fix is right for surname change by sex but
+other stats were tuned around the old behavior. Next candidates: retry
+with a maiden middle length check (real married women's middles vs
+generated); compounds carried from birth and kept; directional prefixes
+dropped between snapshots.
