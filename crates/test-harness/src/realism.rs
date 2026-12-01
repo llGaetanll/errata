@@ -24,7 +24,7 @@ struct Score {
 
 pub fn show(revision: &str) -> Result<()> {
     let paths = Paths::discover()?;
-    let config = AgentsConfig::load(&paths.root.join("agents.toml"))?;
+    let config = AgentsConfig::at(&paths, "master")?;
     let realism = measure(&paths, &config.realism, revision)?;
 
     writeln!(io::stdout().lock(), "{realism:.4}")?;

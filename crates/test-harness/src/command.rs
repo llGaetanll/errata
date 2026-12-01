@@ -36,8 +36,11 @@ pub enum Command {
         /// Commit whose results decide
         #[arg(long, default_value = "master")]
         sha: String,
+        /// Generator turns in a row that made no progress
+        #[arg(long, default_value_t = 0)]
+        generator_stalls: u32,
     },
-    /// Print keep or revert for an agent turn that moved master from before to after
+    /// Print keep, stall or revert for an agent turn that moved master from before to after
     Judge {
         /// Master before the turn
         #[arg(long)]

@@ -11,7 +11,7 @@ use crate::scorecard::Scorecard;
 
 pub fn judge(before: &str, after: &str, role: &str) -> Result<()> {
     let paths = Paths::discover()?;
-    let config = AgentsConfig::load(&paths.root.join("agents.toml"))?;
+    let config = AgentsConfig::at(&paths, "master")?;
     let resolve = |sha: &str| git(&paths.root, ["rev-parse", &format!("{sha}^{{commit}}")]);
     if role == "generator" {
         let tolerance = config.realism.tolerance;
@@ -19,6 +19,8 @@ pub fn judge(before: &str, after: &str, role: &str) -> Result<()> {
         let new = measure(&paths, &config.realism, after)?;
         let verdict = if new < old - tolerance {
             format!("revert realism fell from {old:.4} to {new:.4}")
+        } else if new < old + config.realism.stall_gain {
+            format!("stall realism {old:.4} -> {new:.4}")
         } else {
             format!("keep realism {old:.4} -> {new:.4}")
         };
@@ -68,6 +70,10 @@ fn compare(config: &AgentsConfig, before: &Scorecard, after: &Scorecard, role: &
                 "revert worst time at {size} rose from {old_ms:.0}ms to {new_ms:.0}ms with F1 change {gained:+.4}"
             );
         }
+    }
+
+    if new_f1 < old_f1 + judge.stall_gain && role == "resolver" {
+        return format!("stall mean F1 at {size} {old_f1:.4} -> {new_f1:.4}");
     }
 
     format!("keep mean F1 at {size} {old_f1:.4} -> {new_f1:.4}")

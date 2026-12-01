@@ -8,19 +8,23 @@ use crate::git::git;
 use crate::paths::Paths;
 use crate::scorecard::Scorecard;
 
-pub fn duty(sha: &str) -> Result<()> {
+pub fn duty(sha: &str, generator_stalls: u32) -> Result<()> {
     let paths = Paths::discover()?;
-    let config = AgentsConfig::load(&paths.root.join("agents.toml"))?;
     let sha = git(&paths.root, ["rev-parse", &format!("{sha}^{{commit}}")])?;
+    let config = AgentsConfig::at(&paths, "master")?;
     let card = Scorecard::load(&paths, &sha, &config.resolver)?;
-    let (role, reason) = decide(&config, &card);
+    let (role, reason) = decide(&config, &card, generator_stalls);
 
     writeln!(io::stdout().lock(), "{role} {reason}")?;
 
     Ok(())
 }
 
-fn decide(config: &AgentsConfig, card: &Scorecard) -> (&'static str, String) {
+fn decide(
+    config: &AgentsConfig,
+    card: &Scorecard,
+    generator_stalls: u32,
+) -> (&'static str, String) {
     let duty = &config.duty;
     let reached = card.largest_size().unwrap_or(0);
     if reached < duty.speed_size {
@@ -44,6 +48,15 @@ fn decide(config: &AgentsConfig, card: &Scorecard) -> (&'static str, String) {
             format!(
                 "mean F1 {f1:.4} at {} is below {}",
                 duty.quality_size, duty.quality_target
+            ),
+        );
+    }
+    if config.generator_enabled && generator_stalls >= duty.stall_turns {
+        return (
+            "resolver",
+            format!(
+                "the generator made no progress in {generator_stalls} turns and mean F1 at {} is {f1:.4}",
+                duty.quality_size
             ),
         );
     }

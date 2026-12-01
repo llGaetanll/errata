@@ -39,7 +39,10 @@ fn main() -> Result<()> {
         Command::Run { sha } => run::run(sha.as_deref()),
         Command::Suite { sha, out } => suite::run_suite(&sha, out.as_deref()),
         Command::Log { n, resolver, size } => history::show(n, &resolver, size),
-        Command::Duty { sha } => duty::duty(&sha),
+        Command::Duty {
+            sha,
+            generator_stalls,
+        } => duty::duty(&sha, generator_stalls),
         Command::Realism { sha } => realism::show(&sha),
         Command::Pin { sha } => pin::pin(&sha),
         Command::Judge {

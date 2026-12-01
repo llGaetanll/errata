@@ -6,11 +6,13 @@ quality_size = 100000
 quality_target = 0.95
 speed_size = 1000000
 max_ms = 5000.0
+stall_turns = 3
 
 [judge]
 f1_tolerance = 0.002
 slowdown_tolerance = 0.15
 f1_gain_for_slowdown = 0.003
+stall_gain = 0.001
 
 [realism]
 profile = "registry"
@@ -19,3 +21,4 @@ seed = 7
 reference = ".harness/realism/test.json"
 tolerance = 0.002
 pin_margin = 0.005
+stall_gain = 0.0003

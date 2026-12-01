@@ -11,8 +11,8 @@ use crate::suite_config::SuiteConfig;
 
 pub fn pin(revision: &str) -> Result<()> {
     let paths = Paths::discover()?;
-    let config = AgentsConfig::load(&paths.root.join("agents.toml"))?;
-    let suite = SuiteConfig::load(&paths.root.join("suite.toml"))?;
+    let config = AgentsConfig::at(&paths, "master")?;
+    let suite = SuiteConfig::at(&paths, revision)?;
     let pinned = measure(&paths, &config.realism, &suite.generator)?;
     let candidate = measure(&paths, &config.realism, revision)?;
 

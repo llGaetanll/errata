@@ -73,6 +73,8 @@ The controller judged: $decision
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
     git -C "$root" update-ref refs/heads/master "$(git -C "$controller" rev-parse HEAD)" "$1"
     say "pinned $tag at $(git -C "$root" rev-parse --short master)"
+    old=$(git -C "$root" show "$1:suite.toml" | sed -n 's/^generator = "\(.*\)"/\1/p')
+    [ -n "$old" ] && [ "$old" != "$tag" ] && rm -rf "$root/.harness/datasets/$old"
     measure "$(git -C "$root" rev-parse master)"
 }
 
@@ -91,6 +93,7 @@ fi
 trap finish EXIT
 trap 'exit 130' INT TERM
 
+stalls=0
 failures=0
 while [ ! -e "$stop" ]; do
     before=$(git -C "$root" rev-parse master)
@@ -98,7 +101,7 @@ while [ ! -e "$stop" ]; do
         say "measuring $before failed, stopping"
         break
     fi
-    duty=$("$harness" duty --sha "$before")
+    duty=$("$harness" duty --sha "$before" --generator-stalls "$stalls")
     role=${duty%% *}
     reason=${duty#* }
     say "turn: $role on duty because $reason"
@@ -120,15 +123,22 @@ while [ ! -e "$stop" ]; do
     after=$(git -C "$root" rev-parse master)
     if [ "$after" = "$before" ]; then
         say "nothing landed"
-        continue
+        verdict=none
+    else
+        if ! measure "$after"; then
+            say "measuring $after failed"
+        fi
+        verdict=$("$harness" judge --before "$before" --after "$after" --role "$role")
+        say "verdict: $verdict"
+        case $verdict in
+        revert*) revert "$before" "$after" "$role" "${verdict#revert }" ;;
+        keep*) if [ "$role" = generator ]; then pin "$after"; fi ;;
+        esac
     fi
-    if ! measure "$after"; then
-        say "measuring $after failed"
-    fi
-    verdict=$("$harness" judge --before "$before" --after "$after" --role "$role")
-    say "verdict: $verdict"
-    case $verdict in
-    revert*) revert "$before" "$after" "$role" "${verdict#revert }" ;;
-    keep*) if [ "$role" = generator ]; then pin "$after"; fi ;;
+    case $role:$verdict in
+    generator:keep*) stalls=0 ;;
+    generator:*) stalls=$((stalls + 1)) ;;
+    resolver:keep*) ;;
+    resolver:*) stalls=0 ;;
     esac
 done
