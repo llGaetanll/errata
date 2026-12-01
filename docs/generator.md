@@ -32,6 +32,12 @@ A source with `aged_snapshots` publishes age as of the next New Year in
 every snapshot but the last, and the birth year is read back from it, so
 a voter born on January 1 appears a year older. The registry sets it: NC's
 2016 extract carries age, not birth date.
+A source's `undated` rate, drawn once per person and source, records a
+birth date of January 1, 1900 in the earlier snapshots of a voter who is
+gone from the last one, the placeholder for a legacy registration with no
+birth date. The registry uses 0.1: 1.8% of real NC voters seen only in
+2016 are aged 116 (birth year 1899), against 0.06% of those still
+registered.
 
 A source's `withheld` rates are drawn once per person and source: a person
 who withholds a field never has it in that source's records, on top of the

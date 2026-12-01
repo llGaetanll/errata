@@ -1126,3 +1126,23 @@ Draws no randomness, so the gain is not noise. On seed 7 birth year close
 older registrants, the registry dropping one part of a compound surname
 (last name different 876 vs 1511 real), birth_decade (1990s 7606 vs 5727
 real), residents_per_address 5+ (1382 vs 668 real).
+
+## 2026-12-01: purged legacy registrations carry a placeholder birth date
+
+Real dev records have birth year 1899 2833 times (0.53%, 260 vs 0 in the
+birth_decade sample), all in the 2016 snapshot: 2765 of 149897 voters seen
+only in 2016 (1.8%), against 61 of 109432 still registered today (0.06%).
+That is age 116, the 2016 age read back from a 1900-01-01 placeholder for
+registrations without a birth date; 97% of them also lack a phone, and the
+linked ones were born 1900-1950. New source rate `undated`: per person,
+a voter absent from the last snapshot (dead, not kept as removed) gets
+1900-01-01 in earlier snapshots. Dev realism seeds 7-12: baseline
+0.9843/0.9844/0.9839/0.9848/0.9840/0.9840 (mean 0.98423); 0.02 no
+change; 0.08 and 0.11 0.9844/0.9845/0.9840 on 7-9; 0.1
+0.9844/0.9845/0.9840/0.9849/0.9841/0.9841 (mean 0.98433). On seed 7
+1890s 0 -> about 270 (260 real). Generated snapshot-only voters are only
+the dead, so the rate is higher than real's 1.8%. Next candidates: very
+old deadwood lingering (1900s 48 vs 141 real), the registry dropping one
+part of a compound surname (last name different 876 vs 1511 real),
+birth_decade 1990s (7606 vs 5727 real), residents_per_address 5+ (1382 vs
+668 real).

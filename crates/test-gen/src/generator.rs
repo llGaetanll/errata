@@ -488,6 +488,15 @@ impl Generator {
                     } else {
                         person.dob
                     };
+                    let dob = if year < to
+                        && alive_until < to
+                        && !deceased
+                        && persists(person, source_index, UNDATED, source.undated)
+                    {
+                        UNDATED_DOB
+                    } else {
+                        dob
+                    };
                     let dob = if source.aged_snapshots && year < to {
                         dob.aged(year + 1)
                     } else {
@@ -579,6 +588,12 @@ const REREGISTER: u64 = 1 << 53;
 const REGISTERED: u64 = 1 << 54;
 const DECEASED: u64 = 1 << 55;
 const REKEYED: u64 = 1 << 56;
+const UNDATED: u64 = 1 << 57;
+const UNDATED_DOB: Date = Date {
+    year: 1900,
+    month: 1,
+    day: 1,
+};
 const REMOVED_STREET: &str = "REMOVED";
 
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {
