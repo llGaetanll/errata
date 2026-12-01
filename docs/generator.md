@@ -162,8 +162,12 @@ household still copies the head's names and takes Jr.
 First names come from the SSA top 1000 per sex and birth decade. Those
 lists miss 4% to 30% of births, the most for girls born since 1970; a `*`
 row in `first_names.txt` carries that uncovered share, and a draw that
-lands on it takes a name uniformly from every first name of that sex in
-any decade, so rare names spread thin as in real records.
+lands on it takes a name from `rare_first_names.txt`, the full SSA list's
+names of that sex and decade outside the top 1000, weighted by births.
+Names under 1000 births in the decade are thinned: each is kept with
+probability births/1000 at weight 1000, which keeps the tail's mass and
+spread at a twentieth of the size. These are the long, rare, and
+inventively spelled names (Krystin, Demetrious) real records carry.
 
 Middle names are drawn from the first name table, except that a
 `filler_middle_rate` share (30%) come from `middle_names.txt`, the short

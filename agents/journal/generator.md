@@ -1657,3 +1657,25 @@ real) while 1950s-1970s fell (6838/7197/7290 vs 7552/8510/8321 real) and
 the parental address, not when they were born, so the gap alone cannot
 fix it; this adds to the evidence that grown children need to leave
 households before age-dependent moves and registration can be retried.
+
+## 2026-12-01: rare first names come from the SSA tail
+
+A first name draw landing on a decade's `*` row (the births outside the
+SSA top 1000) took a name uniformly from every top-1000 name of that sex,
+so the rare mass went to names that are common in some decade: seed 7
+first names ranked past 1000 were 8765 vs 9936 real and 101-1000 22053 vs
+20141. Real names past rank 1000 are half outside the SSA top-1000 lists
+and longer (8+ letters 25% vs 13%). Now `rare_first_names.txt` holds the
+full SSA yearly files' names (5+ births, mirrored in wesm/pydata-book)
+outside each decade's top 1000, weighted by births, and a `*` draw
+samples the decade's table. Dev realism seeds 7-12 baseline
+0.98709/0.98758/0.98733/0.98681/0.98680/0.98648 (mean 0.98702); top 500
+per decade and sex mean 0.98730; top 1500 0.98731; the full tail (4.3 MB)
+0.98742/0.98760/0.98810/0.98809/0.98758/0.98755 (0.98772); names under
+1000 births thinned to probability births/1000 at weight 1000 (400 KB)
+0.98769/0.98784/0.98756/0.98752/0.98774/0.98786 (0.98770). Kept the
+thinned tail. On seed 7 concentration/first_name 0.038 -> 0.020 (rest
+9822 vs 9936 real) and length/first_name 0.026 -> 0.020 (10+ 455 -> 552
+vs 746). The remaining long-name gap is immigrant names (MUKESHKUMAR,
+XIAODONG) and two-word first names, which no birth list holds. Next
+candidates: surname concentration (0.038-0.047), middle name lengths.

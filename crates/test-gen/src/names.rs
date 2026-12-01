@@ -1,5 +1,4 @@
 use std::collections::BTreeMap;
-use std::collections::BTreeSet;
 use std::collections::HashMap;
 
 use rand::Rng;
@@ -14,7 +13,7 @@ type Table = (Vec<&'static str>, Vec<f64>);
 
 pub(crate) struct Names {
     first: BTreeMap<(Sex, u32), Weighted<&'static str>>,
-    rare: BTreeMap<Sex, Vec<&'static str>>,
+    rare: BTreeMap<(Sex, u32), Weighted<&'static str>>,
     last: Weighted<&'static str>,
     rare_last: Vec<&'static str>,
     middle: BTreeMap<Sex, Weighted<&'static str>>,
@@ -23,30 +22,8 @@ pub(crate) struct Names {
 
 impl Names {
     pub(crate) fn load() -> Self {
-        let mut first: BTreeMap<(Sex, u32), Table> = BTreeMap::new();
-        for line in lines(include_str!("../data/first_names.txt")) {
-            let mut parts = line.split_whitespace();
-            let (Some(decade), Some(sex), Some(name), Some(weight)) =
-                (parts.next(), parts.next(), parts.next(), parts.next())
-            else {
-                continue;
-            };
-            let (Ok(decade), Some(sex), Ok(weight)) =
-                (decade.parse(), Sex::from_code(sex), weight.parse())
-            else {
-                continue;
-            };
-            let (names, weights) = first.entry((sex, decade)).or_default();
-            names.push(name);
-            weights.push(weight);
-        }
-
-        let mut rare: BTreeMap<Sex, BTreeSet<&'static str>> = BTreeMap::new();
-        for ((sex, _), (names, _)) in &first {
-            rare.entry(*sex)
-                .or_default()
-                .extend(names.iter().filter(|name| **name != RARE));
-        }
+        let first = decade_tables(include_str!("../data/first_names.txt"));
+        let rare = decade_tables(include_str!("../data/rare_first_names.txt"));
 
         let (surnames, counts) = lines(include_str!("../data/surnames.txt"))
             .into_iter()
@@ -80,14 +57,8 @@ impl Names {
             .collect();
 
         Self {
-            first: first
-                .into_iter()
-                .map(|(key, (names, weights))| (key, Weighted::new(names, weights)))
-                .collect(),
-            rare: rare
-                .into_iter()
-                .map(|(sex, names)| (sex, names.into_iter().collect()))
-                .collect(),
+            first,
+            rare,
             last: Weighted::new(surnames, counts),
             rare_last: lines(include_str!("../data/rare_surnames.txt")),
             middle: middle
@@ -99,20 +70,8 @@ impl Names {
     }
 
     pub(crate) fn first(&self, sex: Sex, birth_year: u32, rng: &mut impl Rng) -> &'static str {
-        let decade = birth_year / 10 * 10;
-        let table = self
-            .first
-            .range((sex, 0)..=(sex, decade))
-            .next_back()
-            .or_else(|| self.first.range((sex, decade)..=(sex, u32::MAX)).next())
-            .map(|(_, table)| table)
-            .expect("first name tables cover both sexes");
-
-        match *table.sample(rng) {
-            RARE => {
-                let pool = &self.rare[&sex];
-                pool[rng.random_range(0..pool.len())]
-            }
+        match *nearest(&self.first, sex, birth_year).sample(rng) {
+            RARE => nearest(&self.rare, sex, birth_year).sample(rng),
             name => name,
         }
     }
@@ -131,4 +90,39 @@ impl Names {
     pub(crate) fn nicknames(&self, name: &str) -> &[&'static str] {
         self.nicknames.get(name).map_or(&[], Vec::as_slice)
     }
+}
+
+fn decade_tables(text: &'static str) -> BTreeMap<(Sex, u32), Weighted<&'static str>> {
+    let mut tables: BTreeMap<(Sex, u32), Table> = BTreeMap::new();
+    for line in lines(text) {
+        let mut parts = line.split_whitespace();
+        let (Some(decade), Some(sex), Some(name), Some(weight)) =
+            (parts.next(), parts.next(), parts.next(), parts.next())
+        else {
+            continue;
+        };
+        let (Ok(decade), Some(sex), Ok(weight)) =
+            (decade.parse(), Sex::from_code(sex), weight.parse())
+        else {
+            continue;
+        };
+        let (names, weights) = tables.entry((sex, decade)).or_default();
+        names.push(name);
+        weights.push(weight);
+    }
+
+    tables
+        .into_iter()
+        .map(|(key, (names, weights))| (key, Weighted::new(names, weights)))
+        .collect()
+}
+
+fn nearest<T>(tables: &BTreeMap<(Sex, u32), T>, sex: Sex, birth_year: u32) -> &T {
+    let decade = birth_year / 10 * 10;
+    tables
+        .range((sex, 0)..=(sex, decade))
+        .next_back()
+        .or_else(|| tables.range((sex, decade)..=(sex, u32::MAX)).next())
+        .map(|(_, table)| table)
+        .expect("name tables cover both sexes")
 }
