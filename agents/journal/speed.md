@@ -27,3 +27,14 @@ to `osa_distance` otherwise), is tested against it exhaustively on short
 strings, and runs before Jaro-Winkler in `similar`. Partitions identical.
 Compare stage 1.02s to 0.75s; worst 1M time 3019ms to 2773ms (lookalike).
 Memory unchanged. Landed.
+
+## 2026-12-01: clusters merge per connected component, in parallel
+
+Merges only interact inside one connected component of the match graph, so
+a plain union-find first labels the components, the matches are grouped by
+component in their original strength order, and each component runs the
+same ordered merge with conflict checks on its own thread. Roots and
+partitions are identical. Cluster stage 0.61s serial to under 0.1s; worst
+1M time 2773ms to 2234ms (lookalike), clean 2686 to 2218. Memory 1389MB to
+1355MB. Landed. Left at 1M: compare 0.74s, block 0.46s, score 0.29s, model
+0.25s, normalize 0.21s, drop 0.22s.

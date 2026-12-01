@@ -125,18 +125,13 @@ impl Resolver for Er {
             .collect();
         matches.par_sort_by(|x, y| y.0.total_cmp(&x.0).then((x.1, x.2).cmp(&(y.1, y.2))));
 
-        let mut clusters = Clusters::new(normalized.len());
-        for (_, a, b) in matches {
-            clusters.merge_unless_conflict(a, b, &normalized, &self.schema, &self.identity);
-        }
+        let roots = Clusters::new(&normalized, &self.schema, &self.identity).roots(&matches);
 
         Resolution {
             partition: records
                 .iter()
-                .enumerate()
-                .map(|(index, record)| {
-                    (record.id, EntityId(u64::from(clusters.find(index as u32))))
-                })
+                .zip(roots)
+                .map(|(record, root)| (record.id, EntityId(u64::from(root))))
                 .collect::<Partition>(),
             candidate_pairs: Some(pairs.len() as u64),
         }
