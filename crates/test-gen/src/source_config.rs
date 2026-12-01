@@ -27,6 +27,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub bare_unit: f64,
     #[serde(default)]
+    pub directional_dropped: f64,
+    #[serde(default)]
     pub missing_rate: f64,
     #[serde(default)]
     pub missing: BTreeMap<Field, f64>,

@@ -1510,3 +1510,25 @@ other stats were tuned around the old behavior. Next candidates: retry
 with a maiden middle length check (real married women's middles vs
 generated); compounds carried from birth and kept; directional prefixes
 dropped between snapshots.
+
+## 2026-12-01: streets carry directionals the registry restandardizes
+
+Real dev streets carry a directional on 10.9% of numbered addresses (6.9%
+a prefix, N MAPLE ST; 4.0% a suffix, often a quadrant, QUINN DR NW);
+generated streets had none. Among real pairs at the same number and
+street with a directional, 4.5% differ between 2016 and today (125
+dropped, 74 added, 31 changed or moved: 3205 QUINN DR NW -> 3205 QUINN
+DR), all counted as close streets. Added a population
+`directional_rate` 0.103 (prefix 63%, keyed by street, kind, and city so
+a street is consistent) in every profile, and a source rate
+`directional_dropped`, drawn per address, omitting it in snapshots before
+the last; the registry uses 0.045. Dev realism seeds 7-12 baseline
+0.98594/0.98574/0.98525/0.98574/0.98541/0.98553 (mean 0.98560); after
+0.98578/0.98558/0.98547/0.98550/0.98518/0.98621 (mean 0.98562). The
+targeted agreement/street falls 0.0198 -> 0.0177 averaged over seeds
+(seed 7 close 186 -> 211, real 444); the other moves are noise from the
+longer street strings shifting typo draws. A drawing from the main rng
+instead of a street key gave mean 0.98553. Remaining close-street gaps:
+compound words split or joined (SILVER LEAF / SILVERLEAF, 14 per 10000
+real pairs vs 1), suffix word changes (DR -> CT, 13 vs 0), and longer
+rural street names.

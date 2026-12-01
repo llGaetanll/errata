@@ -19,6 +19,7 @@ suffix_rate = 0.12
 landline_rate = 0.15
 move_rate = 0.1
 unit_rate = 0.11
+directional_rate = 0.103
 unit_move_rate = 0.2
 phone_change_rate = 0.1
 
@@ -34,6 +35,7 @@ phone_format = "digits"
 uppercase = true
 abbreviate_street = 1.0
 bare_unit = 1.0
+directional_dropped = 0.045
 missing_rate = 0.02
 missing = { first_name = 0.0, middle_name = 0.0125, last_name = 0.0, dob = 0.0, phone = 0.4, suffix = 0.1, sex = 0.028, street = 0.0, city = 0.0, state = 0.0, zip = 0.0 }
 withheld = { phone = 0.29, suffix = 0.1, sex = 0.017 }

@@ -1,4 +1,7 @@
 use std::collections::BTreeMap;
+use std::hash::DefaultHasher;
+use std::hash::Hash;
+use std::hash::Hasher;
 
 use api_common::EntityId;
 use api_common::Partition;
@@ -15,6 +18,7 @@ use crate::Dataset;
 use crate::Field;
 use crate::GenConfig;
 use crate::NoiseConfig;
+use crate::address::Address;
 use crate::date::Date;
 use crate::date::days_in_month;
 use crate::gazetteer::Gazetteer;
@@ -198,6 +202,7 @@ impl Generator {
         let mut addresses = History::new(self.gazetteer.address(
             None,
             population.unit_rate,
+            population.directional_rate,
             &mut self.rng,
         ));
         let mut landlines = History::new(self.phone());
@@ -210,6 +215,7 @@ impl Generator {
                 let address = self.gazetteer.address(
                     Some(addresses.latest()),
                     population.unit_rate,
+                    population.directional_rate,
                     &mut self.rng,
                 );
                 addresses.change(year, address);
@@ -581,7 +587,10 @@ impl Generator {
                         && year < to
                         && source.bare_unit > 0.0
                         && self.rng.random_bool(source.bare_unit);
-                    address.street_line(abbreviate, bare_unit)
+                    let directional = !(source.snapshots
+                        && year < to
+                        && restandardized(address, source_index, source.directional_dropped));
+                    address.street_line(abbreviate, bare_unit, directional)
                 }
                 Field::City => address.city.name.to_string(),
                 Field::State => address.city.state.to_string(),
@@ -690,6 +699,16 @@ fn first_initial_shape(birth_year: u32) -> f64 {
 
 fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {
     persists(person, source, field as u64, rate)
+}
+
+fn restandardized(address: &Address, source: usize, rate: f64) -> bool {
+    if rate == 0.0 || address.directional.is_none() {
+        return false;
+    }
+    let mut hasher = DefaultHasher::new();
+    (address.number, address.street, &address.zip, source).hash(&mut hasher);
+
+    ChaCha8Rng::seed_from_u64(hasher.finish()).random_bool(rate)
 }
 
 fn persists(person: &Person, source: usize, trait_key: u64, rate: f64) -> bool {

@@ -1,8 +1,15 @@
 use std::collections::HashMap;
+use std::hash::DefaultHasher;
+use std::hash::Hash;
+use std::hash::Hasher;
 
 use rand::Rng;
+use rand::SeedableRng;
+use rand_chacha::ChaCha8Rng;
 
 use crate::address::Address;
+use crate::address::DIRECTIONALS;
+use crate::address::Directional;
 use crate::address::STREET_KINDS;
 use crate::city::City;
 use crate::weighted::Weighted;
@@ -13,6 +20,7 @@ const NEARBY: f64 = 0.7;
 const SAME_STATE: f64 = 0.8;
 const PEOPLE_PER_ZIP: f64 = 35.0;
 const SAME_ZIP: f64 = 0.4;
+const DIRECTIONAL_PREFIX: f64 = 0.63;
 
 pub(crate) struct Gazetteer {
     streets: Weighted<&'static str>,
@@ -60,6 +68,7 @@ impl Gazetteer {
         &self,
         near: Option<&Address>,
         unit_rate: f64,
+        directional_rate: f64,
         rng: &mut impl Rng,
     ) -> Address {
         let city = match near.map(|address| address.city) {
@@ -76,19 +85,37 @@ impl Gazetteer {
             None => *self.cities.sample(rng),
         };
         let unit = rng.random_bool(unit_rate).then(|| rng.random_range(1..=40));
-
-        Address {
+        let mut address = Address {
             number: rng.random_range(1..=9999),
             street: self.streets.sample(rng),
             kind: rng.random_range(0..STREET_KINDS.len()),
+            directional: None,
             unit,
             city,
             zip: match near {
                 Some(old) if old.city == city && rng.random_bool(SAME_ZIP) => old.zip.clone(),
                 _ => zip(city, rng),
             },
-        }
+        };
+        address.directional = directional(&address, directional_rate);
+
+        address
     }
+}
+
+fn directional(address: &Address, rate: f64) -> Option<Directional> {
+    let mut hasher = DefaultHasher::new();
+    (address.street, address.kind, address.city.name).hash(&mut hasher);
+    let mut rng = ChaCha8Rng::seed_from_u64(hasher.finish());
+    if !rng.random_bool(rate) {
+        return None;
+    }
+    let prefix = rng.random_bool(DIRECTIONAL_PREFIX);
+
+    Some(Directional {
+        index: rng.random_range(0..if prefix { 4 } else { DIRECTIONALS.len() }),
+        prefix,
+    })
 }
 
 fn zip(city: City, rng: &mut impl Rng) -> String {

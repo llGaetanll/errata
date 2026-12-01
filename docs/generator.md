@@ -201,5 +201,14 @@ the unit without a designator (`12 MAPLE ST 4`, not `#4`) in every snapshot
 but the last. The registry uses 1.0: NC's 2016 extract writes units bare,
 the current file with `#`.
 
+A street in a city carries a directional at the population
+`directional_rate`, keyed by the street so every address on it agrees:
+a prefix (`N MAIN ST`) 63% of the time, otherwise a suffix that may be a
+quadrant (`MAIN ST SW`). A snapshot source's `directional_dropped` rate,
+drawn per address, omits the directional in every snapshot but the last,
+as a registry's address standardization changes between extracts. The
+registry uses 0.045, the share of real same-address pairs whose
+directional differs.
+
 People who use the household landline report its number, which changes
 whenever the household moves.
