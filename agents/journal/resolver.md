@@ -9,3 +9,13 @@ low 11879 to 11249, failing identity 8272 to 7233, false matches 589 to 588.
 F1 at 100000: noisy 0.867 to 0.875, mixed 0.950 to 0.955, lookalike 0.945
 to 0.950, clean 0.995 unchanged; mean 0.9393 to 0.9438. Worst 1M time about
 3459ms to 4009ms. Landed.
+
+## 2026-12-01: exact phone satisfies identity
+
+Hypothesis: a shared exact phone is as strong an identity anchor as an exact
+email, so true pairs missing a first name or dob but agreeing on last name
+and phone should not fail identity. Noisy inspect: failing identity 7233 to
+2384, false matches 588 to 1610 (mostly household members with different
+first names). F1 at 100000: noisy 0.875 to 0.888, mixed 0.955 to 0.959,
+lookalike 0.950 to 0.950 (precision 0.985 to 0.977), clean 0.995 to 0.996;
+mean 0.9438 to 0.9483. Worst 1M time about 4009ms to 4317ms. Landed.
