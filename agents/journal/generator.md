@@ -1577,3 +1577,22 @@ Kept 0.7. On seed 7 removed pairs 2070 (2062 real), missing/city 1866
 2.4% vs 5.8% real), the out-of-state movers NC removes. Next candidates:
 retry removing voters who leave the state now that removal counts match;
 birth_decade (1990s 7377 vs 5727 real).
+
+## 2026-12-01: registry addresses are validated, retried after moves (discarded)
+
+Retried the discarded validated-address idea now that moves match (seed 7
+street exact 7571, close 346 vs 7556/444 real). City close is still 224
+vs 10 real, all snapshot typos. Tried a source flag `validated_address`:
+the registry drops the snapshot typo on city and zip, still drawing it so
+the rng stream is unchanged. Dev realism seeds 7-12 baseline
+0.98709/0.98758/0.98733/0.98681/0.98680/0.98648 (mean 0.98702); new
+0.98653/0.98723/0.98687/0.98638/0.98632/0.98644 (mean 0.98663); skipping
+the draw instead 0.98649/0.98617/0.98656/0.98654/0.98709/0.98663 (mean
+0.98659). On seed 7 city close 224 -> 0 but exact 11173 -> 11397 (11113
+real), so agreement/city 0.014 -> 0.015; zip exact 9774 -> 9987 (9898).
+residents_per_address 0.025 -> 0.040: typos were splitting shared
+addresses, and without them 1 resident fell 20154 -> 19038 while 2 rose
+17653 -> 17838 (real 17813/14277). The typos still stand in for city
+changes pairs lack (different 6533 vs 6815 real) and for too few
+one-resident addresses. Retry after those: in-state moves across towns,
+and households with fewer 2-person addresses.
