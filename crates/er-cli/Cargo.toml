@@ -9,4 +9,10 @@ name = "er"
 path = "src/main.rs"
 
 [dependencies]
+anyhow.workspace = true
+api-common.workspace = true
 clap.workspace = true
+er-core.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+util-csv.workspace = true
