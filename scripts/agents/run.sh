@@ -1,0 +1,105 @@
+#!/bin/sh
+set -u
+
+common=$(git rev-parse --path-format=absolute --git-common-dir)
+root=$(dirname "$common")
+controller="$root/.harness/controller"
+harness="$root/.harness/controller-target/release/test-harness"
+stop="$root/.agents/STOP"
+log="$root/.agents/controller.log"
+turn_timeout=${TURN_TIMEOUT:-3600}
+agent=${AGENT_CMD:-claude}
+max_failures=${MAX_FAILURES:-2}
+
+say() {
+    printf '%s %s\n' "$(date -Iseconds)" "$*" | tee -a "$log"
+}
+
+checkout() {
+    git -C "$root" worktree prune
+    if [ -d "$1" ]; then
+        git -C "$1" checkout --quiet --detach --force "$2"
+        git -C "$1" clean -fdq
+    else
+        git -C "$root" worktree add --quiet --detach "$1" "$2"
+    fi
+}
+
+measure() {
+    [ -f "$root/results/$1.json" ] && return 0
+    "$harness" run --sha "$1" >>"$log" 2>&1
+}
+
+reattach() {
+    if [ -z "$(git -C "$root" status --porcelain)" ]; then
+        git -C "$root" checkout --quiet master
+    fi
+    say "controller stopped"
+}
+
+revert() {
+    checkout "$controller" "$2"
+    git -C "$controller" revert --no-commit "$1..$2"
+    git -C "$controller" commit --quiet --no-verify -m "Revert $3 turn
+
+The controller judged: $4
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+    git -C "$root" update-ref refs/heads/master "$(git -C "$controller" rev-parse HEAD)" "$2"
+    say "reverted to $(git -C "$root" rev-parse --short master)"
+    measure "$(git -C "$root" rev-parse master)"
+}
+
+mkdir -p "$root/.agents" "$root/results"
+rm -f "$stop"
+checkout "$controller" master
+say "building the controller's harness"
+CARGO_TARGET_DIR="$root/.harness/controller-target" \
+    cargo build --release --quiet --manifest-path "$controller/Cargo.toml" -p test-harness || exit 1
+
+if [ "$(git -C "$root" symbolic-ref -q HEAD)" = "refs/heads/master" ]; then
+    git -C "$root" checkout --quiet --detach
+    trap reattach EXIT
+    trap 'exit 130' INT TERM
+fi
+
+failures=0
+while [ ! -e "$stop" ]; do
+    before=$(git -C "$root" rev-parse master)
+    if ! measure "$before"; then
+        say "measuring $before failed, stopping"
+        break
+    fi
+    duty=$("$harness" duty --sha "$before")
+    role=${duty%% *}
+    reason=${duty#* }
+    say "turn: $role on duty because $reason"
+
+    tree="$root/.agents/$role"
+    checkout "$tree" master
+    prompt="You are the $role agent. The controller put you on duty because $reason. Read agents/$role.md and do exactly one iteration as it describes, then stop."
+    if (cd "$tree" && timeout "$turn_timeout" "$agent" -p "$prompt" --permission-mode acceptEdits >>"$log" 2>&1); then
+        failures=0
+    else
+        failures=$((failures + 1))
+        say "the $role agent failed ($failures in a row)"
+        if [ "$failures" -ge "$max_failures" ]; then
+            say "stopping after $failures failed turns, likely out of tokens"
+            break
+        fi
+    fi
+
+    after=$(git -C "$root" rev-parse master)
+    if [ "$after" = "$before" ]; then
+        say "nothing landed"
+        continue
+    fi
+    if ! measure "$after"; then
+        say "measuring $after failed"
+    fi
+    verdict=$("$harness" judge --before "$before" --after "$after" --role "$role")
+    say "verdict: $verdict"
+    case $verdict in
+    revert*) revert "$before" "$after" "$role" "${verdict#revert }" ;;
+    esac
+done

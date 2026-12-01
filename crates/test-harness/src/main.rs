@@ -1,16 +1,20 @@
+mod agents_config;
 mod args;
 mod command;
 mod dataset;
 mod datasets;
+mod duty;
 mod exact_fields;
 mod git;
 mod history;
+mod judge;
 mod memory;
 mod one_entity;
 mod paths;
 mod perf;
 mod run;
 mod run_result;
+mod scorecard;
 mod singletons;
 mod suite;
 mod suite_config;
@@ -33,5 +37,11 @@ fn main() -> Result<()> {
         Command::Run { sha } => run::run(sha.as_deref()),
         Command::Suite { sha, out } => suite::run_suite(&sha, out.as_deref()),
         Command::Log { n, resolver, size } => history::show(n, &resolver, size),
+        Command::Duty { sha } => duty::duty(&sha),
+        Command::Judge {
+            before,
+            after,
+            role,
+        } => judge::judge(&before, &after, &role),
     }
 }

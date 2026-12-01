@@ -1,0 +1,49 @@
+# Overnight agents
+
+Three agents take turns improving the project. One is on duty at a time,
+chosen by the controller from the latest harness results on master.
+
+| Agent | Works on | Goal |
+|---|---|---|
+| speed | `er-core` performance | Faster, leaner, same answers |
+| resolver | `er-core` accuracy, `configs/resolve` | Mean F1 on the pinned generator |
+| generator | `test-gen`, `configs/gen` | Realism against real data (disabled until a realism score exists) |
+
+## Duty
+
+Thresholds live in `agents.toml`. Each turn the controller checks, in
+order: if the suite does not reach the largest size or the worst time
+there is over `max_ms`, speed is on duty; if mean F1 at `quality_size` is
+under `quality_target`, resolver is on duty; otherwise generator, or speed
+while generator duty is disabled.
+
+## A turn
+
+The agent runs headless in its own worktree under `.agents/`. Each
+worktree is a sparse checkout without the other side's code, and its
+`.claude/settings.local.json` denies reading that code and editing the
+harness, metrics, shared crates, scripts, and these docs. The agent lands
+at most one change with `scripts/land.sh`, which rebases onto master,
+checks everything in a full checkout, and moves master forward.
+
+The controller then measures master and asks `test-harness judge` whether
+to keep the turn. A rejected turn gets a revert commit explaining why.
+History only grows, and every turn ends in a landed change, a revert, or
+nothing, so stopping at any moment leaves master consistent.
+
+Agents keep journals in `agents/journal/` so later turns do not retry
+failed ideas.
+
+## Running
+
+    scripts/agents/setup.sh
+    tmux new -s agents scripts/agents/run.sh
+
+`setup.sh` creates or refreshes the worktrees and their permission files.
+`run.sh` detaches the main checkout so master can move, and reattaches it
+when it stops. Do not commit in the main checkout while it runs.
+
+To stop: `scripts/agents/stop.sh` stops after the current turn, and Ctrl-C
+in the tmux session stops at once. After repeated failed turns, which is
+what running out of tokens looks like, the controller stops by itself.
+Its log is `.agents/controller.log`.

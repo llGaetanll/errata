@@ -1,0 +1,13 @@
+resolver = "er"
+generator_enabled = false
+
+[duty]
+quality_size = 100000
+quality_target = 0.95
+speed_size = 1000000
+max_ms = 5000.0
+
+[judge]
+f1_tolerance = 0.002
+slowdown_tolerance = 0.15
+f1_gain_for_slowdown = 0.003

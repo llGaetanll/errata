@@ -31,4 +31,22 @@ pub enum Command {
         #[arg(long)]
         size: Option<usize>,
     },
+    /// Print which agent is on duty for a commit and why
+    Duty {
+        /// Commit whose results decide
+        #[arg(long, default_value = "master")]
+        sha: String,
+    },
+    /// Print keep or revert for an agent turn that moved master from before to after
+    Judge {
+        /// Master before the turn
+        #[arg(long)]
+        before: String,
+        /// Master after the turn
+        #[arg(long)]
+        after: String,
+        /// The agent that made the turn
+        #[arg(long)]
+        role: String,
+    },
 }
