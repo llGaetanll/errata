@@ -62,8 +62,14 @@ pub fn evaluate(paths: &Paths, worktree: &Path, target: &Path, sha: &str) -> Res
             warn!(dataset = dataset.name, dir = %dir.display(), "skipping a real dataset that is not on disk");
             continue;
         }
-        let text = fs::read_to_string(worktree.join(&dataset.config))
-            .with_context(|| format!("reading {} at {sha}", dataset.config))?;
+        let Ok(text) = fs::read_to_string(worktree.join(&dataset.config)) else {
+            warn!(
+                dataset = dataset.name,
+                config = dataset.config,
+                "skipping a real dataset whose config this commit lacks"
+            );
+            continue;
+        };
         let config_path = scratch.join(format!("{}.toml", dataset.name));
         fs::write(&config_path, rewrite(&text, &dataset.rename)?)?;
         let out = scratch.join(format!("{}.csv", dataset.name));
