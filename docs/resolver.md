@@ -7,7 +7,8 @@ weights, blocking keys, swappable field pairs, and identity rules.
 
 Kinds (`kind.rs`) each normalize a raw value, name their comparison levels,
 and compare two values: `given_name` (with nickname forms, plus the forms
-of its reading with "rn" as "m", a common OCR error), `family_name`,
+of its reading with "rn" as "m", a common OCR error, and of its spelling
+with "ie" as "y", as in Jamie/Jamy or Riean/Ryan), `family_name`,
 `middle_name`, `date` (every valid reading), `phone`, `email`, `address`,
 `category`, `postal_code`. A new domain such as products needs new kinds
 (identifiers, quantities with units, titles) and a new config, not changes

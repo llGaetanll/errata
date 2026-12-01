@@ -51,6 +51,12 @@ impl Kind {
                 if read != name {
                     forms.extend(nicknames.forms(&read));
                 }
+                for spelled in [&name, &read] {
+                    let variant = spelled.replace("ie", "y");
+                    if variant != *spelled && !forms.iter().any(|form| *form == variant) {
+                        forms.extend(nicknames.forms(&variant));
+                    }
+                }
                 Some(Value::Name {
                     forms,
                     name: name.into(),

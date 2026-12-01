@@ -63,3 +63,15 @@ never compared 22213 to 22043, false matches 1302 to 1339. F1 at 100000
 0.936), lookalike 0.957 to 0.958, clean 0.996 unchanged; mean about 0.9558
 to 0.9566. Worst 1M time 3305ms to 3353ms. Landed. Untried next: "ie"/"y"
 spelling variants (692 true, 180 false, 104 of them marie/mary).
+
+## 2026-12-01: "ie" in a given name may be spelled "y"
+
+Hypothesis: "ie" and "y" are interchangeable spellings of the same sound
+("jimmie"/"jimmy", "riean"/"ryan", "taielor"/"taylor"), so a given name also
+gets the forms of its reading with "ie" as "y". Among probable noisy pairs
+with different first names, true 4341 to 3685, false 1654 to 1650. Noisy
+inspect: failing identity 1821 to 1531, false matches 1339 to 1341. F1 at
+100000 (gen-v103): noisy 0.907 to 0.912, mixed 0.965 to 0.967, lookalike
+0.958 to 0.960, clean 0.996 unchanged; mean about 0.9565 to 0.9588. Worst
+1M time about 1686ms to 1748-1838ms. Landed. Untried next: nickname gaps
+mary/molly/polly/mae, gary/gaz, amanda/mandy, ray/raymond.
