@@ -2,15 +2,15 @@ use std::collections::BTreeMap;
 
 use api_common::Record;
 use api_common::RecordId;
-use er_core::Date;
-use er_core::Er;
-use er_core::NormalizedRecord;
-use er_core::Value;
+use errata_core::Date;
+use errata_core::Errata;
+use errata_core::NormalizedRecord;
+use errata_core::Value;
 
 const CONFIG: &str = include_str!("../../../configs/resolve/default.toml");
 
-fn normalize(fields: &[(&str, &str)]) -> (Er, NormalizedRecord) {
-    let er = Er::from_toml(CONFIG).unwrap();
+fn normalize(fields: &[(&str, &str)]) -> (Errata, NormalizedRecord) {
+    let errata = Errata::from_toml(CONFIG).unwrap();
     let record = Record {
         id: RecordId(0),
         source: "test".to_string(),
@@ -19,16 +19,16 @@ fn normalize(fields: &[(&str, &str)]) -> (Er, NormalizedRecord) {
             .map(|(name, value)| (name.to_string(), value.to_string()))
             .collect::<BTreeMap<_, _>>(),
     };
-    let normalized = er.normalize(&[record]).remove(0);
+    let normalized = errata.normalize(&[record]).remove(0);
 
-    (er, normalized)
+    (errata, normalized)
 }
 
 fn text(fields: &[(&str, &str)], field: &str) -> Option<String> {
-    let (er, record) = normalize(fields);
+    let (errata, record) = normalize(fields);
 
     record
-        .text(er.schema().index(field).unwrap())
+        .text(errata.schema().index(field).unwrap())
         .map(str::to_string)
 }
 
@@ -73,8 +73,8 @@ fn names_are_lowercased_and_ocr_repaired() {
 
 #[test]
 fn nicknames_add_formal_forms() {
-    let (er, record) = normalize(&[("first_name", "Pat")]);
-    let first = er.schema().index("first_name").unwrap();
+    let (errata, record) = normalize(&[("first_name", "Pat")]);
+    let first = errata.schema().index("first_name").unwrap();
 
     assert_eq!(
         record.value(first),
@@ -104,9 +104,9 @@ fn streets_expand_abbreviations() {
 
 #[test]
 fn unknown_columns_are_ignored() {
-    let (er, record) = normalize(&[("favorite_color", "blue")]);
+    let (errata, record) = normalize(&[("favorite_color", "blue")]);
 
-    assert_eq!(record.values.len(), er.schema().len());
+    assert_eq!(record.values.len(), errata.schema().len());
     assert!(record.values.iter().all(Option::is_none));
 }
 

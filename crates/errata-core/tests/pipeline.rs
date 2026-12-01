@@ -3,8 +3,8 @@ use std::collections::BTreeMap;
 use api_common::Record;
 use api_common::RecordId;
 use api_common::Resolver;
-use er_core::Er;
-use er_core::ErConfig;
+use errata_core::Errata;
+use errata_core::ErrataConfig;
 
 const CONFIG: &str = include_str!("../../../configs/resolve/default.toml");
 
@@ -20,10 +20,10 @@ fn record(id: u64, fields: &[(&str, &str)]) -> Record {
 }
 
 fn level(field: &str, a: &[(&str, &str)], b: &[(&str, &str)]) -> Option<&'static str> {
-    let er = Er::from_toml(CONFIG).unwrap();
-    let schema = er.schema();
+    let errata = Errata::from_toml(CONFIG).unwrap();
+    let schema = errata.schema();
     let field = schema.index(field).unwrap();
-    let records = er.normalize(&[record(0, a), record(1, b)]);
+    let records = errata.normalize(&[record(0, a), record(1, b)]);
 
     schema
         .level(field, &records[0], &records[1])
@@ -104,10 +104,10 @@ fn missing_values_have_no_level() {
 
 #[test]
 fn twins_and_juniors_are_distinct() {
-    let er = Er::new(ErConfig::parse(CONFIG).unwrap()).unwrap();
-    let normalize = |fields: &[(&str, &str)]| er.normalize(&[record(0, fields)]).remove(0);
-    let rule = er.identity();
-    let schema = er.schema();
+    let errata = Errata::new(ErrataConfig::parse(CONFIG).unwrap()).unwrap();
+    let normalize = |fields: &[(&str, &str)]| errata.normalize(&[record(0, fields)]).remove(0);
+    let rule = errata.identity();
+    let schema = errata.schema();
 
     let twin = normalize(&[
         ("first_name", "Anna"),
@@ -204,8 +204,8 @@ fn resolves_one_person_across_sources_without_their_household() {
             ],
         ),
     ];
-    let er = Er::from_toml(CONFIG).unwrap();
-    let partition = er.resolve(&records).partition;
+    let errata = Errata::from_toml(CONFIG).unwrap();
+    let partition = errata.resolve(&records).partition;
     let entity = |id| partition.entity_of(RecordId(id)).unwrap();
 
     assert_eq!(entity(1), entity(0));
@@ -230,7 +230,7 @@ fn resolution_is_deterministic() {
             )
         })
         .collect();
-    let er = Er::from_toml(CONFIG).unwrap();
+    let errata = Errata::from_toml(CONFIG).unwrap();
 
-    assert_eq!(er.resolve(&records), er.resolve(&records));
+    assert_eq!(errata.resolve(&records), errata.resolve(&records));
 }

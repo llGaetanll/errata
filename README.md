@@ -1,4 +1,4 @@
-# er
+# errata
 
 A toy entity resolver and the harness that measures it.
 
@@ -8,7 +8,7 @@ After cloning, enable the hooks:
 
 Resolve a records CSV into a record_id,entity_id CSV:
 
-    cargo run --release -p er-cli -- resolve records.csv --out entities.csv
+    cargo run --release -p errata-cli -- resolve records.csv --out entities.csv
 
 Every commit then runs the harness in the background and records
 `results/<sha>.json`. Formatting needs nightly rustfmt.

@@ -7,7 +7,7 @@ use std::time::Instant;
 use anyhow::Result;
 use api_common::Resolution;
 use api_common::Resolver;
-use er_core::Er;
+use errata_core::Errata;
 use test_metrics::Quality;
 use tracing::info;
 
@@ -110,7 +110,7 @@ fn resolvers() -> Result<Vec<Box<dyn Resolver>>> {
     let config = fs::read_to_string("configs/resolve/default.toml")?;
 
     Ok(vec![
-        Box::new(Er::from_toml(&config)?),
+        Box::new(Errata::from_toml(&config)?),
         Box::new(Singletons),
         Box::new(OneEntity),
         Box::new(ExactFields::new(

@@ -10,7 +10,7 @@ use crate::IdentityConfig;
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct ErConfig {
+pub struct ErrataConfig {
     pub threshold: f64,
     pub matches_per_record: f64,
     pub max_block_size: usize,
@@ -22,7 +22,7 @@ pub struct ErConfig {
     pub fields: Vec<FieldConfig>,
 }
 
-impl ErConfig {
+impl ErrataConfig {
     pub fn parse(text: &str) -> Result<Self> {
         let config: Self = toml::from_str(text).context("parsing resolver config")?;
         config.validate()?;

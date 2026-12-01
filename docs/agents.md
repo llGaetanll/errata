@@ -5,8 +5,8 @@ chosen by the controller from the latest harness results on master.
 
 | Agent | Works on | Goal |
 |---|---|---|
-| speed | `er-core` performance | Faster, leaner, same answers |
-| resolver | `er-core` accuracy, `configs/resolve` | Mean F1 on the pinned generator |
+| speed | `errata-core` performance | Faster, leaner, same answers |
+| resolver | `errata-core` accuracy, `configs/resolve` | Mean F1 on the pinned generator |
 | generator | `test-gen`, `configs/gen` | Realism against real North Carolina voter records |
 
 ## Duty

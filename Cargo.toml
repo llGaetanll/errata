@@ -10,7 +10,7 @@ publish = false
 
 [workspace.dependencies]
 api-common = { path = "crates/api-common" }
-er-core = { path = "crates/er-core" }
+errata-core = { path = "crates/errata-core" }
 test-gen = { path = "crates/test-gen" }
 test-metrics = { path = "crates/test-metrics" }
 util-csv = { path = "crates/util-csv" }

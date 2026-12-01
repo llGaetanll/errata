@@ -1,7 +1,7 @@
 use rayon::prelude::*;
 
 use crate::Comparison;
-use crate::ErConfig;
+use crate::ErrataConfig;
 use crate::NormalizedRecord;
 use crate::Scorer;
 use crate::TermFrequency;
@@ -15,7 +15,7 @@ pub struct Model {
 }
 
 impl Model {
-    pub fn from_config(config: &ErConfig, records: usize) -> Self {
+    pub fn from_config(config: &ErrataConfig, records: usize) -> Self {
         let prior = (config.matches_per_record / records.saturating_sub(1).max(1) as f64).min(0.5);
 
         Self {

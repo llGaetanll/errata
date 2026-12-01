@@ -3,22 +3,22 @@ use std::collections::HashSet;
 use std::path::Path;
 
 use api_common::EntityId;
-use er_core::Comparison;
-use er_core::Er;
+use errata_core::Comparison;
+use errata_core::Errata;
 
 fn main() {
     let dir = std::env::args().nth(1).unwrap();
     let records = util_csv::read_records(&Path::new(&dir).join("records.csv")).unwrap();
     let truth = util_csv::read_partition(&Path::new(&dir).join("truth.csv")).unwrap();
     let config = std::fs::read_to_string("configs/resolve/default.toml").unwrap();
-    let er = Er::from_toml(&config).unwrap();
-    let schema = er.schema();
+    let errata = Errata::from_toml(&config).unwrap();
+    let schema = errata.schema();
     let entity = |index: u32| truth.entity_of(records[index as usize].id).unwrap();
 
-    let normalized = er.normalize(&records);
-    let pairs = er.candidate_pairs(&normalized);
-    let comparisons = er.compare(&normalized, &pairs);
-    let model = er.model(&normalized, &comparisons);
+    let normalized = errata.normalize(&records);
+    let pairs = errata.candidate_pairs(&normalized);
+    let comparisons = errata.compare(&normalized, &pairs);
+    let model = errata.model(&normalized, &comparisons);
 
     println!("prior {:.6}", model.prior);
     for field in 0..schema.len() {
@@ -88,7 +88,7 @@ fn main() {
     for (&(a, b), comparison) in pairs.iter().zip(&comparisons) {
         let same = entity(a) == entity(b);
         let probable = scorer.pair_probability(comparison, a as usize, b as usize) >= 0.8;
-        let agrees = er.identity().agrees(comparison);
+        let agrees = errata.identity().agrees(comparison);
         let bucket = match (same, probable, agrees) {
             (true, false, _) => &mut missed,
             (true, true, false) => &mut unidentified,
@@ -111,7 +111,7 @@ fn print_top(
     title: &str,
     counts: HashMap<Comparison, u64>,
     describe: &dyn Fn(&Comparison) -> String,
-    model: &er_core::Model,
+    model: &errata_core::Model,
 ) {
     let mut counts: Vec<_> = counts.into_iter().collect();
     counts.sort_by_key(|(_, count)| std::cmp::Reverse(*count));

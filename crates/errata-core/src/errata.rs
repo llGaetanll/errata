@@ -7,7 +7,7 @@ use api_common::Resolver;
 use rayon::prelude::*;
 
 use crate::Comparison;
-use crate::ErConfig;
+use crate::ErrataConfig;
 use crate::IdentityRule;
 use crate::Model;
 use crate::NormalizedRecord;
@@ -18,8 +18,8 @@ use crate::clusters::Clusters;
 use crate::estimation::estimate_m;
 use crate::estimation::estimate_u;
 
-pub struct Er {
-    config: ErConfig,
+pub struct Errata {
+    config: ErrataConfig,
     schema: Schema,
     normalizer: Normalizer,
     blocking: Blocking,
@@ -27,8 +27,8 @@ pub struct Er {
     term_frequency: Vec<usize>,
 }
 
-impl Er {
-    pub fn new(config: ErConfig) -> Result<Self> {
+impl Errata {
+    pub fn new(config: ErrataConfig) -> Result<Self> {
         let schema = Schema::new(&config.fields, &config.swaps)?;
 
         Ok(Self {
@@ -44,7 +44,7 @@ impl Er {
     }
 
     pub fn from_toml(text: &str) -> Result<Self> {
-        Self::new(ErConfig::parse(text)?)
+        Self::new(ErrataConfig::parse(text)?)
     }
 
     pub fn schema(&self) -> &Schema {
@@ -97,9 +97,9 @@ impl Er {
     }
 }
 
-impl Resolver for Er {
+impl Resolver for Errata {
     fn name(&self) -> &str {
-        "er"
+        "errata"
     }
 
     fn resolve(&self, records: &[Record]) -> Resolution {

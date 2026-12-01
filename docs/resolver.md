@@ -1,4 +1,4 @@
-# Resolver (`er-core`)
+# Resolver (`errata-core`)
 
 The resolver knows nothing about people. A config file declares the
 dataset: each field is a column name plus a kind, and the config also holds

@@ -5,7 +5,7 @@ common=$(git rev-parse --path-format=absolute --git-common-dir)
 root=$(dirname "$common")
 
 resolver_hidden="data/raw data/real data/realism .harness/realism crates/test-gen crates/test-realism configs/gen docs/generator.md agents/generator.md agents/journal/generator.md"
-generator_hidden="data/real/test .harness/realism crates/er-core crates/er-cli crates/test-harness configs/resolve docs/resolver.md agents/resolver.md agents/speed.md agents/journal/resolver.md agents/journal/speed.md"
+generator_hidden="data/real/test .harness/realism crates/errata-core crates/errata-cli crates/test-harness configs/resolve docs/resolver.md agents/resolver.md agents/speed.md agents/journal/resolver.md agents/journal/speed.md"
 shared_readonly="agents.toml crates/api-common crates/test-realism crates/util-csv crates/test-metrics crates/test-harness suite.toml scripts .githooks docs/architecture.md docs/harness.md docs/agents.md agents/resolver.md agents/speed.md agents/generator.md CLAUDE.md"
 
 rules() {

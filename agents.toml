@@ -1,4 +1,4 @@
-resolver = "er"
+resolver = "errata"
 generator_enabled = true
 
 [duty]

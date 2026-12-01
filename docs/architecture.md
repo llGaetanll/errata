@@ -6,13 +6,13 @@
 |---|---|
 | `api-common` | Shared contract: `Record`, `Partition`, `Resolution`, the `Resolver` trait |
 | `util-csv` | Records and partitions as CSV |
-| `er-core` | The resolver |
-| `er-cli` | The `er` binary (`er resolve`) |
+| `errata-core` | The resolver |
+| `errata-cli` | The `errata` binary (`errata resolve`) |
 | `test-gen` | Synthetic people, households, sources, and noise, with an answer key |
 | `test-metrics` | Pairwise and B-cubed precision, recall, F1 |
 | `test-harness` | Runs the suite per commit and shows history |
 
-`er-core` and `test-gen` never depend on each other or share data tables.
+`errata-core` and `test-gen` never depend on each other or share data tables.
 Each has its own nickname list. Keep it that way: a resolver that knows the
 generator's internals only learns to undo them.
 

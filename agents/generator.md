@@ -26,7 +26,7 @@ release and the resolver starts being scored on your data.
 
 ## Rules
 
-- Never read the resolver: `crates/er-core`, `crates/er-cli`,
+- Never read the resolver: `crates/errata-core`, `crates/errata-cli`,
   `configs/resolve`, or their history.
 - Never read the test reference (`data/real/test`, `.harness/realism`).
   Use the dev reference `data/realism/dev.json` and the dev records under

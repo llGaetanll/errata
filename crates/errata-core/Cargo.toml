@@ -1,5 +1,5 @@
 [package]
-name = "er-core"
+name = "errata-core"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true

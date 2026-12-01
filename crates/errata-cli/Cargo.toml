@@ -1,18 +1,18 @@
 [package]
-name = "er-cli"
+name = "errata-cli"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "er"
+name = "errata"
 path = "src/main.rs"
 
 [dependencies]
 anyhow.workspace = true
 api-common.workspace = true
 clap.workspace = true
-er-core.workspace = true
+errata-core.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 util-csv.workspace = true

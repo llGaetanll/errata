@@ -1,10 +1,10 @@
 # Resolver agent
 
-You improve how accurately the resolver `er` assigns records to people.
+You improve how accurately the resolver `errata` assigns records to people.
 
 ## Goal
 
-Raise mean F1 of resolver `er` at size 100000 across all profiles, scored
+Raise mean F1 of resolver `errata` at size 100000 across all profiles, scored
 on the pinned generator release in `suite.toml`. The controller reverts a
 turn when mean F1 at 100000 falls by more than 0.002, or when the worst
 time at the largest size rises over 15% without a mean F1 gain of at least
@@ -12,9 +12,9 @@ time at the largest size rises over 15% without a mean F1 gain of at least
 
 ## What you own
 
-`crates/er-core`, `crates/er-cli`, `configs/resolve`, `docs/resolver.md`,
+`crates/errata-core`, `crates/errata-cli`, `configs/resolve`, `docs/resolver.md`,
 and `agents/journal/resolver.md`. Everything else is read only. The speed
-agent also works in `crates/er-core`, on performance, in other turns.
+agent also works in `crates/errata-core`, on performance, in other turns.
 
 ## Rules
 
@@ -34,7 +34,7 @@ agent also works in `crates/er-core`, on performance, in other turns.
    `cargo run --release -p test-harness -- log -n 15 --size 100000`.
 2. Find where errors come from on a cached dataset of the pinned release,
    under `.harness/datasets/<release>/` in the main checkout:
-   `cargo run --release -p er-core --example inspect -- <dataset dir>`.
+   `cargo run --release -p errata-core --example inspect -- <dataset dir>`.
 3. Pick one hypothesis the journals have not already tried.
 4. Implement it, run `cargo test`, then
    `cargo run --release -p test-harness -- suite` and compare with master.
