@@ -1,0 +1,50 @@
+profile = "registry"
+size = 100000
+seed = 11
+real = "nc-voters"
+year_from = "dob"
+year_to = "birth_year"
+max_mae_rise = 0.005
+
+[[panel]]
+label = "schema-driven"
+sha = "692a4a3"
+
+[[panel]]
+label = "overnight-start"
+sha = "a5d9f31"
+
+[[panel]]
+label = "fuzzy-names"
+sha = "906c942"
+
+[[panel]]
+label = "swapped-names"
+sha = "2c577ae"
+
+[[panel]]
+label = "sound-alike"
+sha = "527d9e3"
+
+[[panel]]
+label = "threshold-0.6"
+sha = "443edcc"
+
+[[panel]]
+label = "restored"
+sha = "ffa07a1"
+
+[[panel]]
+label = "restored-t0.3"
+sha = "ffa07a1"
+set = { threshold = 0.3 }
+
+[[panel]]
+label = "restored-t0.95"
+sha = "ffa07a1"
+set = { threshold = 0.95 }
+
+[[panel]]
+label = "restored-t0.995"
+sha = "ffa07a1"
+set = { threshold = 0.995 }

@@ -64,6 +64,12 @@ pub enum Command {
         #[arg(short, default_value_t = 20)]
         n: usize,
     },
+    /// Score how well the generator at a commit predicts real F1 across a panel of resolvers
+    Validity {
+        /// Commit whose generator is scored
+        #[arg(long, default_value = "master")]
+        sha: String,
+    },
     /// Print the realism of the generator at a commit, scored on the test reference
     Realism {
         /// Commit whose generator is scored

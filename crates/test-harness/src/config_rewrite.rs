@@ -9,7 +9,18 @@ use toml::Value;
 use crate::rename::Rename;
 
 pub fn rewrite(text: &str, renames: &BTreeMap<String, Rename>) -> Result<String> {
+    rewrite_with(text, &Table::new(), renames)
+}
+
+pub fn rewrite_with(
+    text: &str,
+    overrides: &Table,
+    renames: &BTreeMap<String, Rename>,
+) -> Result<String> {
     let mut config: Table = toml::from_str(text).context("parsing the resolver config")?;
+    for (key, value) in overrides {
+        config.insert(key.clone(), value.clone());
+    }
     for (from, rename) in renames {
         rename_field(&mut config, from, rename)?;
     }

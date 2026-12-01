@@ -13,9 +13,11 @@ mod fold_counts;
 mod git;
 mod history;
 mod judge;
+mod member_score;
 mod memory;
 mod one_entity;
 mod pair_counts;
+mod panel_member;
 mod paths;
 mod perf;
 mod pin;
@@ -26,6 +28,7 @@ mod real_result;
 mod real_results;
 mod realism;
 mod rename;
+mod resolve_cli;
 mod run;
 mod run_result;
 mod scorecard;
@@ -35,6 +38,9 @@ mod suite;
 mod suite_config;
 mod suite_results;
 mod table;
+mod validity;
+mod validity_config;
+mod validity_result;
 
 use anyhow::Result;
 use clap::Parser;
@@ -59,6 +65,7 @@ fn main() -> Result<()> {
         Command::Realism { sha } => realism::show(&sha),
         Command::Real { sha } => real::run(&sha),
         Command::Drift { n } => drift::show(n),
+        Command::Validity { sha } => validity::show(&sha),
         Command::Pin { sha } => pin::pin(&sha),
         Command::Judge {
             before,

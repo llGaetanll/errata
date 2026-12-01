@@ -1,12 +1,9 @@
 use std::fs;
 use std::fs::File;
 use std::path::Path;
-use std::process::Command;
 use std::time::Instant;
 
-use anyhow::Context;
 use anyhow::Result;
-use anyhow::ensure;
 use tracing::info;
 use tracing::warn;
 use util_csv::read_partition;
@@ -20,6 +17,7 @@ use crate::paths::Paths;
 use crate::real_config::RealConfig;
 use crate::real_result::RealResult;
 use crate::real_results::RealResults;
+use crate::resolve_cli::resolve_cli;
 use crate::split::Split;
 
 pub fn run(sha: &str) -> Result<()> {
@@ -75,21 +73,7 @@ pub fn evaluate(paths: &Paths, worktree: &Path, target: &Path, sha: &str) -> Res
         let out = scratch.join(format!("{}.csv", dataset.name));
 
         let started = Instant::now();
-        let output = Command::new(&cli)
-            .arg("resolve")
-            .arg("--config")
-            .arg(&config_path)
-            .arg(dir.join("records.csv"))
-            .arg("--out")
-            .arg(&out)
-            .output()
-            .context("running the resolver cli")?;
-        ensure!(
-            output.status.success(),
-            "the resolver failed on {}: {}",
-            dataset.name,
-            String::from_utf8_lossy(&output.stderr).trim()
-        );
+        resolve_cli(&cli, &config_path, &dir.join("records.csv"), &out)?;
         let ms = started.elapsed().as_secs_f64() * 1000.0;
 
         let predicted = read_partition(&out)?;
