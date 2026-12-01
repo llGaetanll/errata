@@ -2298,3 +2298,26 @@ seeds 7-12 baseline 0.98915/0.98943/0.98949/0.98925/0.98984/0.98920 (mean
 remaining agreement/birth_year different (39 vs 28). Next candidates:
 fewer digit typos in registry birth years; surname concentration;
 birth_decade 1990s excess.
+
+## 2026-12-01: fewer sons named after their fathers (discarded)
+
+Real dev men carry a generational suffix by birth decade 12.5% (1920s-
+1930s), 14.5% (1940s), 13.0% (1950s), 12.9% (1960s), 11.2% (1970s),
+10.3% (1980s), 8.2% (1990s), 5.8% (2000s): naming a son after his
+father has declined. Generated men are flat at about 10.5%. Tried
+scaling `suffix_rate` by a birth-year shape (1.1 at 1945, 1.0 at 1965,
+0.8 at 1985, 0.45 at 2005), which reproduces the gradient on seed 7
+(1940s 12.0%, 1990s 7.5%, 2000s 5.4%). Dev realism seeds 7-12 baseline
+0.98918/0.98940/0.98951/0.98927/0.98987/0.98921 (mean 0.98941); rate
+0.12 0.98920; 0.14 0.98936; 0.15 0.98928 (agreement/suffix 0.0049 ->
+0.0087/0.0022/0.0025). Moving the suffix draw off the main stream onto
+a per-person seeded rng: flat 0.12 (stream change only) 0.98925, shaped
+0.14 0.98938, agreement/suffix 0.0059 -> 0.0017. Seeds 13-18 baseline
+0.98950, flat 0.98942, shaped 0.14 0.98946 (main stream 0.98945),
+agreement/suffix 0.0043 -> 0.0015. Each stream change costs
+birth_decade about 0.003 on both seed sets (seeds 13-18 0.0586 ->
+0.0607-0.0618), more than the suffix gain, so the phenomenon is worth
+about +0.0001 net of the stream and does not beat the baseline. Retry
+together with a change that moves the stream anyway, using the per-person
+suffix rng and rate 0.14. Next candidates: fewer digit typos in registry
+birth years; surname concentration; birth_decade 1990s excess.
