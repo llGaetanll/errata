@@ -1966,3 +1966,23 @@ sex U rises with youth in real records (5.6% 1980s, 10.1% 1990s, 12.3%
 2000s, 1-1.4% before 1950) vs flat 4-5% generated. Next candidates:
 retry the sex gap together with fewer deaths overall (a lower base),
 sex U by birth cohort.
+
+## 2026-12-01: sex U by registration year (discarded)
+
+Real sex U rises with youth (pairs: 0.5% 1930s, 1.4% 1940s, 2.8% 1960s,
+5.6% 1980s, 10.1% 1990s, 12.3% 2000s) and lives mostly in the current
+record: current 2.5% (1930s) to 14.0% (1990s), 2016 snapshot 0.5% to
+3.8%. Pairs with one U 1.0% (1930s) to 10.2% (1990s), both U 0.4-1.6%.
+Generated is flat at 4-5% U, 1U 5%, 2U 1.5-2.4%. Tried a registry
+`registered_missing` table for sex, interpolated at the registration
+year (floored at the year the voter came of age) and drawn once per
+registration: 0.004 by 1980, 0.03 at 2008, 0.07 at 2016, 0.15 at 2024,
+withheld sex 0.017 -> 0.004. Seed 7 dev realism 0.9883 -> 0.9845 keyed
+on any update (move or reregister), U 8-10% at every age (agreement/sex
+0.072, sex 0.050); 0.9859 keyed on moves only, U 4.5% (1910s) to 8.7%
+(1990s). The gradient needs mobility that falls with age: real pairs
+keep their normalized street 11% (1920s), 35% (1930s), 54% (1940s), 58%
+(1950s), 53% (1960s), 41% (1970s), 23% (1980s), 22% (1990s); generated
+is flat at 28-34%, as households move at move_rate 0.1 whatever their
+age. Next candidates: age-dependent household move rate (shared code),
+then retry this keyed on moves.
