@@ -1820,3 +1820,30 @@ share barely move them. Also found no source for regional surnames
 (SSA state first-name files are blocked by ssa.gov from here). Next
 candidates: surname concentration with an offline regional source, one-
 letter middles (6159 vs 5370 real).
+
+## 2026-12-01: clipped first names move to the formal name
+
+Real dev voters born before 1975 are named MIKE 0.08 per 1000 people
+(generated 0.59), BOB 0.05 (0.25), JIM 0.08 (0.34), BILL 0.11 (0.46), TOM
+0.09 (0.35), RICK 0.07 (0.26), JEFF 0.11 (0.34), DON 0.24 (0.54), CHRIS
+0.22 (0.52), while diminutives are not overweighted (JIMMY 0.90 vs 0.59,
+BILLY 1.15 vs 0.85), and all nickname-table names together match (29.0
+vs 29.8 per 1000). These come from the SSA first names themselves, not
+the registry's nickname noise: people born before the 1980s applied for
+a Social Security card themselves, often under the name they went by,
+while the voter roll carries the legal name. Added `clipped_names.txt`
+(31 male and 12 female clipped forms with their formal name) and a
+population `clipped_name_rate`: for births before 1980 that share of a
+clipped name's weight moves to the formal name. Dev realism seeds 7-12
+baseline 0.98819/0.98822/0.98791/0.98816/0.98865/0.98844 (mean 0.98826);
+0.7 0.98741/0.98846/0.98803/0.98788/0.98835/0.98834 (0.98808). Seeds
+7-12 chose earlier parameters, so also fresh seeds 13-18: baseline
+0.98770/0.98816/0.98772/0.98796/0.98811/0.98815 (0.98796); 0.7
+0.98829/0.98805/0.98811/0.98910/0.98850/0.98887 (0.98849). Twelve-seed
+mean 0.98811 -> 0.98828. Seeds 7-12 concentration/first_name 0.0200 ->
+0.0166 and length/first_name 0.0198 -> 0.0166 on every seed (2-3
+letters 1290 -> 1096 vs 1075 real on seed 7); the drops on seeds
+7-12 are agreement/zip and street from the shifted rng stream (per-seed
+spread 0.004-0.014). Next candidates: Southern diminutive given names
+(JIMMY, BOBBY, TONY 1.3-2.5x real), surname concentration with an
+offline regional source, one-letter middles.

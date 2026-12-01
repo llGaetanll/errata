@@ -64,9 +64,9 @@ impl Generator {
             .expect("source weights are validated");
 
         Self {
+            names: Names::load(config.population.clipped_name_rate),
             config,
             rng: ChaCha8Rng::seed_from_u64(seed),
-            names: Names::load(),
             gazetteer: Gazetteer::load(),
             sources,
             domains: WeightedIndex::new(EMAIL_DOMAINS.map(|(_, weight)| weight))

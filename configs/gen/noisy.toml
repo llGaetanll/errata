@@ -24,6 +24,7 @@ directional_rate = 0.103
 unit_move_rate = 0.1
 street_move_rate = 0.005
 phone_change_rate = 0.05
+clipped_name_rate = 0.7
 
 [[sources]]
 name = "crm"

@@ -171,6 +171,14 @@ probability births/1000 at weight 1000, which keeps the tail's mass and
 spread at a twentieth of the size. These are the long, rare, and
 inventively spelled names (Krystin, Demetrious) real records carry.
 
+People born before the 1980s applied for a Social Security card
+themselves, often under the clipped name they went by, so the SSA
+counts for those decades hold Mike, Bill, Jim, and Tom several times as
+often as legal records do. For births before 1980, `clipped_name_rate`
+(70%) of each clipped name's weight in `clipped_names.txt` moves to its
+formal name (Michael, William). Diminutives such as Jimmy and Billy are
+real given names and stay.
+
 Middle names are drawn from the first name table, except that a
 `filler_middle_rate` share (30%) come from `middle_names.txt`, the short
 names Americans favor as middle names (Ann, Marie, Lynn, Lee, Wayne, Ray)

@@ -8,6 +8,7 @@ use crate::weighted::Weighted;
 use crate::weighted::lines;
 
 const RARE: &str = "*";
+const CLIPPED_BEFORE: u32 = 1980;
 
 type Table = (Vec<&'static str>, Vec<f64>);
 
@@ -21,9 +22,11 @@ pub(crate) struct Names {
 }
 
 impl Names {
-    pub(crate) fn load() -> Self {
-        let first = decade_tables(include_str!("../data/first_names.txt"));
-        let rare = decade_tables(include_str!("../data/rare_first_names.txt"));
+    pub(crate) fn load(clipped_name_rate: f64) -> Self {
+        let mut first = decade_tables(include_str!("../data/first_names.txt"));
+        formalize(&mut first, clipped_name_rate);
+        let first = weighted(first);
+        let rare = weighted(decade_tables(include_str!("../data/rare_first_names.txt")));
 
         let (surnames, counts) = lines(include_str!("../data/surnames.txt"))
             .into_iter()
@@ -92,7 +95,7 @@ impl Names {
     }
 }
 
-fn decade_tables(text: &'static str) -> BTreeMap<(Sex, u32), Weighted<&'static str>> {
+fn decade_tables(text: &'static str) -> BTreeMap<(Sex, u32), Table> {
     let mut tables: BTreeMap<(Sex, u32), Table> = BTreeMap::new();
     for line in lines(text) {
         let mut parts = line.split_whitespace();
@@ -111,6 +114,37 @@ fn decade_tables(text: &'static str) -> BTreeMap<(Sex, u32), Weighted<&'static s
         weights.push(weight);
     }
 
+    tables
+}
+
+fn formalize(tables: &mut BTreeMap<(Sex, u32), Table>, rate: f64) {
+    for line in lines(include_str!("../data/clipped_names.txt")) {
+        let mut parts = line.split_whitespace();
+        let (Some(sex), Some(clipped), Some(formal)) = (parts.next(), parts.next(), parts.next())
+        else {
+            continue;
+        };
+        let Some(sex) = Sex::from_code(sex) else {
+            continue;
+        };
+        for (_, (names, weights)) in tables.range_mut((sex, 0)..(sex, CLIPPED_BEFORE)) {
+            let Some(at) = names.iter().position(|name| *name == clipped) else {
+                continue;
+            };
+            let moved = weights[at] * rate;
+            weights[at] -= moved;
+            match names.iter().position(|name| *name == formal) {
+                Some(to) => weights[to] += moved,
+                None => {
+                    names.push(formal);
+                    weights.push(moved);
+                }
+            }
+        }
+    }
+}
+
+fn weighted(tables: BTreeMap<(Sex, u32), Table>) -> BTreeMap<(Sex, u32), Weighted<&'static str>> {
     tables
         .into_iter()
         .map(|(key, (names, weights))| (key, Weighted::new(names, weights)))
