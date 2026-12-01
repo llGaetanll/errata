@@ -15,9 +15,9 @@ use crate::city::City;
 use crate::weighted::Weighted;
 use crate::weighted::lines;
 
-const SAME_CITY: f64 = 0.4;
-const NEARBY: f64 = 0.7;
-const SAME_STATE: f64 = 0.8;
+const SAME_CITY: f64 = 0.35;
+const NEARBY: f64 = 0.646;
+const SAME_STATE: f64 = 0.843;
 const PEOPLE_PER_ZIP: f64 = 35.0;
 const SAME_ZIP: f64 = 0.4;
 const DIRECTIONAL_PREFIX: f64 = 0.63;

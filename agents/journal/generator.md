@@ -2089,3 +2089,25 @@ decade 1980s 4.5%, 1990s 3.9%; agreement/city 0.014 -> 0.033 (close
 251 vs 10 real stays). Next candidates: why generated city "close" is
 25 times real (similar city names in the gazetteer), more in-state moves
 for the young.
+
+## 2026-12-01: moves reach distant towns in the state
+
+Real dev pairs that keep their state but change street change city about
+69% of the time (city different 6815 of 17938 non-removed pairs, street
+different 9938), generated 63% (seed 7 different 6162, with 251 more
+"close" that are only snapshot typos), and the extra real city changes
+land in another zip prefix (zip different 4702 vs 4385, close 3337 vs
+3421). A move stayed in the same city 40% of the time, went to a town
+sharing the zip prefix 42%, elsewhere in the state 14.4%, and out of
+state 3.6%. Changed the gazetteer constants to 35% same city, the same
+42% nearby and 3.6% out of state, and 19.4% to a distant town in the
+state (SAME_CITY 0.35, NEARBY 0.646, SAME_STATE 0.843). Dev realism
+seeds 7-12 baseline 0.98894/0.98940/0.98813/0.98833/0.98828/0.98876
+(mean 0.98864); new 0.98929/0.98939/0.98901/0.98961/0.98930/0.98940
+(0.98933). Seed 7 city exact 11444 -> 11102 (11113 real), different
+6162 -> 6629 (6815), zip exact 10051 -> 9727 (9898), different 4385 ->
+4830 (4702); agreement/city 0.033 -> 0.020. Lowering SAME_CITY alone to
+0.3 (0.98804) also raised out-of-state moves (removals); 0.3 with the
+same out-of-state share but the gain sent to nearby towns (0.98857)
+overshot zip close (3869). Next candidates: retry validated registry
+addresses (no city or zip typos) now that city changes are near real.
