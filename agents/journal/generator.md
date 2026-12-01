@@ -46,3 +46,16 @@ gazetteer has 43 cities and most states have one or two, so staying in
 state mostly means staying in the same city and zip prefix. Real pairs
 differ on city 34% of the time. Next: a richer gazetteer (many towns per
 state, with distinct zip prefixes) first, then retry in-state moves.
+
+## 2026-12-01: voters withhold phone persistently
+
+Real NC voter pairs have phone missing from both records 46% of the time,
+one 22%, neither 31%: whether a voter gave a phone is a per-person choice
+that persists across snapshots. The registry dropped phone independently
+per record at 50% (25% both, 50% one). Added a source `withheld` map, drawn
+once per person and source; registry withholds phone for 43% and drops it
+per record at 26%. Dev realism 0.9219 -> 0.9297, agreement/phone 0.255 ->
+0.094, missing/phone 0.088 -> off the top list. Remaining phone gap: when
+both are present, real pairs differ 41% of the time vs 22% generated
+(phone_change_rate too low for a 9-year gap). Next candidates: phone change
+rate, richer gazetteer then in-state moves, birth decades before 1945.

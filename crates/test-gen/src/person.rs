@@ -12,4 +12,5 @@ pub(crate) struct Person {
     pub(crate) phones: History<String>,
     pub(crate) email: Option<String>,
     pub(crate) uses_landline: bool,
+    pub(crate) seed: u64,
 }

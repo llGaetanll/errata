@@ -29,6 +29,8 @@ pub struct SourceConfig {
     #[serde(default)]
     pub missing: BTreeMap<Field, f64>,
     #[serde(default)]
+    pub withheld: BTreeMap<Field, f64>,
+    #[serde(default)]
     pub noise: NoiseConfig,
 }
 
@@ -38,5 +40,9 @@ impl SourceConfig {
             .get(&field)
             .copied()
             .unwrap_or(self.missing_rate)
+    }
+
+    pub(crate) fn withheld_rate(&self, field: Field) -> f64 {
+        self.withheld.get(&field).copied().unwrap_or(0.0)
     }
 }

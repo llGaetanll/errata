@@ -13,3 +13,8 @@ A source with `snapshots` observes people only in the first and last year
 of its window, alternating between them per record, so a person's second
 record comes from the other snapshot. The registry uses this for its 2016
 and 2025 extracts.
+
+A source's `withheld` rates are drawn once per person and source: a person
+who withholds a field never has it in that source's records, on top of the
+per-record `missing` rate. The registry withholds phone for 43% of voters,
+so a voter's two snapshots usually agree on whether a phone is on file.

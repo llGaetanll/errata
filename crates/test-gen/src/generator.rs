@@ -194,6 +194,7 @@ impl Generator {
             phones,
             email,
             uses_landline: self.rng.random_bool(population.landline_rate),
+            seed: self.rng.random(),
         }
     }
 
@@ -251,7 +252,8 @@ impl Generator {
         household: &Household,
         index: usize,
     ) -> Option<(String, BTreeMap<String, String>)> {
-        let source = &self.config.sources[self.sources.sample(&mut self.rng)];
+        let source_index = self.sources.sample(&mut self.rng);
+        let source = &self.config.sources[source_index];
         let [from, to] = source.years;
         let adult = person.dob.year + source.min_age;
         let year = if source.snapshots && adult <= to {
@@ -272,7 +274,9 @@ impl Generator {
 
         let mut fields = BTreeMap::new();
         for &field in &source.fields {
-            if self.rng.random_bool(source.missing_rate(field)) {
+            if self.rng.random_bool(source.missing_rate(field))
+                || withholds(person, source_index, field, source.withheld_rate(field))
+            {
                 continue;
             }
             let value = match field {
@@ -355,4 +359,13 @@ impl Generator {
 
         Some((source.name.clone(), fields))
     }
+}
+
+fn withholds(person: &Person, source: usize, field: Field, rate: f64) -> bool {
+    if rate == 0.0 {
+        return false;
+    }
+    let key = person.seed ^ ((source as u64) << 32) ^ field as u64;
+
+    ChaCha8Rng::seed_from_u64(key).random_bool(rate)
 }
